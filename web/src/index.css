@@ -1,0 +1,344 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+/* classe dark no html, posta pelo src/tema.ts. no papel nao vale */
+@custom-variant dark {
+  @media screen {
+    &:where(.dark, .dark *) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Geist Variable', system-ui, sans-serif;
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+
+    /* cores de estado, no claro sao as mesmas do cartao anotado pelo backend */
+    --color-certa: var(--certa);
+    --color-certa-texto: var(--certa-texto);
+    --color-certa-fundo: var(--certa-fundo);
+    --color-errada: var(--errada);
+    --color-errada-texto: var(--errada-texto);
+    --color-errada-fundo: var(--errada-fundo);
+    --color-dupla: var(--dupla);
+    --color-dupla-texto: var(--dupla-texto);
+    --color-dupla-fundo: var(--dupla-fundo);
+    --color-duvidosa: var(--duvidosa);
+    --color-duvidosa-texto: var(--duvidosa-texto);
+    --color-duvidosa-fundo: var(--duvidosa-fundo);
+    --color-cinza: var(--cinza);
+    --color-cinza-texto: var(--cinza-texto);
+    --color-cinza-fundo: var(--cinza-fundo);
+}
+
+:root {
+    --background: oklch(0.985 0.002 250);
+    --foreground: oklch(0.18 0.01 260);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.18 0.01 260);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.18 0.01 260);
+    /* a cor de destaque, so essa */
+    --primary: oklch(0.40 0.14 258);
+    --primary-foreground: oklch(0.99 0 0);
+    --secondary: oklch(0.955 0.006 255);
+    --secondary-foreground: oklch(0.22 0.02 260);
+    --muted: oklch(0.955 0.004 255);
+    --muted-foreground: oklch(0.46 0.01 260);
+    --accent: oklch(0.94 0.02 258);
+    --accent-foreground: oklch(0.30 0.10 258);
+    --destructive: oklch(0.54 0.22 27);
+    --border: oklch(0.90 0.006 255);
+    --input: oklch(0.84 0.008 255);
+    --ring: oklch(0.55 0.14 258);
+    --radius: 0.6rem;
+
+    --certa: rgb(0 150 0);
+    --certa-texto: rgb(0 115 0);
+    --certa-fundo: rgb(232 246 232);
+    --errada: rgb(220 0 0);
+    --errada-texto: rgb(185 0 0);
+    --errada-fundo: rgb(253 234 234);
+    --dupla: rgb(255 140 0);
+    --dupla-texto: rgb(180 80 0);
+    --dupla-fundo: rgb(255 241 224);
+    --duvidosa: rgb(240 210 0);
+    --duvidosa-texto: rgb(130 98 0);
+    --duvidosa-fundo: rgb(255 249 214);
+    --cinza: rgb(140 140 140);
+    --cinza-texto: rgb(95 95 95);
+    --cinza-fundo: rgb(240 240 240);
+
+    /* graficos do recharts, leem daqui pra trocar junto com o tema e sair claro no papel */
+    --grafico-barra: var(--primary);
+    --grafico-pior: var(--errada);
+    --grafico-anulada: rgb(190 190 190);
+    --grafico-ref: rgb(140 140 140);
+    --grafico-grade: oklch(0.92 0.005 255);
+    --grafico-eixo: oklch(0.46 0.01 260);
+    --grafico-rotulo: var(--foreground);
+    --grafico-dentro: var(--primary-foreground);
+    --grafico-cursor: rgb(0 0 0 / 0.04);
+
+    --sombra-cartao: 0 1px 2px rgb(15 23 42 / 0.05);
+    color-scheme: light;
+}
+
+/* escuro so na tela, a impressao continua com as cores do claro */
+@media screen {
+  :root.dark {
+    --background: oklch(0.185 0.012 256);
+    --foreground: oklch(0.955 0.004 256);
+    --card: oklch(0.225 0.013 256);
+    --card-foreground: oklch(0.955 0.004 256);
+    --popover: oklch(0.245 0.014 256);
+    --popover-foreground: oklch(0.955 0.004 256);
+    --primary: oklch(0.74 0.12 256);
+    --primary-foreground: oklch(0.18 0.03 258);
+    --secondary: oklch(0.28 0.012 256);
+    --secondary-foreground: oklch(0.93 0.006 256);
+    --muted: oklch(0.275 0.012 256);
+    --muted-foreground: oklch(0.73 0.012 256);
+    --accent: oklch(0.31 0.05 258);
+    --accent-foreground: oklch(0.90 0.05 258);
+    --destructive: oklch(0.70 0.18 25);
+    --border: oklch(0.32 0.012 256);
+    --input: oklch(0.40 0.014 256);
+    --ring: oklch(0.70 0.12 258);
+
+    --certa: oklch(0.70 0.17 145);
+    --certa-texto: oklch(0.84 0.13 145);
+    --certa-fundo: oklch(0.30 0.05 150);
+    --errada: oklch(0.65 0.21 27);
+    --errada-texto: oklch(0.82 0.10 25);
+    --errada-fundo: oklch(0.31 0.07 22);
+    --dupla: oklch(0.75 0.16 60);
+    --dupla-texto: oklch(0.85 0.11 65);
+    --dupla-fundo: oklch(0.32 0.06 58);
+    --duvidosa: oklch(0.86 0.16 95);
+    --duvidosa-texto: oklch(0.89 0.12 95);
+    --duvidosa-fundo: oklch(0.32 0.05 95);
+    --cinza: oklch(0.62 0.005 256);
+    --cinza-texto: oklch(0.80 0.008 256);
+    --cinza-fundo: oklch(0.29 0.01 256);
+
+    --grafico-anulada: oklch(0.45 0.008 256);
+    --grafico-ref: oklch(0.62 0.008 256);
+    --grafico-grade: oklch(0.30 0.012 256);
+    --grafico-eixo: oklch(0.73 0.012 256);
+    --grafico-cursor: rgb(255 255 255 / 0.05);
+
+    --sombra-cartao: none;
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    overflow-x: hidden;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  /* foco do teclado em tudo que clica. os botoes do shadcn ja tem o anel deles */
+  a:focus-visible, button:focus-visible, [role="tab"]:focus-visible, summary:focus-visible, select:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+.numeros {
+  font-variant-numeric: tabular-nums;
+}
+
+/* o que o navegador desenha sozinho tambem segue o tema */
+::selection {
+  background: color-mix(in oklch, var(--primary) 26%, transparent);
+}
+input, textarea {
+  caret-color: var(--primary);
+}
+html {
+  scrollbar-color: color-mix(in oklch, var(--muted-foreground) 45%, transparent) transparent;
+}
+
+/* movimento: curto, saindo rapido e parando macio */
+:root {
+  --sair: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* tela nova entrando */
+@keyframes surgir {
+  from { opacity: 0; transform: translateY(6px); }
+}
+.surgir {
+  animation: surgir 260ms var(--sair) both;
+}
+
+/* troca de aba, so a opacidade */
+@keyframes aparecer {
+  from { opacity: 0; }
+}
+.aparecer {
+  animation: aparecer 180ms ease-out both;
+}
+
+/* o simbolo: os 4 cantos fecham em cima do cartao, como a camera quando acha as marcas */
+.marca .canto {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes canto-1 { from { transform: translate(-3px, -3px); opacity: 0; } }
+@keyframes canto-2 { from { transform: translate(3px, -3px); opacity: 0; } }
+@keyframes canto-3 { from { transform: translate(3px, 3px); opacity: 0; } }
+@keyframes canto-4 { from { transform: translate(-3px, 3px); opacity: 0; } }
+.marca-fecha .canto-1 { animation: canto-1 520ms var(--sair) both; }
+.marca-fecha .canto-2 { animation: canto-2 520ms var(--sair) 60ms both; }
+.marca-fecha .canto-3 { animation: canto-3 520ms var(--sair) 120ms both; }
+.marca-fecha .canto-4 { animation: canto-4 520ms var(--sair) 180ms both; }
+
+/* carregando: os cantos abrem e fecham devagar, procurando */
+@keyframes procura-1 { 50% { transform: translate(-1.6px, -1.6px); } }
+@keyframes procura-2 { 50% { transform: translate(1.6px, -1.6px); } }
+@keyframes procura-3 { 50% { transform: translate(1.6px, 1.6px); } }
+@keyframes procura-4 { 50% { transform: translate(-1.6px, 1.6px); } }
+.marca-procura .canto-1 { animation: procura-1 1.1s ease-in-out infinite; }
+.marca-procura .canto-2 { animation: procura-2 1.1s ease-in-out infinite; }
+.marca-procura .canto-3 { animation: procura-3 1.1s ease-in-out infinite; }
+.marca-procura .canto-4 { animation: procura-4 1.1s ease-in-out infinite; }
+
+/* resultado da leitura: 4 cantos fecham em volta da nota e somem */
+.enquadra {
+  position: relative;
+}
+.enquadra > .canto-nota {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--primary);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+  animation: canto-nota 900ms var(--sair) both;
+}
+.enquadra > .canto-nota:nth-of-type(1) { top: -6px; left: -6px; border-top-width: 3px; border-left-width: 3px; border-top-left-radius: 6px; --dx: -10px; --dy: -10px; }
+.enquadra > .canto-nota:nth-of-type(2) { top: -6px; right: -6px; border-top-width: 3px; border-right-width: 3px; border-top-right-radius: 6px; --dx: 10px; --dy: -10px; }
+.enquadra > .canto-nota:nth-of-type(3) { bottom: -6px; right: -6px; border-bottom-width: 3px; border-right-width: 3px; border-bottom-right-radius: 6px; --dx: 10px; --dy: 10px; }
+.enquadra > .canto-nota:nth-of-type(4) { bottom: -6px; left: -6px; border-bottom-width: 3px; border-left-width: 3px; border-bottom-left-radius: 6px; --dx: -10px; --dy: 10px; }
+@keyframes canto-nota {
+  0% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+  45% { transform: none; opacity: 1; }
+  100% { transform: none; opacity: 0; }
+}
+
+/* cartao branco de borda fina, com uma sombra quase nada */
+@utility sombra-cartao {
+  box-shadow: var(--sombra-cartao);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* impressao: so o conteudo da tela aberta, em preto no branco */
+.so-imprime {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html, body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  header,
+  [role="tablist"],
+  [data-sonner-toaster],
+  button,
+  .nao-imprime,
+  .lucide-chevron-right {
+    display: none !important;
+  }
+  .so-imprime {
+    display: block !important;
+  }
+  main {
+    max-width: none !important;
+    width: 100% !important;
+    padding: 0 !important;
+  }
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  .text-muted-foreground {
+    color: #333 !important;
+  }
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+  section, li, tr, .rounded-xl, .recharts-wrapper {
+    break-inside: avoid;
+  }
+  /* lista comprida pode passar pra outra folha, cada item continua inteiro */
+  section.quebra-livre {
+    break-inside: auto;
+  }
+  /* quadradinho de legenda do grafico, sem isso o papel economiza a cor e some */
+  .size-3.rounded-sm {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  thead {
+    display: table-header-group;
+  }
+  .overflow-x-auto {
+    overflow: visible !important;
+  }
+  table {
+    width: 100% !important;
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,45 @@
+name: a3-corretor
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    mem_limit: 1g
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://corretor:${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD no .env}@db:5432/corretor
+      URL_PUBLICA: ${URL_PUBLICA:-http://127.0.0.1:18420}
+      COOKIE_SEGURO: ${COOKIE_SEGURO:-0}
+      CODIGO_CADASTRO: ${CODIGO_CADASTRO:-}
+    volumes:
+      - fotos:/dados/fotos
+    ports:
+      - "127.0.0.1:${PORTA:-18420}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/saude', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      POSTGRES_USER: corretor
+      POSTGRES_DB: corretor
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD no .env}
+    volumes:
+      - banco:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U corretor -d corretor"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+volumes:
+  banco:
+  fotos:

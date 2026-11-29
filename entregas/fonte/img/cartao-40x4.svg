@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" font-family="Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="11.000" y="11.000" width="8.000" height="8.000" fill="#000"/>
+<rect x="191.000" y="11.000" width="8.000" height="8.000" fill="#000"/>
+<rect x="191.000" y="278.000" width="8.000" height="8.000" fill="#000"/>
+<rect x="11.000" y="278.000" width="8.000" height="8.000" fill="#000"/>
+<rect x="90.000" y="12.500" width="30.000" height="5.000" fill="#000"/>
+<rect x="48.000" y="22.000" width="3.000" height="4.000" fill="#000"/>
+<rect x="54.000" y="22.000" width="3.000" height="4.000" fill="#000"/>
+<rect x="69.000" y="22.000" width="3.000" height="4.000" fill="#000"/>
+<rect x="120.000" y="22.000" width="3.000" height="4.000" fill="#000"/>
+<rect x="129.000" y="22.000" width="6.000" height="4.000" fill="#000"/>
+<rect x="138.000" y="22.000" width="3.000" height="4.000" fill="#000"/>
+<rect x="150.000" y="22.000" width="3.000" height="4.000" fill="#000"/>
+<rect x="159.000" y="22.000" width="6.000" height="4.000" fill="#000"/>
+<text x="168.00" y="25.20" font-size="2.8" text-anchor="start" fill="#444">#77</text>
+<text x="22.00" y="36.00" font-size="5.2" text-anchor="start" font-weight="bold">Cartão-resposta</text>
+<text x="22.00" y="43.50" font-size="4.2" text-anchor="start">Nome:</text>
+<line x1="35" y1="43.8" x2="188" y2="43.8" stroke="#000" stroke-width="0.25"/>
+<text x="22.00" y="57.00" font-size="3.2" text-anchor="start" fill="#444">Preencha a bolinha inteira com caneta preta ou azul. Uma alternativa por questão.</text>
+<text x="41.65" y="65.30" font-size="3.4" text-anchor="middle" font-weight="bold" fill="#444">A</text>
+<text x="49.15" y="65.30" font-size="3.4" text-anchor="middle" font-weight="bold" fill="#444">B</text>
+<text x="56.65" y="65.30" font-size="3.4" text-anchor="middle" font-weight="bold" fill="#444">C</text>
+<text x="64.15" y="65.30" font-size="3.4" text-anchor="middle" font-weight="bold" fill="#444">D</text>
+<text x="97.75" y="65.30" font-size="3.4" text-anchor="middle" font-weight="bold" fill="#444">A</text>
+<text x="105.25" y="65.30" font-size="3.4" text-anchor="middle" font-weight="bold" fill="#444">B</text>
+<text x="112.75" y="65.30" font-size="3.4" text-anchor="middle" font-weight="bold" fill="#444">C</text>
+<text x="120.25" y="65.30" font-size="3.4" text-anchor="middle" font-weight="bold" fill="#444">D</text>
+<text x="153.85" y="65.30" font-size="3.4" text-anchor="middle" font-weight="bold" fill="#444">A</text>
+<text x="161.35" y="65.30" font-size="3.4" text-anchor="middle" font-weight="bold" fill="#444">B</text>
+<text x="168.85" y="65.30" font-size="3.4" text-anchor="middle" font-weight="bold" fill="#444">C</text>
+<text x="176.35" y="65.30" font-size="3.4" text-anchor="middle" font-weight="bold" fill="#444">D</text>
+<text x="37.25" y="72.30" font-size="3.6" text-anchor="end">01</text>
+<circle cx="41.65" cy="71.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="49.15" cy="71.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="56.65" cy="71.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="64.15" cy="71.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="37.25" y="84.30" font-size="3.6" text-anchor="end">02</text>
+<circle cx="41.65" cy="83.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="49.15" cy="83.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="56.65" cy="83.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="64.15" cy="83.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="37.25" y="96.30" font-size="3.6" text-anchor="end">03</text>
+<circle cx="41.65" cy="95.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="49.15" cy="95.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="56.65" cy="95.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="64.15" cy="95.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="37.25" y="108.30" font-size="3.6" text-anchor="end">04</text>
+<circle cx="41.65" cy="107.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="49.15" cy="107.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="56.65" cy="107.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="64.15" cy="107.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="37.25" y="120.30" font-size="3.6" text-anchor="end">05</text>
+<circle cx="41.65" cy="119.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="49.15" cy="119.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="56.65" cy="119.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="64.15" cy="119.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="37.25" y="132.30" font-size="3.6" text-anchor="end">06</text>
+<circle cx="41.65" cy="131.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="49.15" cy="131.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="56.65" cy="131.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="64.15" cy="131.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="37.25" y="144.30" font-size="3.6" text-anchor="end">07</text>
+<circle cx="41.65" cy="143.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="49.15" cy="143.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="56.65" cy="143.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="64.15" cy="143.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="37.25" y="156.30" font-size="3.6" text-anchor="end">08</text>
+<circle cx="41.65" cy="155.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="49.15" cy="155.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="56.65" cy="155.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="64.15" cy="155.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="37.25" y="168.30" font-size="3.6" text-anchor="end">09</text>
+<circle cx="41.65" cy="167.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="49.15" cy="167.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="56.65" cy="167.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="64.15" cy="167.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="37.25" y="180.30" font-size="3.6" text-anchor="end">10</text>
+<circle cx="41.65" cy="179.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="49.15" cy="179.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="56.65" cy="179.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="64.15" cy="179.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="37.25" y="192.30" font-size="3.6" text-anchor="end">11</text>
+<circle cx="41.65" cy="191.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="49.15" cy="191.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="56.65" cy="191.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="64.15" cy="191.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="37.25" y="204.30" font-size="3.6" text-anchor="end">12</text>
+<circle cx="41.65" cy="203.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="49.15" cy="203.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="56.65" cy="203.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="64.15" cy="203.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="37.25" y="216.30" font-size="3.6" text-anchor="end">13</text>
+<circle cx="41.65" cy="215.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="49.15" cy="215.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="56.65" cy="215.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="64.15" cy="215.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="37.25" y="228.30" font-size="3.6" text-anchor="end">14</text>
+<circle cx="41.65" cy="227.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="49.15" cy="227.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="56.65" cy="227.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="64.15" cy="227.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="93.35" y="72.30" font-size="3.6" text-anchor="end">15</text>
+<circle cx="97.75" cy="71.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="105.25" cy="71.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="112.75" cy="71.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="120.25" cy="71.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="93.35" y="84.30" font-size="3.6" text-anchor="end">16</text>
+<circle cx="97.75" cy="83.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="105.25" cy="83.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="112.75" cy="83.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="120.25" cy="83.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="93.35" y="96.30" font-size="3.6" text-anchor="end">17</text>
+<circle cx="97.75" cy="95.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="105.25" cy="95.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="112.75" cy="95.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="120.25" cy="95.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="93.35" y="108.30" font-size="3.6" text-anchor="end">18</text>
+<circle cx="97.75" cy="107.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="105.25" cy="107.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="112.75" cy="107.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="120.25" cy="107.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="93.35" y="120.30" font-size="3.6" text-anchor="end">19</text>
+<circle cx="97.75" cy="119.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="105.25" cy="119.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="112.75" cy="119.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="120.25" cy="119.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="93.35" y="132.30" font-size="3.6" text-anchor="end">20</text>
+<circle cx="97.75" cy="131.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="105.25" cy="131.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="112.75" cy="131.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="120.25" cy="131.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="93.35" y="144.30" font-size="3.6" text-anchor="end">21</text>
+<circle cx="97.75" cy="143.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="105.25" cy="143.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="112.75" cy="143.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="120.25" cy="143.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="93.35" y="156.30" font-size="3.6" text-anchor="end">22</text>
+<circle cx="97.75" cy="155.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="105.25" cy="155.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="112.75" cy="155.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="120.25" cy="155.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="93.35" y="168.30" font-size="3.6" text-anchor="end">23</text>
+<circle cx="97.75" cy="167.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="105.25" cy="167.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="112.75" cy="167.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="120.25" cy="167.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="93.35" y="180.30" font-size="3.6" text-anchor="end">24</text>
+<circle cx="97.75" cy="179.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="105.25" cy="179.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="112.75" cy="179.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="120.25" cy="179.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="93.35" y="192.30" font-size="3.6" text-anchor="end">25</text>
+<circle cx="97.75" cy="191.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="105.25" cy="191.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="112.75" cy="191.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="120.25" cy="191.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="93.35" y="204.30" font-size="3.6" text-anchor="end">26</text>
+<circle cx="97.75" cy="203.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="105.25" cy="203.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="112.75" cy="203.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="120.25" cy="203.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="93.35" y="216.30" font-size="3.6" text-anchor="end">27</text>
+<circle cx="97.75" cy="215.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="105.25" cy="215.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="112.75" cy="215.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="120.25" cy="215.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="93.35" y="228.30" font-size="3.6" text-anchor="end">28</text>
+<circle cx="97.75" cy="227.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="105.25" cy="227.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="112.75" cy="227.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="120.25" cy="227.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="149.45" y="72.30" font-size="3.6" text-anchor="end">29</text>
+<circle cx="153.85" cy="71.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="161.35" cy="71.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="168.85" cy="71.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="176.35" cy="71.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="149.45" y="84.30" font-size="3.6" text-anchor="end">30</text>
+<circle cx="153.85" cy="83.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="161.35" cy="83.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="168.85" cy="83.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="176.35" cy="83.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="149.45" y="96.30" font-size="3.6" text-anchor="end">31</text>
+<circle cx="153.85" cy="95.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="161.35" cy="95.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="168.85" cy="95.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="176.35" cy="95.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="149.45" y="108.30" font-size="3.6" text-anchor="end">32</text>
+<circle cx="153.85" cy="107.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="161.35" cy="107.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="168.85" cy="107.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="176.35" cy="107.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="149.45" y="120.30" font-size="3.6" text-anchor="end">33</text>
+<circle cx="153.85" cy="119.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="161.35" cy="119.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="168.85" cy="119.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="176.35" cy="119.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="149.45" y="132.30" font-size="3.6" text-anchor="end">34</text>
+<circle cx="153.85" cy="131.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="161.35" cy="131.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="168.85" cy="131.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="176.35" cy="131.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="149.45" y="144.30" font-size="3.6" text-anchor="end">35</text>
+<circle cx="153.85" cy="143.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="161.35" cy="143.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="168.85" cy="143.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="176.35" cy="143.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="149.45" y="156.30" font-size="3.6" text-anchor="end">36</text>
+<circle cx="153.85" cy="155.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="161.35" cy="155.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="168.85" cy="155.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="176.35" cy="155.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="149.45" y="168.30" font-size="3.6" text-anchor="end">37</text>
+<circle cx="153.85" cy="167.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="161.35" cy="167.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="168.85" cy="167.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="176.35" cy="167.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="149.45" y="180.30" font-size="3.6" text-anchor="end">38</text>
+<circle cx="153.85" cy="179.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="161.35" cy="179.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="168.85" cy="179.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="176.35" cy="179.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="149.45" y="192.30" font-size="3.6" text-anchor="end">39</text>
+<circle cx="153.85" cy="191.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="161.35" cy="191.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="168.85" cy="191.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="176.35" cy="191.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="149.45" y="204.30" font-size="3.6" text-anchor="end">40</text>
+<circle cx="153.85" cy="203.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="161.35" cy="203.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="168.85" cy="203.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<circle cx="176.35" cy="203.00" r="2.8" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="105.00" y="283.00" font-size="2.8" text-anchor="middle" fill="#444">Não escreva perto dos quadrados pretos nem do código. Não dobre a folha.</text>
+</svg>

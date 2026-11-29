@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="310" viewBox="0 0 600 310" font-family="Times New Roman" font-size="12">
+<defs><marker id="m" markerWidth="9" markerHeight="7" refX="8.5" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#222"/></marker></defs>
+<line x1="235.0" y1="30.0" x2="155.0" y2="30.0" stroke="#222" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="365.0" y1="30.0" x2="445.0" y2="30.0" stroke="#222" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="90.0" y1="95.0" x2="90.0" y2="50.0" stroke="#222" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="250.6" y1="95.0" x2="139.4" y2="50.0" stroke="#222" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="365.0" y1="115.0" x2="445.0" y2="115.0" stroke="#222" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="510.0" y1="95.0" x2="510.0" y2="50.0" stroke="#222" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="510.0" y1="180.0" x2="510.0" y2="135.0" stroke="#222" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="349.4" y1="180.0" x2="460.6" y2="135.0" stroke="#222" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="155.0" y1="200.0" x2="235.0" y2="200.0" stroke="#222" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="139.4" y1="265.0" x2="250.6" y2="220.0" stroke="#222" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="300.0" y1="265.0" x2="300.0" y2="220.0" stroke="#222" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="235.0" y1="285.0" x2="155.0" y2="285.0" stroke="#222" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="349.4" y1="265.0" x2="460.6" y2="220.0" stroke="#222" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="445.0" y1="285.0" x2="365.0" y2="285.0" stroke="#222" stroke-width="1.2" marker-end="url(#m)"/>
+<line x1="510.0" y1="265.0" x2="510.0" y2="220.0" stroke="#222" stroke-width="1.2" marker-end="url(#m)"/>
+<rect x="25.0" y="10.0" width="130" height="40" fill="#fafafa" stroke="#222"/>
+<text x="90" y="27" text-anchor="middle" font-weight="bold">Usuario</text><text x="90" y="42" text-anchor="middle" font-size="10.5">professor ou coord.</text>
+<rect x="235.0" y="10.0" width="130" height="40" fill="#fafafa" stroke="#222"/>
+<text x="300" y="27" text-anchor="middle" font-weight="bold">Membro</text><text x="300" y="42" text-anchor="middle" font-size="10.5">papel na escola</text>
+<rect x="445.0" y="10.0" width="130" height="40" fill="#fafafa" stroke="#222"/>
+<text x="510" y="27" text-anchor="middle" font-weight="bold">Escola</text><text x="510" y="42" text-anchor="middle" font-size="10.5">código de convite</text>
+<rect x="25.0" y="95.0" width="130" height="40" fill="#fafafa" stroke="#222"/>
+<text x="90" y="112" text-anchor="middle" font-weight="bold">Login</text><text x="90" y="127" text-anchor="middle" font-size="10.5">sessão (cookie)</text>
+<rect x="235.0" y="95.0" width="130" height="40" fill="#fafafa" stroke="#222"/>
+<text x="300" y="112" text-anchor="middle" font-weight="bold">TurmaProfessor</text><text x="300" y="127" text-anchor="middle" font-size="10.5">turma compartilhada</text>
+<rect x="445.0" y="95.0" width="130" height="40" fill="#fafafa" stroke="#222"/>
+<text x="510" y="112" text-anchor="middle" font-weight="bold">Turma</text><text x="510" y="127" text-anchor="middle" font-size="10.5">dono, nome</text>
+<rect x="25.0" y="180.0" width="130" height="40" fill="#fafafa" stroke="#222"/>
+<text x="90" y="197" text-anchor="middle" font-weight="bold">Questao</text><text x="90" y="212" text-anchor="middle" font-size="10.5">corretas, peso, conteúdo</text>
+<rect x="235.0" y="180.0" width="130" height="40" fill="#fafafa" stroke="#222"/>
+<text x="300" y="197" text-anchor="middle" font-weight="bold">Prova</text><text x="300" y="212" text-anchor="middle" font-size="10.5">valor, k, versões</text>
+<rect x="445.0" y="180.0" width="130" height="40" fill="#fafafa" stroke="#222"/>
+<text x="510" y="197" text-anchor="middle" font-weight="bold">Aluno</text><text x="510" y="212" text-anchor="middle" font-size="10.5">nº, nome, código</text>
+<rect x="25.0" y="265.0" width="130" height="40" fill="#fafafa" stroke="#222"/>
+<text x="90" y="282" text-anchor="middle" font-weight="bold">Versao</text><text x="90" y="297" text-anchor="middle" font-size="10.5">permutações σ, π</text>
+<rect x="235.0" y="265.0" width="130" height="40" fill="#fafafa" stroke="#222"/>
+<text x="300" y="282" text-anchor="middle" font-weight="bold">Cartao</text><text x="300" y="297" text-anchor="middle" font-size="10.5">nº de 21 bits</text>
+<rect x="445.0" y="265.0" width="130" height="40" fill="#fafafa" stroke="#222"/>
+<text x="510" y="282" text-anchor="middle" font-weight="bold">Correcao</text><text x="510" y="297" text-anchor="middle" font-size="10.5">respostas, nota, foto</text>
+</svg>

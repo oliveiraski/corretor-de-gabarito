@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Entrega 1 - Modelagem - Corretor de Gabarito</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+  @page { size: A4; margin: 2.2cm 2cm 2.2cm 2.5cm; }
+  body { font-family: "Times New Roman", Georgia, serif; font-size: 12pt; line-height: 1.45; color: #111; text-align: justify; }
+  h1 { font-size: 16pt; margin: 0 0 .6em; }
+  h2 { font-size: 13.5pt; margin: 1.4em 0 .5em; page-break-after: avoid; }
+  h3 { font-size: 12pt; margin: 1.1em 0 .4em; page-break-after: avoid; }
+  p { margin: .45em 0; }
+  table { border-collapse: collapse; width: 100%; margin: .7em 0; font-size: 10.5pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #888; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  .capa { height: 25cm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; page-break-after: always; }
+  .capa .topo { font-size: 13pt; line-height: 1.6; }
+  .capa .titulo { font-size: 20pt; font-weight: bold; }
+  .capa .sub { font-size: 14pt; margin-top: .6em; }
+  .capa .autor { font-size: 12.5pt; line-height: 1.7; }
+  .bloco { border-left: 3px solid #555; padding: .3em .8em; margin: .8em 0; background: #f6f6f6; page-break-inside: avoid; }
+  .bloco b:first-child { display: block; margin-bottom: .2em; }
+  .fig { text-align: center; margin: 1em 0; page-break-inside: avoid; }
+  .fig .leg { font-size: 10pt; margin-top: .3em; }
+  pre { font-family: Consolas, monospace; font-size: 10pt; background: #f6f6f6; padding: .6em .8em; border: 1px solid #ddd; page-break-inside: avoid; }
+  .sumario li { margin: .15em 0; }
+  .pb { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="capa">
+  <div class="topo">
+    UNIVERSIDADE SALVADOR — UNIFACS<br>
+    Estruturas Matemáticas e Computação Gráfica — 2026.2<br>
+    Projeto A3
+  </div>
+  <div>
+    <div class="titulo">Corretor de Gabarito por Visão Computacional</div>
+    <div class="sub">Entrega 1 — Modelagem e Definição Teórica</div>
+  </div>
+  <div class="autor">
+    Aluno: <b>Mário Jorge Figueiredo de Oliveira Neto</b><br>
+    Matrícula: 1272419829<br>
+    Professores: Alberlan Lopes, Inácio Borges e Norberto Maciel
+  </div>
+  <div class="topo">Salvador, 29 de outubro de 2026</div>
+</div>
+
+<h1>Sumário</h1>
+<ol class="sumario">
+  <li>Situação-problema</li>
+  <li>Justificativa de relevância</li>
+  <li>Visão geral da solução e do pipeline</li>
+  <li>Levantamento das técnicas de processamento visual</li>
+  <li>Modelo matemático: Álgebra Linear
+    <ol>
+      <li>A imagem como matriz e a conversão para tons de cinza</li>
+      <li>Filtros espaciais por convolução</li>
+      <li>Limiarização</li>
+      <li>Transformações geométricas em coordenadas homogêneas</li>
+      <li>Homografia e correção de perspectiva</li>
+      <li>Mapeamento inverso e interpolação bilinear</li>
+    </ol>
+  </li>
+  <li>Modelo matemático: Indução e Recorrência (flood fill)</li>
+  <li>Leitura das marcações e cálculo da nota</li>
+  <li>Complexidade do pipeline</li>
+  <li>Próximos passos</li>
+  <li>Referências</li>
+</ol>
+
+<h2 class="pb">1. Situação-problema</h2>
+<p>A correção de provas objetivas ainda é feita à mão em boa parte das escolas e cursos: o professor compara, questão
+por questão, a folha de respostas do aluno com o gabarito. O processo é lento, repetitivo e sujeito a erro humano,
+principalmente quando há muitas turmas. As leitoras ópticas comerciais resolvem o problema, mas exigem equipamento
+dedicado, papel com impressão especial e, em geral, um scanner de mesa.</p>
+<p>A proposta deste projeto é um <b>corretor de gabarito que funciona com a câmera do celular</b>. O aluno preenche um
+cartão-resposta impresso em folha A4 comum. O professor fotografa o cartão, sem precisar alinhá-lo com cuidado, e a
+aplicação:</p>
+<ol>
+  <li>localiza o cartão na foto por meio de quatro marcas quadradas pretas impressas nos cantos;</li>
+  <li>corrige a perspectiva, transformando o quadrilátero visto na foto no retângulo do cartão;</li>
+  <li>lê qual alternativa foi marcada em cada questão, detectando questões em branco e com marcação dupla;</li>
+  <li>compara as respostas com o gabarito cadastrado e devolve a nota e o resultado de cada questão.</li>
+</ol>
+<p>A dificuldade central é que a foto chega <b>torta, em perspectiva, com iluminação desigual e ruído</b>. Cada uma
+dessas dificuldades é tratada por uma etapa do pipeline, e cada etapa tem um modelo matemático que é
+apresentado e demonstrado neste relatório.</p>
+
+<h2>2. Justificativa de relevância</h2>
+<ul>
+  <li><b>Problema real e frequente.</b> Provas objetivas são aplicadas em escolas, cursinhos, concursos internos e
+  treinamentos de empresas. Reduzir o tempo de correção libera o professor para atividades pedagógicas.</li>
+  <li><b>Custo zero de equipamento.</b> A solução usa apenas um celular com câmera e papel comum, ao alcance de escolas
+  sem recursos para uma leitora óptica.</li>
+  <li><b>Confiabilidade.</b> A correção automática elimina erros de contagem e de transcrição da nota. Para que o
+  professor possa conferir, a aplicação mostra a imagem corrigida com as marcações detectadas.</li>
+  <li><b>Aderência à disciplina.</b> O problema exige exatamente os dois pilares pedidos: Álgebra Linear (a imagem como
+  matriz, convolução, transformações em coordenadas homogêneas, homografia e interpolação) e Indução/Recorrência (o
+  flood fill que encontra as marcas de referência, com prova de correção e de terminação).</li>
+</ul>
+
+<h2>3. Visão geral da solução e do pipeline</h2>
+<p>O cartão-resposta é projetado por nós. Isso é uma decisão de modelagem importante: como o layout é conhecido, a
+posição de cada bolinha no cartão “reto” é dada por coordenadas fixas. O trabalho de visão computacional se reduz a
+encontrar a transformação que leva a foto para esse sistema de coordenadas.</p>
+
+<div class="fig">
+<svg width="560" height="230" viewBox="0 0 560 230" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman" font-size="13">
+  <text x="105" y="18" text-anchor="middle">foto (perspectiva)</text>
+  <polygon points="40,45 190,58 200,215 25,200" fill="#fafafa" stroke="#222" stroke-width="1.5"/>
+  <rect x="38" y="43" width="10" height="10" fill="#111"/><rect x="180" y="55" width="10" height="10" fill="#111"/>
+  <rect x="190" y="203" width="10" height="10" fill="#111"/><rect x="25" y="190" width="10" height="10" fill="#111"/>
+  <text x="30" y="38">p₁</text><text x="192" y="50">p₂</text><text x="205" y="225">p₃</text><text x="8" y="215">p₄</text>
+  <line x1="240" y1="128" x2="320" y2="128" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#222"/></marker></defs>
+  <text x="280" y="118" text-anchor="middle">H</text>
+  <text x="280" y="148" text-anchor="middle" font-size="11">(3×3)</text>
+  <text x="440" y="18" text-anchor="middle">cartão corrigido</text>
+  <rect x="370" y="40" width="140" height="180" fill="#fafafa" stroke="#222" stroke-width="1.5"/>
+  <rect x="370" y="40" width="10" height="10" fill="#111"/><rect x="500" y="40" width="10" height="10" fill="#111"/>
+  <rect x="500" y="210" width="10" height="10" fill="#111"/><rect x="370" y="210" width="10" height="10" fill="#111"/>
+  <g fill="none" stroke="#555">
+    <circle cx="405" cy="75" r="6"/><circle cx="425" cy="75" r="6" fill="#333"/><circle cx="445" cy="75" r="6"/><circle cx="465" cy="75" r="6"/><circle cx="485" cy="75" r="6"/>
+    <circle cx="405" cy="95" r="6"/><circle cx="425" cy="95" r="6"/><circle cx="445" cy="95" r="6"/><circle cx="465" cy="95" r="6" fill="#333"/><circle cx="485" cy="95" r="6"/>
+    <circle cx="405" cy="115" r="6" fill="#333"/><circle cx="425" cy="115" r="6"/><circle cx="445" cy="115" r="6"/><circle cx="465" cy="115" r="6"/><circle cx="485" cy="115" r="6"/>
+  </g>
+  <text x="440" y="160" text-anchor="middle" font-size="11">grade de alternativas</text>
+  <text x="440" y="174" text-anchor="middle" font-size="11">em posições conhecidas</text>
+</svg>
+<div class="leg">Figura 1 — As quatro marcas dos cantos definem a homografia $H$ que leva a foto ao cartão corrigido.</div>
+</div>
+
+<table>
+  <tr><th>#</th><th>Etapa</th><th>Técnica</th><th>Fundamento matemático</th></tr>
+  <tr><td>1</td><td>Tons de cinza</td><td>combinação linear dos canais RGB</td><td>funcional linear, produto escalar (§5.1)</td></tr>
+  <tr><td>2</td><td>Suavização</td><td>convolução com máscara gaussiana</td><td>operador linear, separabilidade (§5.2)</td></tr>
+  <tr><td>3</td><td>Binarização</td><td>limiarização de Otsu ou adaptativa</td><td>variância entre classes; média local por convolução (§5.3)</td></tr>
+  <tr><td>4</td><td>Localizar as 4 marcas</td><td>flood fill (componentes conexas) + filtro de área e forma</td><td>recorrência, indução (§6)</td></tr>
+  <tr><td>5</td><td>Ordenar os cantos</td><td>centroides das componentes</td><td>média de vetores</td></tr>
+  <tr><td>6</td><td>Correção de perspectiva</td><td>homografia $3\times 3$, sistema linear $8\times 8$</td><td>coordenadas homogêneas (§5.4–5.5)</td></tr>
+  <tr><td>7</td><td>Reamostragem</td><td>mapeamento inverso + interpolação bilinear</td><td>matriz inversa, combinação convexa (§5.6)</td></tr>
+  <tr><td>8</td><td>Leitura das bolinhas</td><td>fração de pixels escuros por célula</td><td>médias e regra de decisão (§7)</td></tr>
+  <tr><td>9</td><td>Nota</td><td>comparação com o gabarito</td><td>vetores indicadores, produto interno (§7)</td></tr>
+</table>
+<p>Sobel (detecção de bordas) entra como etapa auxiliar: a energia do gradiente indica se a foto está tremida, e a
+aplicação pede uma nova foto nesse caso.</p>
+
+<h2>4. Levantamento das técnicas de processamento visual</h2>
+<ul>
+  <li><b>Conversão para tons de cinza</b> — reduz a imagem colorida a uma única matriz de intensidades; as marcações
+  são pretas sobre branco, então a cor não traz informação útil.</li>
+  <li><b>Filtragem espacial por convolução</b> — a máscara gaussiana atenua o ruído do sensor da câmera antes da
+  binarização; a máscara de Sobel aproxima o gradiente e mede a nitidez.</li>
+  <li><b>Limiarização</b> — separa o “tinta” do “papel”. O método de Otsu escolhe o limiar global automaticamente;
+  a limiarização adaptativa compara cada pixel com a média da vizinhança e tolera sombras.</li>
+  <li><b>Rotulação de componentes conexas (flood fill)</b> — agrupa pixels pretos vizinhos em regiões; as quatro
+  regiões aproximadamente quadradas e de área compatível são as marcas de referência.</li>
+  <li><b>Transformação projetiva (homografia)</b> — modela exatamente a imagem de um plano (o cartão) vista por uma
+  câmera em qualquer posição.</li>
+  <li><b>Interpolação bilinear</b> — calcula a intensidade em posições não inteiras durante a reamostragem.</li>
+  <li><b>Análise de regiões de interesse</b> — com o cartão corrigido, cada alternativa ocupa uma célula conhecida e
+  a decisão “marcada / não marcada” é feita pela proporção de pixels escuros.</li>
+</ul>
+<p>Ferramentas previstas: Python com NumPy. As etapas 2, 4, 6 e 7 serão implementadas à mão, a partir das fórmulas
+deste relatório, e comparadas com as funções equivalentes do OpenCV (<code>GaussianBlur</code>,
+<code>connectedComponents</code>, <code>getPerspectiveTransform</code>, <code>warpPerspective</code>) para validar os resultados.</p>
+
+<h2 class="pb">5. Modelo matemático: Álgebra Linear</h2>
+
+<h3>5.1 A imagem como matriz e a conversão para tons de cinza</h3>
+<p>Uma imagem em tons de cinza de $M$ linhas e $N$ colunas é uma matriz $f \in \mathbb{R}^{M\times N}$, em que
+$f(x,y)$ é a intensidade do pixel na linha $x$ e coluna $y$ (0 = preto, 255 = branco). Uma imagem colorida é um
+tensor $M\times N\times 3$: em cada pixel há um vetor $\mathbf{c} = (R,G,B)^T$.</p>
+<p>A conversão para cinza (recomendação ITU-R BT.601) é o funcional linear</p>
+$$Y(x,y) = \mathbf{w}^T\mathbf{c}(x,y) = 0{,}299\,R + 0{,}587\,G + 0{,}114\,B, \qquad \mathbf{w} = (0{,}299;\ 0{,}587;\ 0{,}114)^T.$$
+<p><b>Propriedade.</b> Como $0{,}299+0{,}587+0{,}114 = 1$, um pixel cinza puro $(k,k,k)$ é levado em $Y=k$; em
+particular, branco continua branco e preto continua preto. <i>Demonstração:</i> $\mathbf{w}^T(k,k,k)^T = k(0{,}299+0{,}587+0{,}114) = k$. $\blacksquare$</p>
+
+<h3>5.2 Filtros espaciais por convolução</h3>
+<p><b>Definição.</b> Dada uma máscara $w$ de tamanho $(2a+1)\times(2b+1)$, a filtragem de $f$ por $w$ é</p>
+$$g(x,y) = \sum_{s=-a}^{a}\sum_{t=-b}^{b} w(s,t)\, f(x+s,\, y+t).$$
+<p>(Esta é a forma de correlação usada por Gonzalez &amp; Woods; a convolução propriamente dita usa $w(-s,-t)$. Para
+máscaras simétricas, como a gaussiana, as duas coincidem; para Sobel, só muda o sinal.) Escrevemos $g = w \star f$.</p>
+
+<div class="bloco"><b>Proposição 1 (linearidade).</b> Para imagens $f_1,f_2$ e escalares $\alpha,\beta$:
+$w\star(\alpha f_1+\beta f_2) = \alpha\,(w\star f_1) + \beta\,(w\star f_2)$.<br>
+<i>Demonstração.</i> Para cada $(x,y)$,
+$\sum_{s,t} w(s,t)\,[\alpha f_1 + \beta f_2](x+s,y+t) = \alpha\sum_{s,t} w(s,t) f_1(x+s,y+t) + \beta\sum_{s,t} w(s,t) f_2(x+s,y+t)$,
+pela distributividade e comutatividade da soma finita. $\blacksquare$</div>
+
+<p><b>Consequência (forma matricial).</b> Por ser linear, a filtragem pode ser escrita como um produto
+matriz-vetor. Empilhando as linhas de $f$ num vetor $\operatorname{vec}(f) \in \mathbb{R}^{MN}$, existe uma matriz
+$W \in \mathbb{R}^{MN\times MN}$ com $\operatorname{vec}(g) = W\operatorname{vec}(f)$. A linha de $W$ correspondente ao pixel
+$(x,y)$ tem os coeficientes $w(s,t)$ nas colunas dos pixels $(x+s,y+t)$ e zero no resto, de modo que $W$ é esparsa e
+tem estrutura de Toeplitz em blocos. Na implementação não montamos $W$; ela serve para mostrar que o filtro é uma
+transformação linear do espaço das imagens.</p>
+
+<div class="bloco"><b>Proposição 2 (normalização).</b> Se $\sum_{s,t} w(s,t) = 1$, uma região de intensidade
+constante $f \equiv k$ é preservada: $g \equiv k$.<br>
+<i>Demonstração.</i> $g(x,y) = \sum_{s,t} w(s,t)\,k = k\sum_{s,t}w(s,t) = k$. $\blacksquare$<br>
+Por isso o filtro de suavização não escurece nem clareia o papel; ele só altera as regiões onde há variação (ruído e bordas).</div>
+
+<p><b>Máscara gaussiana.</b> A gaussiana contínua
+$G_\sigma(s,t) = \frac{1}{2\pi\sigma^2}e^{-(s^2+t^2)/2\sigma^2}$ dá mais peso ao centro e decai com a distância.
+A aproximação discreta $3\times3$ usada é</p>
+$$w_G = \frac{1}{16}\begin{bmatrix}1&2&1\\2&4&2\\1&2&1\end{bmatrix} = \frac{1}{4}\begin{bmatrix}1\\2\\1\end{bmatrix}\cdot\frac{1}{4}\begin{bmatrix}1&2&1\end{bmatrix} = \mathbf{u}\,\mathbf{v}^T,$$
+<p>cuja soma é $16/16 = 1$ (Proposição 2 se aplica).</p>
+
+<div class="bloco"><b>Proposição 3 (separabilidade).</b> Se $w(s,t) = u(s)\,v(t)$ (isto é, $w = \mathbf{u}\mathbf{v}^T$ tem
+posto 1), então $w\star f = u\star_{\text{col}}(v\star_{\text{lin}} f)$: filtrar com $w$ equivale a filtrar cada linha com
+$v$ e, em seguida, cada coluna com $u$.<br>
+<i>Demonstração.</i>
+$g(x,y) = \sum_{s}\sum_{t} u(s)v(t) f(x+s,y+t) = \sum_{s} u(s)\underbrace{\Big[\sum_t v(t) f(x+s,y+t)\Big]}_{h(x+s,\,y)}
+= \sum_s u(s)\,h(x+s,y)$, onde $h = v\star_{\text{lin}} f$ é a filtragem das linhas. A última soma é a filtragem das
+colunas de $h$ por $u$. $\blacksquare$<br>
+A gaussiana contínua também é separável, pois $e^{-(s^2+t^2)/2\sigma^2} = e^{-s^2/2\sigma^2}\cdot e^{-t^2/2\sigma^2}$.
+<b>Custo:</b> uma máscara $k\times k$ direta faz $k^2$ multiplicações por pixel; a versão separada faz $2k$. A imagem toda
+custa $O(MNk^2)$ contra $O(MNk)$.</div>
+
+<p><b>Exemplo numérico.</b> Considere o recorte $5\times5$ abaixo, com uma borda vertical (papel escuro → claro) e um
+pixel de ruído de valor 90 na posição $(2,1)$:</p>
+$$f = \begin{bmatrix}10&10&10&200&200\\10&10&10&200&200\\10&\mathbf{90}&10&200&200\\10&10&10&200&200\\10&10&10&200&200\end{bmatrix}.$$
+<p>Aplicando $w_G$ às 9 posições onde a máscara cabe inteira (pixels internos), obtemos, por exemplo, para o centro
+$(2,2)$:</p>
+$$g(2,2) = \tfrac{1}{16}\big[1\cdot10+2\cdot10+1\cdot200+2\cdot90+4\cdot10+2\cdot200+1\cdot10+2\cdot10+1\cdot200\big] = \tfrac{1080}{16} = 67{,}5,$$
+$$g = \begin{bmatrix}20&62{,}5&152{,}5\\30&67{,}5&152{,}5\\20&62{,}5&152{,}5\end{bmatrix}.$$
+<p>O pico isolado de 90 virou 30 na posição dele: o ruído foi espalhado e atenuado. A borda continua visível, mas
+suavizada (10 → 62,5 → 152,5 → 200).</p>
+
+<p><b>Sobel (gradiente).</b> As máscaras</p>
+$$S_x = \begin{bmatrix}-1&0&1\\-2&0&2\\-1&0&1\end{bmatrix} = \begin{bmatrix}1\\2\\1\end{bmatrix}\begin{bmatrix}-1&0&1\end{bmatrix},\qquad S_y = S_x^T$$
+<p>aproximam as derivadas parciais $\partial f/\partial y$ e $\partial f/\partial x$ (diferença central suavizada) e também
+são separáveis pela Proposição 3. A magnitude do gradiente é $\|\nabla f\| \approx \sqrt{(S_x\star f)^2+(S_y\star f)^2}$.
+No exemplo, $S_x\star f$ vale 0 na região plana e 760 sobre a borda. A média de $\|\nabla f\|^2$ na imagem mede a nitidez;
+uma foto tremida tem bordas fracas e valor baixo, e a aplicação pede outra foto.</p>
+
+<h3>5.3 Limiarização</h3>
+<p>A binarização produz $B(x,y) = 1$ se $g(x,y) < T$ (tinta) e $0$ caso contrário (papel).</p>
+<p><b>Otsu (limiar global).</b> Com o histograma normalizado $p_i$ ($i=0,\dots,255$), para cada candidato $T$ definem-se
+$\omega_0(T)=\sum_{i<T}p_i$, $\omega_1 = 1-\omega_0$ e as médias $\mu_0,\mu_1$ das duas classes. O limiar escolhido maximiza
+a variância entre classes</p>
+$$\sigma_B^2(T) = \omega_0(T)\,\omega_1(T)\,\big(\mu_0(T)-\mu_1(T)\big)^2,$$
+<p>o que equivale a minimizar a variância dentro das classes, porque a variância total é constante. A busca é exaustiva nos 256 valores.</p>
+<p><b>Limiarização adaptativa.</b> Quando há sombra, um limiar único falha. Usa-se então
+$T(x,y) = (m\star g)(x,y) - C$, onde $m$ é a máscara de média $k\times k$ (todos os coeficientes iguais a $1/k^2$). O limiar local
+é, ele mesmo, uma convolução, com as propriedades da §5.2 (linear, normalizada e separável).</p>
+
+<h3 class="pb">5.4 Transformações geométricas em coordenadas homogêneas</h3>
+<p>Um ponto $(x,y)$ do plano é representado pelo vetor $\mathbf{p} = (x,y,1)^T$. Mais geralmente, $(X,Y,W)^T$ com $W\neq0$
+representa o ponto $(X/W,\,Y/W)$, de modo que vetores proporcionais representam o mesmo ponto:
+$\mathbf{p}\sim\lambda\mathbf{p}$, $\lambda\ne0$.</p>
+<p>As transformações básicas citadas no enunciado tornam-se todas multiplicações por matrizes $3\times3$:</p>
+$$T(t_x,t_y)=\begin{bmatrix}1&0&t_x\\0&1&t_y\\0&0&1\end{bmatrix},\quad
+S(s_x,s_y)=\begin{bmatrix}s_x&0&0\\0&s_y&0\\0&0&1\end{bmatrix},\quad
+R(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{bmatrix}.$$
+
+<div class="bloco"><b>Proposição 4.</b> A translação $\tau(\mathbf{x}) = \mathbf{x}+\mathbf{t}$ ($\mathbf{t}\neq\mathbf{0}$) não é linear em
+$\mathbb{R}^2$, mas é a restrição de uma transformação linear de $\mathbb{R}^3$ ao plano $W=1$.<br>
+<i>Demonstração.</i> Toda transformação linear leva $\mathbf{0}$ em $\mathbf{0}$, mas $\tau(\mathbf{0})=\mathbf{t}\ne\mathbf{0}$; logo $\tau$ não é linear.
+Por outro lado, $T(t_x,t_y)\,(x,y,1)^T = (x+t_x,\ y+t_y,\ 1)^T$, e $\mathbf{p}\mapsto T\mathbf{p}$ é linear em $\mathbb{R}^3$. $\blacksquare$<br>
+Esse é o motivo de usar coordenadas homogêneas: translação, escala, rotação e perspectiva passam a ser tratadas da
+mesma forma, como produtos de matrizes.</div>
+
+<div class="bloco"><b>Proposição 5 (composição e inversa).</b> Aplicar $A$ e depois $B$ equivale a aplicar a matriz $BA$; e
+$T(t_x,t_y)^{-1}=T(-t_x,-t_y)$, $S(s_x,s_y)^{-1}=S(1/s_x,1/s_y)$, $R(\theta)^{-1}=R(-\theta)=R(\theta)^T$.<br>
+<i>Demonstração.</i> $B(A\mathbf{p}) = (BA)\mathbf{p}$ pela associatividade do produto de matrizes. Para a rotação,
+$R(\theta)^TR(\theta)$ tem entradas $\cos^2\theta+\sin^2\theta=1$ na diagonal do bloco $2\times2$ e
+$-\cos\theta\sin\theta+\sin\theta\cos\theta=0$ fora dela; logo $R^TR=I$. As outras duas são verificadas multiplicando. $\blacksquare$<br>
+Exemplo: girar o cartão de $\theta$ em torno do seu centro $(c_x,c_y)$ é $T(c_x,c_y)\,R(\theta)\,T(-c_x,-c_y)$.</div>
+
+<p>Todas essas matrizes têm a última linha $(0,0,1)$; são as transformações <b>afins</b>, que preservam o paralelismo.
+Uma foto em perspectiva <i>não</i> preserva paralelismo (os lados do cartão convergem), e por isso a transformação
+procurada precisa ter a última linha livre, que é o caso da homografia.</p>
+
+<h3>5.5 Homografia e correção de perspectiva</h3>
+<p><b>Definição.</b> Uma homografia é uma transformação $\mathbf{p}'\sim H\mathbf{p}$ com $H\in\mathbb{R}^{3\times3}$ invertível. Em
+coordenadas cartesianas:</p>
+$$u = \frac{h_{11}x+h_{12}y+h_{13}}{h_{31}x+h_{32}y+h_{33}},\qquad v = \frac{h_{21}x+h_{22}y+h_{23}}{h_{31}x+h_{32}y+h_{33}}.$$
+<p>A divisão pelo denominador $w = h_{31}x+h_{32}y+h_{33}$ é o que produz a perspectiva: pontos mais distantes da câmera têm
+$w$ maior e ficam “encolhidos”. Quando $h_{31}=h_{32}=0$, $w$ é constante e a homografia se reduz a uma transformação afim (§5.4).</p>
+
+<div class="bloco"><b>Proposição 6 (por que a homografia é o modelo certo).</b> A imagem de um plano fotografado por uma
+câmera pinhole é uma homografia do plano.<br>
+<i>Demonstração.</i> No modelo pinhole, um ponto do mundo $(X,Y,Z)$ é projetado em
+$\mathbf{p}\sim K\,[\,\mathbf{r}_1\ \mathbf{r}_2\ \mathbf{r}_3\ \mathbf{t}\,]\,(X,Y,Z,1)^T$, onde $K$ ($3\times3$, invertível) são os parâmetros
+internos da câmera e $[\mathbf{r}_1\,\mathbf{r}_2\,\mathbf{r}_3]$, $\mathbf{t}$ são a rotação e a posição da câmera. Escolhendo o
+sistema de coordenadas com o cartão no plano $Z=0$, a terceira coluna é multiplicada por zero:
+$\mathbf{p}\sim K\,[\,\mathbf{r}_1\ \mathbf{r}_2\ \mathbf{t}\,]\,(X,Y,1)^T = H\,(X,Y,1)^T$. Logo a relação entre os pontos do cartão e os
+da foto é dada por uma única matriz $3\times3$. $\blacksquare$<br>
+Isso vale para qualquer inclinação e distância da câmera, desde que o cartão esteja plano.</div>
+
+<p><b>Graus de liberdade.</b> Como $H$ e $\lambda H$ definem a mesma transformação, $H$ tem $9-1=8$ graus de liberdade.
+Fixamos $h_{33}=1$, o que é possível sempre que $h_{33}\neq0$ (a origem do sistema de origem não é levada ao infinito;
+é o caso aqui, porque o canto do cartão aparece na foto).</p>
+
+<p><b>Montagem do sistema linear.</b> Multiplicando as equações de $u$ e $v$ pelo denominador (com $h_{33}=1$):</p>
+$$\begin{aligned}
+h_{11}x + h_{12}y + h_{13} - u\,x\,h_{31} - u\,y\,h_{32} &= u,\\
+h_{21}x + h_{22}y + h_{23} - v\,x\,h_{31} - v\,y\,h_{32} &= v.
+\end{aligned}$$
+<p>As equações são <b>lineares nas incógnitas</b> $\mathbf{h}=(h_{11},h_{12},h_{13},h_{21},h_{22},h_{23},h_{31},h_{32})^T$. Cada
+correspondência $(x_i,y_i)\mapsto(u_i,v_i)$ dá duas equações; as quatro marcas dão o sistema $A\mathbf{h}=\mathbf{b}$, $8\times8$:</p>
+$$\begin{bmatrix}
+x_i & y_i & 1 & 0 & 0 & 0 & -u_ix_i & -u_iy_i\\
+0 & 0 & 0 & x_i & y_i & 1 & -v_ix_i & -v_iy_i
+\end{bmatrix}_{i=1..4}\mathbf{h} = \begin{bmatrix}u_i\\v_i\end{bmatrix}_{i=1..4}.$$
+
+<div class="bloco"><b>Teorema 1 (existência e unicidade).</b> Sejam $\mathbf{p}_1,\dots,\mathbf{p}_4$ e $\mathbf{q}_1,\dots,\mathbf{q}_4$ pontos do
+plano tais que, em cada quádrupla, três pontos quaisquer não são colineares. Então existe uma homografia $H$, única a menos
+de escala, com $H\mathbf{p}_i\sim\mathbf{q}_i$ para $i=1,\dots,4$.<br>
+<i>Demonstração.</i> Três pontos são colineares se e só se seus vetores homogêneos são linearmente dependentes (os três
+estariam num mesmo plano de $\mathbb{R}^3$ passando pela origem). Logo $\mathbf{p}_1,\mathbf{p}_2,\mathbf{p}_3$ formam uma base de
+$\mathbb{R}^3$ e existem $\lambda_1,\lambda_2,\lambda_3$ com $\mathbf{p}_4 = \lambda_1\mathbf{p}_1+\lambda_2\mathbf{p}_2+\lambda_3\mathbf{p}_3$. Nenhum
+$\lambda_j$ é zero: se, por exemplo, $\lambda_3=0$, então $\mathbf{p}_1,\mathbf{p}_2,\mathbf{p}_4$ seriam dependentes, isto é, colineares.<br>
+<u>Existência.</u> A matriz $P = [\lambda_1\mathbf{p}_1\ \lambda_2\mathbf{p}_2\ \lambda_3\mathbf{p}_3]$ é invertível e leva
+$\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3,(1,1,1)^T$ em $\lambda_1\mathbf{p}_1,\lambda_2\mathbf{p}_2,\lambda_3\mathbf{p}_3,\mathbf{p}_4$. Do mesmo modo se
+constrói $Q$ para os $\mathbf{q}_i$. Então $H = QP^{-1}$ leva cada $\mathbf{p}_i$ num múltiplo de $\mathbf{q}_i$.<br>
+<u>Unicidade.</u> Se $H$ e $H'$ servem, $G = P^{-1}H'^{-1}HP$ leva $\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3$ em múltiplos de si mesmos, logo
+é diagonal, $G=\operatorname{diag}(a,b,c)$; e leva $(1,1,1)^T$ em $(a,b,c)^T\sim(1,1,1)^T$, logo $a=b=c$. Assim $G=aI$ e
+$H = aH'$. $\blacksquare$<br>
+No nosso caso, as marcas formam um retângulo no cartão e um quadrilátero convexo na foto, e nenhuma das duas quádruplas tem
+três pontos colineares. Portanto o sistema $8\times8$ tem solução única.</div>
+
+<p><b>Exemplo numérico.</b> Suponha que os centroides das marcas na foto sejam (sup.-esq., sup.-dir., inf.-dir., inf.-esq.)
+$(112,95)$, $(598,140)$, $(631,812)$, $(70,760)$, e que o cartão corrigido tenha $500\times700$ pixels, com destinos
+$(0,0)$, $(500,0)$, $(500,700)$, $(0,700)$. Resolvendo $A\mathbf{h}=\mathbf{b}$:</p>
+$$H \approx \begin{bmatrix}1{,}0433 & 0{,}0659 & -123{,}11\\ -0{,}1141 & 1{,}2321 & -104{,}27\\ -2{,}164\times10^{-5} & 2{,}353\times10^{-4} & 1\end{bmatrix},\qquad \det H \approx 1{,}319.$$
+<p>Verificação no canto inferior direito: $H(631,812,1)^T \approx (588{,}71;\ 824{,}19;\ 1{,}1774)^T$, e dividindo por
+$w=1{,}1774$ obtemos $(500{,}0;\ 700{,}0)$, como esperado. Note que $w$ vale cerca de 1,02 nos cantos de cima e 1,18 nos de baixo:
+a parte de baixo do cartão estava mais perto da câmera e aparecia maior na foto, e a divisão por $w$ compensa isso.
+O mesmo $H$ foi obtido com <code>cv2.getPerspectiveTransform</code>.</p>
+
+<h3>5.6 Mapeamento inverso e interpolação bilinear</h3>
+<p><b>Por que o mapeamento inverso.</b> Se percorrermos os pixels da foto e mandarmos cada um para $H\mathbf{p}$, alguns pixels do
+cartão corrigido não recebem nenhum valor (buracos) e outros recebem vários. Em vez disso, percorremos cada pixel
+$\mathbf{q}$ do cartão corrigido e buscamos de onde ele veio:</p>
+$$\mathbf{p}\sim H^{-1}\mathbf{q}.$$
+<p>$H^{-1}$ existe porque $\det H\neq0$; pelo Teorema 1, $H = QP^{-1}$ é produto de matrizes invertíveis. Assim todo pixel de saída
+recebe exatamente um valor. No exemplo, o centro do cartão $(250,350)$ vem do ponto $(352{,}90;\ 427{,}81)$ da foto, que
+não tem coordenadas inteiras.</p>
+
+<p><b>Interpolação bilinear.</b> Seja $\mathbf{p}=(x,y)$ com $x = i+\alpha$, $y=j+\beta$, $i,j$ inteiros e $\alpha,\beta\in[0,1)$. Com
+$f_{00}=f(i,j)$, $f_{10}=f(i+1,j)$, $f_{01}=f(i,j+1)$, $f_{11}=f(i+1,j+1)$:</p>
+$$\hat f(x,y) = (1-\alpha)(1-\beta)f_{00} + \alpha(1-\beta)f_{10} + (1-\alpha)\beta f_{01} + \alpha\beta f_{11}
+= \begin{bmatrix}1-\alpha & \alpha\end{bmatrix}\begin{bmatrix}f_{00}&f_{01}\\f_{10}&f_{11}\end{bmatrix}\begin{bmatrix}1-\beta\\\beta\end{bmatrix}.$$
+
+<div class="bloco"><b>Proposição 7.</b> (a) $\hat f$ coincide com $f$ nos quatro pixels vizinhos; (b) $\hat f$ é uma combinação
+convexa dos quatro valores, de modo que $\min f_{kl}\le\hat f\le\max f_{kl}$.<br>
+<i>Demonstração.</i> (a) Com $(\alpha,\beta)=(0,0)$ só o primeiro peso é não nulo e vale 1, logo $\hat f=f_{00}$; os outros cantos
+são análogos. (b) Os pesos são produtos de números em $[0,1]$, logo não negativos, e sua soma é
+$(1-\alpha)(1-\beta)+\alpha(1-\beta)+(1-\alpha)\beta+\alpha\beta = (1-\beta)\big[(1-\alpha)+\alpha\big] + \beta\big[(1-\alpha)+\alpha\big] = 1$.
+Uma média ponderada com pesos não negativos de soma 1 fica entre o menor e o maior valor. $\blacksquare$<br>
+A propriedade (b) garante que a reamostragem não cria valores fora da faixa original (não surgem pixels “mais pretos que
+o preto”), o que é importante para a leitura das bolinhas.</div>
+
+<h2 class="pb">6. Modelo matemático: Indução e Recorrência — flood fill</h2>
+<p>Para achar as quatro marcas, a imagem binária é dividida em <b>componentes conexas</b> (regiões de pixels de tinta que se
+tocam). Cada componente é obtida pelo algoritmo flood fill, definido por recorrência.</p>
+
+<h3>6.1 Definições</h3>
+<p>Seja $\Omega = \{0,\dots,M-1\}\times\{0,\dots,N-1\}$ o conjunto de pixels e $B:\Omega\to\{0,1\}$ a imagem binária. A
+<b>4-vizinhança</b> de $p=(x,y)$ é $N_4(p) = \{(x\pm1,y),\,(x,y\pm1)\}$. Um <b>caminho</b> de $p$ a $q$ é uma sequência
+$p=r_0,r_1,\dots,r_k=q$ com $r_{i+1}\in N_4(r_i)$ e $B(r_i)=1$ para todo $i$. Escrevemos $p\leftrightarrow q$ quando existe tal caminho.</p>
+
+<div class="bloco"><b>Proposição 8.</b> Sobre $S=\{p\in\Omega: B(p)=1\}$, a relação $\leftrightarrow$ é de equivalência.<br>
+<i>Demonstração.</i> Reflexiva: o caminho de comprimento $k=0$. Simétrica: $q\in N_4(p)\iff p\in N_4(q)$, então basta
+percorrer o caminho ao contrário. Transitiva: concatenando um caminho de $p$ a $q$ com um de $q$ a $r$, obtém-se um caminho de
+$p$ a $r$. $\blacksquare$<br>
+As classes de equivalência são as componentes conexas, e elas formam uma <b>partição</b> de $S$. Denotamos por $C(p_0)$ a
+componente que contém $p_0$.</div>
+
+<h3>6.2 Formulação por recorrência</h3>
+<p>Seja $V\subseteq\Omega$ o conjunto de pixels já visitados (inicialmente vazio). O procedimento $\textsf{FILL}(p)$ é definido por:</p>
+<ul>
+  <li><b>Caso base:</b> se $p\notin\Omega$, ou $B(p)=0$, ou $p\in V$, não faz nada e retorna.</li>
+  <li><b>Passo recursivo:</b> caso contrário, faz $V\leftarrow V\cup\{p\}$ e chama $\textsf{FILL}(q)$ para cada $q\in N_4(p)$.</li>
+</ul>
+<p>Em termos do conjunto pintado, a recorrência é</p>
+$$R(p) = \begin{cases}\varnothing, & p\notin\Omega \ \lor\ B(p)=0\ \lor\ p\in V \quad\text{(caso base)}\\[4pt]
+\{p\}\ \cup \displaystyle\bigcup_{q\in N_4(p)} R(q), & \text{caso contrário (passo recursivo).}\end{cases}$$
+
+<pre>FILL(p):
+    se p fora da imagem ou B[p] = 0 ou p em V:   # caso base
+        retorna
+    V := V ∪ {p}                                  # pinta p
+    para cada q em N4(p):                         # passo recursivo
+        FILL(q)</pre>
+
+<h3>6.3 Terminação</h3>
+<div class="bloco"><b>Teorema 2.</b> Para qualquer estado inicial, $\textsf{FILL}(p)$ termina.<br>
+<i>Demonstração</i> (indução forte em $n$ = número de pixels de $S$ ainda não visitados, $n = |S\setminus V|$).<br>
+<u>Base, $n=0$:</u> todo pixel com $B=1$ já está em $V$; então qualquer $p$ cai no caso base (ou está fora de $\Omega$, ou
+$B(p)=0$, ou $p\in V$) e a chamada retorna imediatamente.<br>
+<u>Passo indutivo:</u> suponha que $\textsf{FILL}$ termina sempre que há menos de $n$ pixels não visitados, e considere um estado com
+$n\ge1$. Se $p$ cai no caso base, termina. Senão, $p\in S\setminus V$ e é inserido em $V$, de modo que restam $n-1$ não
+visitados. Cada uma das (no máximo quatro) chamadas recursivas começa com no máximo $n-1$ não visitados, porque $V$ só cresce;
+pela hipótese de indução, cada uma termina. Logo $\textsf{FILL}(p)$ termina. $\blacksquare$</div>
+
+<h3>6.4 Correção</h3>
+<div class="bloco"><b>Teorema 3.</b> Se $V=\varnothing$ e $B(p_0)=1$, ao final de $\textsf{FILL}(p_0)$ temos $V = C(p_0)$.<br>
+<i>Demonstração.</i> Provamos as duas inclusões.<br>
+<u>($V\subseteq C(p_0)$) Nada fora da componente é pintado.</u> Por indução na ordem em que os pixels entram em $V$.
+<i>Base:</i> o primeiro pixel pintado é $p_0\in C(p_0)$. <i>Passo:</i> um pixel $q\neq p_0$ só é pintado dentro de uma chamada
+$\textsf{FILL}(q)$ feita por uma chamada $\textsf{FILL}(p)$ que já tinha pintado $p$; pela hipótese de indução, $p\in C(p_0)$.
+Como $q$ passou do caso base, $B(q)=1$, e $q\in N_4(p)$; logo $p\leftrightarrow q$, e por transitividade (Proposição 8)
+$q\in C(p_0)$.<br>
+<u>($C(p_0)\subseteq V$) Toda a componente é pintada.</u> Seja $q\in C(p_0)$ e $p_0=r_0,\dots,r_k=q$ um caminho. Por indução em $k$.
+<i>Base, $k=0$:</i> $q=p_0$, que é pintado na primeira chamada. <i>Passo:</i> suponha que $r_{k-1}$ foi pintado. Quando isso
+aconteceu, a chamada $\textsf{FILL}(r_{k-1})$ chamou $\textsf{FILL}(r_k)$, pois $r_k\in N_4(r_{k-1})$. Nessa chamada, ou $r_k$ já
+estava em $V$, ou não estava e, como $r_k\in\Omega$ e $B(r_k)=1$, foi pintado. Em ambos os casos $r_k\in V$ ao final (o final
+existe pelo Teorema 2). $\blacksquare$</div>
+
+<h3>6.5 Complexidade e versão iterativa</h3>
+<p>Cada pixel entra em $V$ no máximo uma vez e cada pixel pintado gera exatamente 4 chamadas. O número total de chamadas é,
+portanto, $1+4|C(p_0)|$, e o custo é $\Theta(|C(p_0)|)$. Para rotular a imagem inteira, percorremos $\Omega$ e iniciamos
+$\textsf{FILL}$ em cada pixel de $S$ ainda não visitado; como as componentes são disjuntas (Proposição 8), o custo total é $O(MN)$.</p>
+<p>A versão recursiva tem um problema prático: a profundidade da recursão pode chegar a $|C(p_0)|$, e o Python limita a pilha a
+cerca de 1000 chamadas. Uma marca de $60\times60$ pixels já tem 3600. Por isso a implementação usa uma <b>pilha explícita</b>:</p>
+<pre>FILL_ITERATIVO(p0):
+    pilha := [p0]
+    enquanto pilha não vazia:
+        p := desempilha(pilha)
+        se p fora da imagem ou B[p] = 0 ou p em V:   # mesmo caso base
+            continua
+        V := V ∪ {p}
+        empilha todos os q em N4(p)                  # chamadas pendentes</pre>
+<p>A pilha guarda exatamente as chamadas recursivas ainda pendentes, e o caso base e o passo são os mesmos. As demonstrações dos
+Teoremas 2 e 3 valem sem alteração, trocando “chamada $\textsf{FILL}(q)$” por “$q$ é desempilhado”. Na terminação, a quantidade
+$4\cdot|S\setminus V| + |\text{pilha}|$ diminui a cada iteração: se $p$ cai no caso base, a pilha perde um elemento; senão,
+$|S\setminus V|$ cai 1 (−4) e a pilha ganha 3 (−1+4).</p>
+
+<h3>6.6 Seleção das marcas</h3>
+<p>Para cada componente $C$ calculam-se a área $|C|$, a caixa envolvente (altura $h$, largura $\ell$) e o centroide
+$\bar{\mathbf{c}} = \frac{1}{|C|}\sum_{p\in C}p$. Uma componente é candidata a marca se a área estiver na faixa esperada, se
+$h/\ell\approx1$ (quadrada) e se o preenchimento $|C|/(h\ell)$ for próximo de 1 (maciça). Das candidatas, escolhem-se as quatro
+mais próximas dos cantos da imagem. A ordem sup.-esq., sup.-dir., inf.-dir., inf.-esq. é obtida pelas somas e diferenças das
+coordenadas: o sup.-esq. minimiza $x+y$, o inf.-dir. maximiza $x+y$, e os outros dois são os extremos de $y-x$. Se não houver
+quatro candidatas, a aplicação pede que a foto seja tirada de novo.</p>
+
+<h2>7. Leitura das marcações e cálculo da nota</h2>
+<p>No cartão corrigido, a alternativa $j$ da questão $i$ ocupa uma célula conhecida $C_{ij}$. A <b>densidade de tinta</b> é</p>
+$$d_{ij} = \frac{1}{|C_{ij}|}\sum_{p\in C_{ij}} B(p)\ \in[0,1].$$
+<p>A alternativa é considerada marcada se $d_{ij}\ge\tau$ (o limiar $\tau$ será calibrado com fotos de teste). Formamos a matriz de
+respostas $R\in\{0,1\}^{n\times5}$, com $R_{ij}=[d_{ij}\ge\tau]$, e o gabarito $G\in\{0,1\}^{n\times5}$, em que cada linha tem um único
+1 na alternativa correta. A questão $i$ é:</p>
+<ul>
+  <li><b>em branco</b> se $\|R_i\|_1 = 0$;</li>
+  <li><b>anulada</b> (marcação dupla) se $\|R_i\|_1 > 1$;</li>
+  <li><b>certa</b> se $\|R_i\|_1 = 1$ e $\langle R_i, G_i\rangle = 1$.</li>
+</ul>
+$$\text{nota} = \sum_{i=1}^{n} \langle R_i, G_i\rangle\cdot[\,\|R_i\|_1 = 1\,].$$
+<p>O fator $[\|R_i\|_1=1]$ impede que marcar todas as alternativas conte como acerto. Para atribuir pesos diferentes às
+questões, basta multiplicar cada termo por $p_i$.</p>
+
+<h2>8. Complexidade do pipeline</h2>
+<p>Para uma foto de $M\times N$ pixels, máscara $k\times k$ e cartão corrigido de $M'\times N'$ pixels:</p>
+<table>
+  <tr><th>Etapa</th><th>Custo</th></tr>
+  <tr><td>Tons de cinza</td><td>$O(MN)$</td></tr>
+  <tr><td>Convolução gaussiana (direta / separável)</td><td>$O(MNk^2)$ / $O(MNk)$</td></tr>
+  <tr><td>Otsu (histograma + busca)</td><td>$O(MN + 256)$</td></tr>
+  <tr><td>Rotulação por flood fill</td><td>$O(MN)$</td></tr>
+  <tr><td>Homografia (sistema $8\times8$, eliminação de Gauss)</td><td>$O(1)$ (tamanho fixo)</td></tr>
+  <tr><td>Mapeamento inverso + bilinear</td><td>$O(M'N')$</td></tr>
+  <tr><td>Leitura das bolinhas</td><td>$O(M'N')$ no pior caso; $O(n\cdot 5)$ células</td></tr>
+</table>
+<p>O custo total é linear no número de pixels, $O(MNk + M'N')$, o que é compatível com o processamento de uma foto de celular
+em poucos segundos.</p>
+
+<h2>9. Próximos passos</h2>
+<ul>
+  <li><b>Entrega 2 (12/11):</b> diagrama de arquitetura (celular → API → pipeline), pseudocódigo de cada etapa e especificação das
+  bibliotecas.</li>
+  <li><b>Entrega 3 (29/11):</b> protótipo executável que recebe a foto e devolve a nota, com o núcleo matemático implementado à
+  mão e testado contra o OpenCV, repositório organizado e README.</li>
+  <li>Projeto e impressão do cartão-resposta (4 marcas + grade de 20 questões × 5 alternativas) e coleta de fotos de teste em
+  condições variadas (fundo claro e escuro, inclinação, sombra, marcação fraca e dupla).</li>
+</ul>
+
+<h2>10. Referências</h2>
+<ol>
+  <li>GONZALEZ, R. C.; WOODS, R. E. <i>Processamento Digital de Imagens</i>. 3. ed. São Paulo: Pearson, 2010.</li>
+  <li>HARTLEY, R.; ZISSERMAN, A. <i>Multiple View Geometry in Computer Vision</i>. 2. ed. Cambridge University Press, 2004.</li>
+  <li>MENEZES, P. B. <i>Matemática Discreta para Computação e Informática</i>. 4. ed. Porto Alegre: Bookman, 2013.</li>
+  <li>STEIN, C.; DRYSDALE, R. L.; BOGART, K. <i>Matemática Discreta para Ciência da Computação</i>. São Paulo: Pearson, 2013.</li>
+  <li>FRIGERI, S. R. et al. <i>Computação Gráfica</i>. Porto Alegre: SAGAH, 2018.</li>
+  <li>OTSU, N. A Threshold Selection Method from Gray-Level Histograms. <i>IEEE Transactions on Systems, Man, and Cybernetics</i>,
+  v. 9, n. 1, p. 62–66, 1979.</li>
+</ol>
+
+</body>
+</html>
