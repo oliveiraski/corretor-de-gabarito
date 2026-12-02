@@ -130,3 +130,4 @@ npx playwright test
 - Entrega 1, modelagem matemática: `entregas/Entrega1-Modelagem.pdf`
 - Entrega 2, engenharia: `entregas/Entrega 2.pdf`
 - Entrega 3, protótipo: este repositório
+- Relatório final (junta as entregas e traz os testes com fotos reais e os resultados): `relatorio-final/`

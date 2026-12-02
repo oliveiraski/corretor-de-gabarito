@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/icone.svg">
+<title>O Corretor - slides</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b1220; color: #e8edf7; font: 15px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { display: flex; flex-direction: column; user-select: none; }
+  .palco { flex: 1; min-height: 0; display: grid; place-items: center; padding: 12px; position: relative; }
+  .palco img { max-width: 100%; max-height: 100%; aspect-ratio: 16 / 9; object-fit: contain; box-shadow: 0 8px 30px rgba(0,0,0,.45); background: #fff; }
+  .lado { position: absolute; top: 0; bottom: 0; width: 50%; cursor: pointer; }
+  .lado.ant { left: 0; } .lado.prox { right: 0; }
+  .barra { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 16px 14px; }
+  button { font: inherit; background: #1b2740; color: #e8edf7; border: 1px solid #2a3650; border-radius: 8px; padding: 7px 14px; cursor: pointer; }
+  button:hover { background: #24334f; }
+  button:disabled { opacity: .4; cursor: default; }
+  .conta { min-width: 60px; text-align: center; color: #9aa5bb; font-variant-numeric: tabular-nums; }
+  button { white-space: nowrap; }
+  @media (max-width: 480px) { .txt { display: none; } }
+  :fullscreen .barra { display: none; }
+  :fullscreen .palco { padding: 0; }
+  :fullscreen .palco img { box-shadow: none; }
+</style>
+</head>
+<body>
+  <div class="palco">
+    <img id="slide" src="/slide/1.png" alt="Slide 1 de 9">
+    <div class="lado ant" id="zona-ant"></div>
+    <div class="lado prox" id="zona-prox"></div>
+  </div>
+  <div class="barra">
+    <button id="ant" aria-label="Slide anterior">← <span class="txt">Anterior</span></button>
+    <span class="conta" id="conta"></span>
+    <button id="prox" aria-label="Próximo slide"><span class="txt">Próximo</span> →</button>
+    <button id="tela" aria-label="Tela cheia">Tela cheia</button>
+  </div>
+<script>
+  // slides exportados do powerpoint, 1.png ate N.png
+  const TOTAL = 9
+  const img = document.getElementById('slide')
+  let n = Math.min(Math.max(parseInt(location.hash.slice(1)) || 1, 1), TOTAL)
+
+  // baixa todos de uma vez pra nao piscar na troca
+  for (let i = 1; i <= TOTAL; i++) new Image().src = `/slide/${i}.png`
+
+  function mostrar() {
+    img.src = `/slide/${n}.png`
+    img.alt = `Slide ${n} de ${TOTAL}`
+    document.getElementById('conta').textContent = `${n} / ${TOTAL}`
+    document.getElementById('ant').disabled = n === 1
+    document.getElementById('prox').disabled = n === TOTAL
+    history.replaceState(null, '', `#${n}`)
+  }
+  const ir = (d) => { n = Math.min(Math.max(n + d, 1), TOTAL); mostrar() }
+  const telaCheia = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()
+
+  document.getElementById('ant').onclick = () => ir(-1)
+  document.getElementById('prox').onclick = () => ir(1)
+  document.getElementById('zona-ant').onclick = () => ir(-1)
+  document.getElementById('zona-prox').onclick = () => ir(1)
+  document.getElementById('tela').onclick = telaCheia
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); ir(1) }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); ir(-1) }
+    else if (e.key === 'Home') { n = 1; mostrar() }
+    else if (e.key === 'End') { n = TOTAL; mostrar() }
+    else if (e.key === 'f' || e.key === 'F') telaCheia()
+  })
+  // arrastar no celular
+  let x0 = null
+  addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX }, { passive: true })
+  addEventListener('touchend', (e) => {
+    if (x0 === null) return
+    const dx = e.changedTouches[0].clientX - x0
+    if (Math.abs(dx) > 50) ir(dx < 0 ? 1 : -1)
+    x0 = null
+  })
+  mostrar()
+</script>
+</body>
+</html>

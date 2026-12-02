@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/icone.svg">
+<title>Quiz da apresentação</title>
+<style>
+  :root {
+    --fundo: #f4f6fa; --cartao: #ffffff; --texto: #14213d; --apagado: #5b6478;
+    --borda: #d9dfea; --azul: #0b4596; --certa: #1f7a3f; --certa-fundo: #e3f4e8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fundo: #0e1420; --cartao: #172033; --texto: #e8edf7; --apagado: #9aa5bb;
+      --borda: #2a3650; --azul: #6ea2f0; --certa: #5fd08a; --certa-fundo: #173527;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--fundo); color: var(--texto);
+    font: 18px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  .sub { color: var(--apagado); margin: 0 0 28px; }
+  .q {
+    background: var(--cartao); border: 1px solid var(--borda); border-radius: 14px;
+    padding: 20px 22px; margin-bottom: 16px;
+  }
+  .q h2 { font-size: 20px; margin: 0 0 14px; font-weight: 600; }
+  .q h2 span { color: var(--azul); margin-right: 6px; }
+  ol { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+  li {
+    display: flex; gap: 12px; align-items: center; padding: 8px 12px;
+    border: 1px solid var(--borda); border-radius: 10px; transition: background .2s, border-color .2s;
+  }
+  li b {
+    display: inline-grid; place-items: center; width: 30px; height: 30px; flex-shrink: 0;
+    border: 2px solid var(--apagado); border-radius: 50%; font-size: 15px;
+  }
+  li.certa { background: var(--certa-fundo); border-color: var(--certa); color: var(--certa); font-weight: 600; }
+  li.certa b { background: var(--certa); border-color: var(--certa); color: var(--cartao); }
+  button {
+    font: inherit; font-size: 16px; padding: 8px 16px; border-radius: 10px; cursor: pointer;
+    background: var(--azul); color: #fff; border: 0;
+  }
+  @media (prefers-color-scheme: dark) { button { color: #0e1420; } }
+  button:hover { filter: brightness(1.1); }
+  .extra { color: var(--apagado); font-size: 15px; margin: 12px 0 0; display: none; }
+  .q.aberta .extra { display: block; }
+  .formula { overflow-x: auto; overflow-y: hidden; margin: 0 0 16px; padding: 8px 0; font-size: 18px; }
+  .todas { margin: 8px 0 24px; background: transparent; color: var(--azul); border: 1px solid var(--azul); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Quiz da apresentação</h1>
+  <p class="sub">Marque uma alternativa por questão no cartão.</p>
+
+  <div id="questoes"></div>
+  <button class="todas" id="todas">Ver todas as respostas</button>
+</main>
+<script>
+  const questoes = [
+    { p: 'Quanto é 15% de 240?', alt: ['24', '32', '36', '48'], certa: 2 },
+    { p: 'Em Vingadores: Ultimato, o que o Tony Stark diz logo antes de estalar os dedos?', alt: ['"Eu sou o Homem de Ferro."', '"Vingadores, avante."', '"Eu te amo 3000."', '"Eu aguento isso o dia todo."'], certa: 0 },
+    { p: 'Quantas arestas tem um cubo?', alt: ['6', '8', '10', '12'], certa: 3 },
+    { p: 'Em qual planeta um dia (uma volta em torno de si) dura mais que um ano (uma volta em torno do Sol)?', alt: ['Mercúrio', 'Vênus', 'Marte', 'Netuno'], certa: 1 },
+    { p: 'Quais são as 10 primeiras casas decimais de π?', alt: ['3,1415926353', '3,1415962535', '3,1415926535', '3,1415926545'], certa: 2,
+      extra: 'π = 3,1415926535 8979... As outras trocam ou mudam um dígito só.' },
+  ]
+  const L = 'ABCD'
+  const caixa = document.getElementById('questoes')
+  questoes.forEach((q, i) => {
+    const d = document.createElement('section')
+    d.className = 'q'
+    const tex = (s, bloco) => window.katex ? katex.renderToString(s, { displayMode: bloco, throwOnError: false }) : s
+    d.innerHTML = `<h2><span>${i + 1}.</span>${q.p}</h2>
+      ${q.formula ? `<div class="formula">${tex(innerWidth < 720 && q.formulaCel ? q.formulaCel : q.formula, true)}</div>` : ''}
+      <ol>${q.alt.map((a, j) => `<li data-j="${j}"><b>${L[j]}</b>${q.mat ? tex(a, false) : a}</li>`).join('')}</ol>
+      <button>Ver resposta</button>${q.extra ? `<p class="extra">${q.extra}</p>` : ''}`
+    const bt = d.querySelector('button')
+    bt.onclick = () => mostrar(d, q, bt)
+    caixa.appendChild(d)
+  })
+  function mostrar(d, q, bt) {
+    d.classList.add('aberta')
+    d.querySelector(`li[data-j="${q.certa}"]`).classList.add('certa')
+    bt.textContent = `Resposta: ${L[q.certa]}`
+    bt.disabled = true
+  }
+  document.getElementById('todas').onclick = () =>
+    document.querySelectorAll('.q').forEach((d, i) => mostrar(d, questoes[i], d.querySelector('button')))
+</script>
+</body>
+</html>

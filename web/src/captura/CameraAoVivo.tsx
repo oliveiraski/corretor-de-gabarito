@@ -86,6 +86,7 @@ export function CameraAoVivo({ aoObter, aoFalhar, lendo = false, pausada = false
     armado: true,
     hist: [] as Ponto[][],
     fora: 0,
+    firmes: 0,
     disparando: false,
     lendo,
     pausada,
@@ -238,9 +239,13 @@ export function CameraAoVivo({ aoObter, aoFalhar, lendo = false, pausada = false
       v.hist.push(r.cantos)
       if (v.hist.length > CAMERA.quadrosEstaveis) v.hist.shift()
       const nitido = r.nitidez >= CAMERA.nitidezMin
+      const parado = v.hist.length >= CAMERA.quadrosEstaveis && mexida(v.hist, r.w, r.h) <= CAMERA.mexidaMax
+      // tremidinha no meio nao zera tudo, so desconta
+      v.firmes = parado ? v.firmes + 1 : Math.max(0, v.firmes - 2)
+      const paciencia = v.firmes >= CAMERA.quadrosPaciencia && r.nitidez >= CAMERA.nitidezMinParado
       desenhar(r.cantos, nitido)
       setFase('firme')
-      if (nitido && v.hist.length >= CAMERA.quadrosEstaveis && mexida(v.hist, r.w, r.h) <= CAMERA.mexidaMax) {
+      if (parado && (nitido || paciencia)) {
         setFase('lendo')
         void disparar()
       }

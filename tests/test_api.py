@@ -716,6 +716,11 @@ def test_asset_velho_e_inexistente(tmp_path, monkeypatch):
         pagina("assets/Tela-sumiu.js")
     assert e.value.status_code == 404
     assert pagina("turmas/1").path.name == "index.html"
+    (web / "slide").mkdir()
+    (web / "slide" / "index.html").write_text("<html>slides</html>")
+    assert pagina("slide").path.parent.name == "slide"
+    assert pagina("slide/").path.parent.name == "slide"
+    assert pagina("turmas/1").path.parent == web
     # deploy novo: copia os atuais pra pasta dos velhos
     main.guardar_assets()
     assert (velhos / "Tela-novo.js").exists()

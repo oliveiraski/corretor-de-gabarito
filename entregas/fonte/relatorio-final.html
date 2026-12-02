@@ -1,0 +1,1518 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Relatório Final - Corretor de Gabarito</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','svg']})"></script>
+<style>
+  @page { size: A4; margin: 2.2cm 2cm 2.2cm 2.5cm; }
+  body { font-family: "Times New Roman", Georgia, serif; font-size: 12pt; line-height: 1.45; color: #111; text-align: justify; }
+  h1 { font-size: 16pt; margin: 0 0 .6em; }
+  h2 { font-size: 13.5pt; margin: 1.4em 0 .5em; page-break-after: avoid; }
+  h3 { font-size: 12pt; margin: 1.1em 0 .4em; page-break-after: avoid; }
+  p { margin: .45em 0; }
+  table { border-collapse: collapse; width: 100%; margin: .7em 0; font-size: 10.5pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #888; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  .capa { height: 25cm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; page-break-after: always; }
+  .capa .topo { font-size: 13pt; line-height: 1.6; }
+  .capa .titulo { font-size: 20pt; font-weight: bold; }
+  .capa .sub { font-size: 14pt; margin-top: .6em; }
+  .capa .autor { font-size: 12.5pt; line-height: 1.7; }
+  .bloco { border-left: 3px solid #555; padding: .3em .8em; margin: .8em 0; background: #f6f6f6; page-break-inside: avoid; }
+  .bloco b:first-child { display: block; margin-bottom: .2em; }
+  .fig { text-align: center; margin: 1em 0; page-break-inside: avoid; }
+  .fig .leg { font-size: 10pt; margin-top: .3em; }
+  pre { font-family: Consolas, monospace; font-size: 10pt; background: #f6f6f6; padding: .6em .8em; border: 1px solid #ddd; page-break-inside: avoid; }
+  .sumario li { margin: .15em 0; }
+  .pb { page-break-before: always; }
+
+  @page { size: A4; margin: 2.2cm 2cm 2.2cm 2.5cm; }
+  body { font-family: "Times New Roman", Georgia, serif; font-size: 12pt; line-height: 1.45; color: #111; text-align: justify; }
+  h1 { font-size: 16pt; margin: 0 0 .6em; }
+  h2 { font-size: 13.5pt; margin: 1.4em 0 .5em; page-break-after: avoid; }
+  h3 { font-size: 12pt; margin: 1.1em 0 .4em; page-break-after: avoid; }
+  p { margin: .45em 0; }
+  ul { margin: .4em 0; }
+  li { margin: .2em 0; }
+  table { border-collapse: collapse; width: 100%; margin: .7em 0; font-size: 10.5pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #888; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  td.n, th.n { text-align: right; }
+  td.c, th.c { text-align: center; }
+  .capa { height: 25cm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; page-break-after: always; }
+  .capa .topo { font-size: 13pt; line-height: 1.6; }
+  .capa .titulo { font-size: 20pt; font-weight: bold; }
+  .capa .sub { font-size: 14pt; margin-top: .6em; }
+  .capa .autor { font-size: 12.5pt; line-height: 1.7; }
+  .fig { text-align: center; margin: 1em 0; page-break-inside: avoid; }
+  .fig .leg { font-size: 10pt; margin-top: .3em; }
+  .fig img.borda { border: 1px solid #999; }
+  .quatro { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; justify-items: center; }
+  .quatro img { height: 8.2cm; border: 1px solid #999; }
+  .quatro div { font-size: 10pt; }
+  .tres { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; justify-items: center; font-size: 10pt; }
+  .tres img { width: 100%; border: 1px solid #999; }
+  pre { font-family: Consolas, monospace; font-size: 9.5pt; line-height: 1.3; background: #f6f6f6; padding: .6em .8em; border: 1px solid #ddd; page-break-inside: avoid; text-align: left; white-space: pre-wrap; }
+  code { font-family: Consolas, monospace; font-size: 10pt; }
+  .sumario li { margin: .15em 0; }
+  .pb { page-break-before: always; }
+  .bits { font-family: Consolas, monospace; font-size: 10.5pt; letter-spacing: .5px; }
+
+  h1.parte { font-size: 17pt; margin-top: 0; }
+  .sumario .parte-sum { font-weight: bold; list-style: none; margin: .7em 0 .2em -1.2em; }
+  img.borda { border: 1px solid #bbb; }
+</style>
+</head>
+<body>
+<div class="capa">
+  <div class="topo">
+    UNIVERSIDADE SALVADOR (UNIFACS)<br>
+    Estruturas Matemáticas e Computação Gráfica, 2026.2<br>
+    Projeto A3
+  </div>
+  <div>
+    <div class="titulo">Corretor de Gabarito por Visão Computacional</div>
+    <div class="sub">Relatório Final</div>
+  </div>
+  <div class="autor">
+    Aluno: <b>Mário Jorge Figueiredo de Oliveira Neto</b><br>
+    Matrícula: 1272419829<br>
+    Professores: Alberlan Lopes, Inácio Borges e Norberto Maciel
+  </div>
+  <div class="topo">Salvador, 2 de dezembro de 2026</div>
+</div>
+<h1>Sumário</h1>
+<ol class="sumario" style="list-style:none">
+<li>Apresentação</li>
+<li class="parte-sum">Parte I: Modelagem matemática</li>
+<li>1. Situação-problema</li>
+<li>2. Justificativa de relevância</li>
+<li>3. Visão geral da solução e do pipeline</li>
+<li>4. Levantamento das técnicas de processamento visual</li>
+<li>5. Modelo matemático: Álgebra Linear</li>
+<li>6. Modelo matemático: Indução e Recorrência — flood fill</li>
+<li>7. Leitura das marcações e cálculo da nota</li>
+<li>8. Complexidade do pipeline</li>
+<li class="parte-sum">Parte II: Engenharia do sistema</li>
+<li>9. Visão geral do sistema</li>
+<li>10. Arquitetura</li>
+<li>11. O cartão-resposta</li>
+<li>12. Pipeline de captura e tratamento da imagem</li>
+<li>13. Pseudocódigo dos algoritmos centrais</li>
+<li>14. Correção, versões e relatórios</li>
+<li>15. Bibliotecas adotadas</li>
+<li>16. Validação do núcleo</li>
+<li>17. Tratamento de falhas</li>
+<li>18. Organização do repositório</li>
+<li class="parte-sum">Parte III: Protótipo, validação e conclusão</li>
+<li>19. O protótipo final</li>
+<li>20. Testes com fotos reais e calibração</li>
+<li>21. Resultados</li>
+<li>22. Limitações e trabalhos futuros</li>
+<li>23. Conclusão</li>
+<li class="parte-sum">24. Referências</li>
+</ol><h2 class="pb">Apresentação</h2>
+<p>Este relatório junta os documentos do projeto num só. A <b>Parte I</b> é a modelagem matemática da Entrega 1: a situação-problema e
+a demonstração de cada etapa do tratamento da imagem. A <b>Parte II</b> é a engenharia da Entrega 2: arquitetura, cartão-resposta,
+pipeline, pseudocódigo e validação do núcleo, revista para os valores finais. A <b>Parte III</b> é nova: o protótipo entregue, os
+testes com cartões impressos e fotos reais, os ajustes que eles exigiram, os resultados medidos e a conclusão.</p>
+<p>As referências do tipo "§5.5" apontam para a seção deste relatório. O código-fonte comentado está no repositório
+<code>oliveiraski/corretor-de-gabarito</code>.</p>
+<h1 class="pb parte">Parte I: Modelagem matemática</h1>
+<h2>1. Situação-problema</h2>
+<p>A correção de provas objetivas ainda é feita à mão em boa parte das escolas e cursos: o professor compara, questão
+por questão, a folha de respostas do aluno com o gabarito. O processo é lento, repetitivo e sujeito a erro humano,
+principalmente quando há muitas turmas. As leitoras ópticas comerciais resolvem o problema, mas exigem equipamento
+dedicado, papel com impressão especial e, em geral, um scanner de mesa.</p>
+<p>A proposta deste projeto é um <b>corretor de gabarito que funciona com a câmera do celular</b>. O aluno preenche um
+cartão-resposta impresso em folha A4 comum. O professor fotografa o cartão, sem precisar alinhá-lo com cuidado, e a
+aplicação:</p>
+<ol>
+  <li>localiza o cartão na foto por meio de quatro marcas quadradas pretas impressas nos cantos;</li>
+  <li>corrige a perspectiva, transformando o quadrilátero visto na foto no retângulo do cartão;</li>
+  <li>lê qual alternativa foi marcada em cada questão, detectando questões em branco e com marcação dupla;</li>
+  <li>compara as respostas com o gabarito cadastrado e devolve a nota e o resultado de cada questão.</li>
+</ol>
+<p>A dificuldade central é que a foto chega <b>torta, em perspectiva, com iluminação desigual e ruído</b>. Cada uma
+dessas dificuldades é tratada por uma etapa do pipeline, e cada etapa tem um modelo matemático que é
+apresentado e demonstrado neste relatório.</p>
+
+<h2>2. Justificativa de relevância</h2>
+<ul>
+  <li><b>Problema real e frequente.</b> Provas objetivas são aplicadas em escolas, cursinhos, concursos internos e
+  treinamentos de empresas. Reduzir o tempo de correção libera o professor para atividades pedagógicas.</li>
+  <li><b>Custo zero de equipamento.</b> A solução usa apenas um celular com câmera e papel comum, ao alcance de escolas
+  sem recursos para uma leitora óptica.</li>
+  <li><b>Confiabilidade.</b> A correção automática elimina erros de contagem e de transcrição da nota. Para que o
+  professor possa conferir, a aplicação mostra a imagem corrigida com as marcações detectadas.</li>
+  <li><b>Aderência à disciplina.</b> O problema exige exatamente os dois pilares pedidos: Álgebra Linear (a imagem como
+  matriz, convolução, transformações em coordenadas homogêneas, homografia e interpolação) e Indução/Recorrência (o
+  flood fill que encontra as marcas de referência, com prova de correção e de terminação).</li>
+</ul>
+
+<h2>3. Visão geral da solução e do pipeline</h2>
+<p>O cartão-resposta é projetado por nós. Isso é uma decisão de modelagem importante: como o layout é conhecido, a
+posição de cada bolinha no cartão “reto” é dada por coordenadas fixas. O trabalho de visão computacional se reduz a
+encontrar a transformação que leva a foto para esse sistema de coordenadas.</p>
+
+<div class="fig">
+<svg width="560" height="230" viewBox="0 0 560 230" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman" font-size="13">
+  <text x="105" y="18" text-anchor="middle">foto (perspectiva)</text>
+  <polygon points="40,45 190,58 200,215 25,200" fill="#fafafa" stroke="#222" stroke-width="1.5"/>
+  <rect x="38" y="43" width="10" height="10" fill="#111"/><rect x="180" y="55" width="10" height="10" fill="#111"/>
+  <rect x="190" y="203" width="10" height="10" fill="#111"/><rect x="25" y="190" width="10" height="10" fill="#111"/>
+  <text x="30" y="38">p₁</text><text x="192" y="50">p₂</text><text x="205" y="225">p₃</text><text x="8" y="215">p₄</text>
+  <line x1="240" y1="128" x2="320" y2="128" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#222"/></marker></defs>
+  <text x="280" y="118" text-anchor="middle">H</text>
+  <text x="280" y="148" text-anchor="middle" font-size="11">(3×3)</text>
+  <text x="440" y="18" text-anchor="middle">cartão corrigido</text>
+  <rect x="370" y="40" width="140" height="180" fill="#fafafa" stroke="#222" stroke-width="1.5"/>
+  <rect x="370" y="40" width="10" height="10" fill="#111"/><rect x="500" y="40" width="10" height="10" fill="#111"/>
+  <rect x="500" y="210" width="10" height="10" fill="#111"/><rect x="370" y="210" width="10" height="10" fill="#111"/>
+  <g fill="none" stroke="#555">
+    <circle cx="405" cy="75" r="6"/><circle cx="425" cy="75" r="6" fill="#333"/><circle cx="445" cy="75" r="6"/><circle cx="465" cy="75" r="6"/><circle cx="485" cy="75" r="6"/>
+    <circle cx="405" cy="95" r="6"/><circle cx="425" cy="95" r="6"/><circle cx="445" cy="95" r="6"/><circle cx="465" cy="95" r="6" fill="#333"/><circle cx="485" cy="95" r="6"/>
+    <circle cx="405" cy="115" r="6" fill="#333"/><circle cx="425" cy="115" r="6"/><circle cx="445" cy="115" r="6"/><circle cx="465" cy="115" r="6"/><circle cx="485" cy="115" r="6"/>
+  </g>
+  <text x="440" y="160" text-anchor="middle" font-size="11">grade de alternativas</text>
+  <text x="440" y="174" text-anchor="middle" font-size="11">em posições conhecidas</text>
+</svg>
+<div class="leg">Figura 1 — As quatro marcas dos cantos definem a homografia $H$ que leva a foto ao cartão corrigido.</div>
+</div>
+
+<table>
+  <tr><th>#</th><th>Etapa</th><th>Técnica</th><th>Fundamento matemático</th></tr>
+  <tr><td>1</td><td>Tons de cinza</td><td>combinação linear dos canais RGB</td><td>funcional linear, produto escalar (§5.1)</td></tr>
+  <tr><td>2</td><td>Suavização</td><td>convolução com máscara gaussiana</td><td>operador linear, separabilidade (§5.2)</td></tr>
+  <tr><td>3</td><td>Binarização</td><td>limiarização de Otsu ou adaptativa</td><td>variância entre classes; média local por convolução (§5.3)</td></tr>
+  <tr><td>4</td><td>Localizar as 4 marcas</td><td>flood fill (componentes conexas) + filtro de área e forma</td><td>recorrência, indução (§6)</td></tr>
+  <tr><td>5</td><td>Ordenar os cantos</td><td>centroides das componentes</td><td>média de vetores</td></tr>
+  <tr><td>6</td><td>Correção de perspectiva</td><td>homografia $3\times 3$, sistema linear $8\times 8$</td><td>coordenadas homogêneas (§5.4–5.5)</td></tr>
+  <tr><td>7</td><td>Reamostragem</td><td>mapeamento inverso + interpolação bilinear</td><td>matriz inversa, combinação convexa (§5.6)</td></tr>
+  <tr><td>8</td><td>Leitura das bolinhas</td><td>fração de pixels escuros por célula</td><td>médias e regra de decisão (§7)</td></tr>
+  <tr><td>9</td><td>Nota</td><td>comparação com o gabarito</td><td>vetores indicadores, produto interno (§7)</td></tr>
+</table>
+<p>Sobel (detecção de bordas) entra como etapa auxiliar: a energia do gradiente indica se a foto está tremida, e a
+aplicação pede uma nova foto nesse caso.</p>
+
+<h2>4. Levantamento das técnicas de processamento visual</h2>
+<ul>
+  <li><b>Conversão para tons de cinza</b> — reduz a imagem colorida a uma única matriz de intensidades; as marcações
+  são pretas sobre branco, então a cor não traz informação útil.</li>
+  <li><b>Filtragem espacial por convolução</b> — a máscara gaussiana atenua o ruído do sensor da câmera antes da
+  binarização; a máscara de Sobel aproxima o gradiente e mede a nitidez.</li>
+  <li><b>Limiarização</b> — separa o “tinta” do “papel”. O método de Otsu escolhe o limiar global automaticamente;
+  a limiarização adaptativa compara cada pixel com a média da vizinhança e tolera sombras.</li>
+  <li><b>Rotulação de componentes conexas (flood fill)</b> — agrupa pixels pretos vizinhos em regiões; as quatro
+  regiões aproximadamente quadradas e de área compatível são as marcas de referência.</li>
+  <li><b>Transformação projetiva (homografia)</b> — modela exatamente a imagem de um plano (o cartão) vista por uma
+  câmera em qualquer posição.</li>
+  <li><b>Interpolação bilinear</b> — calcula a intensidade em posições não inteiras durante a reamostragem.</li>
+  <li><b>Análise de regiões de interesse</b> — com o cartão corrigido, cada alternativa ocupa uma célula conhecida e
+  a decisão “marcada / não marcada” é feita pela proporção de pixels escuros.</li>
+</ul>
+<p>Ferramentas: Python com NumPy. As etapas 2, 4, 6 e 7 foram implementadas à mão, a partir das fórmulas
+desta parte, e comparadas com as funções equivalentes do OpenCV (<code>GaussianBlur</code>,
+<code>connectedComponents</code>, <code>getPerspectiveTransform</code>, <code>warpPerspective</code>) para validar os resultados.</p>
+
+<h2 class="pb">5. Modelo matemático: Álgebra Linear</h2>
+
+<h3>5.1 A imagem como matriz e a conversão para tons de cinza</h3>
+<p>Uma imagem em tons de cinza de $M$ linhas e $N$ colunas é uma matriz $f \in \mathbb{R}^{M\times N}$, em que
+$f(x,y)$ é a intensidade do pixel na linha $x$ e coluna $y$ (0 = preto, 255 = branco). Uma imagem colorida é um
+tensor $M\times N\times 3$: em cada pixel há um vetor $\mathbf{c} = (R,G,B)^T$.</p>
+<p>A conversão para cinza (recomendação ITU-R BT.601) é o funcional linear</p>
+$$Y(x,y) = \mathbf{w}^T\mathbf{c}(x,y) = 0{,}299\,R + 0{,}587\,G + 0{,}114\,B, \qquad \mathbf{w} = (0{,}299;\ 0{,}587;\ 0{,}114)^T.$$
+<p><b>Propriedade.</b> Como $0{,}299+0{,}587+0{,}114 = 1$, um pixel cinza puro $(k,k,k)$ é levado em $Y=k$; em
+particular, branco continua branco e preto continua preto. <i>Demonstração:</i> $\mathbf{w}^T(k,k,k)^T = k(0{,}299+0{,}587+0{,}114) = k$. $\blacksquare$</p>
+
+<h3>5.2 Filtros espaciais por convolução</h3>
+<p><b>Definição.</b> Dada uma máscara $w$ de tamanho $(2a+1)\times(2b+1)$, a filtragem de $f$ por $w$ é</p>
+$$g(x,y) = \sum_{s=-a}^{a}\sum_{t=-b}^{b} w(s,t)\, f(x+s,\, y+t).$$
+<p>(Esta é a forma de correlação usada por Gonzalez &amp; Woods; a convolução propriamente dita usa $w(-s,-t)$. Para
+máscaras simétricas, como a gaussiana, as duas coincidem; para Sobel, só muda o sinal.) Escrevemos $g = w \star f$.</p>
+
+<div class="bloco"><b>Proposição 1 (linearidade).</b> Para imagens $f_1,f_2$ e escalares $\alpha,\beta$:
+$w\star(\alpha f_1+\beta f_2) = \alpha\,(w\star f_1) + \beta\,(w\star f_2)$.<br>
+<i>Demonstração.</i> Para cada $(x,y)$,
+$\sum_{s,t} w(s,t)\,[\alpha f_1 + \beta f_2](x+s,y+t) = \alpha\sum_{s,t} w(s,t) f_1(x+s,y+t) + \beta\sum_{s,t} w(s,t) f_2(x+s,y+t)$,
+pela distributividade e comutatividade da soma finita. $\blacksquare$</div>
+
+<p><b>Consequência (forma matricial).</b> Por ser linear, a filtragem pode ser escrita como um produto
+matriz-vetor. Empilhando as linhas de $f$ num vetor $\operatorname{vec}(f) \in \mathbb{R}^{MN}$, existe uma matriz
+$W \in \mathbb{R}^{MN\times MN}$ com $\operatorname{vec}(g) = W\operatorname{vec}(f)$. A linha de $W$ correspondente ao pixel
+$(x,y)$ tem os coeficientes $w(s,t)$ nas colunas dos pixels $(x+s,y+t)$ e zero no resto, de modo que $W$ é esparsa e
+tem estrutura de Toeplitz em blocos. Na implementação não montamos $W$; ela serve para mostrar que o filtro é uma
+transformação linear do espaço das imagens.</p>
+
+<div class="bloco"><b>Proposição 2 (normalização).</b> Se $\sum_{s,t} w(s,t) = 1$, uma região de intensidade
+constante $f \equiv k$ é preservada: $g \equiv k$.<br>
+<i>Demonstração.</i> $g(x,y) = \sum_{s,t} w(s,t)\,k = k\sum_{s,t}w(s,t) = k$. $\blacksquare$<br>
+Por isso o filtro de suavização não escurece nem clareia o papel; ele só altera as regiões onde há variação (ruído e bordas).</div>
+
+<p><b>Máscara gaussiana.</b> A gaussiana contínua
+$G_\sigma(s,t) = \frac{1}{2\pi\sigma^2}e^{-(s^2+t^2)/2\sigma^2}$ dá mais peso ao centro e decai com a distância.
+A aproximação discreta $3\times3$ usada é</p>
+$$w_G = \frac{1}{16}\begin{bmatrix}1&2&1\\2&4&2\\1&2&1\end{bmatrix} = \frac{1}{4}\begin{bmatrix}1\\2\\1\end{bmatrix}\cdot\frac{1}{4}\begin{bmatrix}1&2&1\end{bmatrix} = \mathbf{u}\,\mathbf{v}^T,$$
+<p>cuja soma é $16/16 = 1$ (Proposição 2 se aplica).</p>
+
+<div class="bloco"><b>Proposição 3 (separabilidade).</b> Se $w(s,t) = u(s)\,v(t)$ (isto é, $w = \mathbf{u}\mathbf{v}^T$ tem
+posto 1), então $w\star f = u\star_{\text{col}}(v\star_{\text{lin}} f)$: filtrar com $w$ equivale a filtrar cada linha com
+$v$ e, em seguida, cada coluna com $u$.<br>
+<i>Demonstração.</i>
+$g(x,y) = \sum_{s}\sum_{t} u(s)v(t) f(x+s,y+t) = \sum_{s} u(s)\underbrace{\Big[\sum_t v(t) f(x+s,y+t)\Big]}_{h(x+s,\,y)}
+= \sum_s u(s)\,h(x+s,y)$, onde $h = v\star_{\text{lin}} f$ é a filtragem das linhas. A última soma é a filtragem das
+colunas de $h$ por $u$. $\blacksquare$<br>
+A gaussiana contínua também é separável, pois $e^{-(s^2+t^2)/2\sigma^2} = e^{-s^2/2\sigma^2}\cdot e^{-t^2/2\sigma^2}$.
+<b>Custo:</b> uma máscara $k\times k$ direta faz $k^2$ multiplicações por pixel; a versão separada faz $2k$. A imagem toda
+custa $O(MNk^2)$ contra $O(MNk)$.</div>
+
+<p><b>Exemplo numérico.</b> Considere o recorte $5\times5$ abaixo, com uma borda vertical (papel escuro → claro) e um
+pixel de ruído de valor 90 na posição $(2,1)$:</p>
+$$f = \begin{bmatrix}10&10&10&200&200\\10&10&10&200&200\\10&\mathbf{90}&10&200&200\\10&10&10&200&200\\10&10&10&200&200\end{bmatrix}.$$
+<p>Aplicando $w_G$ às 9 posições onde a máscara cabe inteira (pixels internos), obtemos, por exemplo, para o centro
+$(2,2)$:</p>
+$$g(2,2) = \tfrac{1}{16}\big[1\cdot10+2\cdot10+1\cdot200+2\cdot90+4\cdot10+2\cdot200+1\cdot10+2\cdot10+1\cdot200\big] = \tfrac{1080}{16} = 67{,}5,$$
+$$g = \begin{bmatrix}20&62{,}5&152{,}5\\30&67{,}5&152{,}5\\20&62{,}5&152{,}5\end{bmatrix}.$$
+<p>O pico isolado de 90 virou 30 na posição dele: o ruído foi espalhado e atenuado. A borda continua visível, mas
+suavizada (10 → 62,5 → 152,5 → 200).</p>
+
+<p><b>Sobel (gradiente).</b> As máscaras</p>
+$$S_x = \begin{bmatrix}-1&0&1\\-2&0&2\\-1&0&1\end{bmatrix} = \begin{bmatrix}1\\2\\1\end{bmatrix}\begin{bmatrix}-1&0&1\end{bmatrix},\qquad S_y = S_x^T$$
+<p>aproximam as derivadas parciais $\partial f/\partial y$ e $\partial f/\partial x$ (diferença central suavizada) e também
+são separáveis pela Proposição 3. A magnitude do gradiente é $\|\nabla f\| \approx \sqrt{(S_x\star f)^2+(S_y\star f)^2}$.
+No exemplo, $S_x\star f$ vale 0 na região plana e 760 sobre a borda. A média de $\|\nabla f\|^2$ na imagem mede a nitidez;
+uma foto tremida tem bordas fracas e valor baixo, e a aplicação pede outra foto.</p>
+
+<h3>5.3 Limiarização</h3>
+<p>A binarização produz $B(x,y) = 1$ se $g(x,y) < T$ (tinta) e $0$ caso contrário (papel).</p>
+<p><b>Otsu (limiar global).</b> Com o histograma normalizado $p_i$ ($i=0,\dots,255$), para cada candidato $T$ definem-se
+$\omega_0(T)=\sum_{i<T}p_i$, $\omega_1 = 1-\omega_0$ e as médias $\mu_0,\mu_1$ das duas classes. O limiar escolhido maximiza
+a variância entre classes</p>
+$$\sigma_B^2(T) = \omega_0(T)\,\omega_1(T)\,\big(\mu_0(T)-\mu_1(T)\big)^2,$$
+<p>o que equivale a minimizar a variância dentro das classes, porque a variância total é constante. A busca é exaustiva nos 256 valores.</p>
+<p><b>Limiarização adaptativa.</b> Quando há sombra, um limiar único falha. Usa-se então
+$T(x,y) = (m\star g)(x,y) - C$, onde $m$ é a máscara de média $k\times k$ (todos os coeficientes iguais a $1/k^2$). O limiar local
+é, ele mesmo, uma convolução, com as propriedades da §5.2 (linear, normalizada e separável).</p>
+
+<h3 class="pb">5.4 Transformações geométricas em coordenadas homogêneas</h3>
+<p>Um ponto $(x,y)$ do plano é representado pelo vetor $\mathbf{p} = (x,y,1)^T$. Mais geralmente, $(X,Y,W)^T$ com $W\neq0$
+representa o ponto $(X/W,\,Y/W)$, de modo que vetores proporcionais representam o mesmo ponto:
+$\mathbf{p}\sim\lambda\mathbf{p}$, $\lambda\ne0$.</p>
+<p>As transformações básicas citadas no enunciado tornam-se todas multiplicações por matrizes $3\times3$:</p>
+$$T(t_x,t_y)=\begin{bmatrix}1&0&t_x\\0&1&t_y\\0&0&1\end{bmatrix},\quad
+S(s_x,s_y)=\begin{bmatrix}s_x&0&0\\0&s_y&0\\0&0&1\end{bmatrix},\quad
+R(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{bmatrix}.$$
+
+<div class="bloco"><b>Proposição 4.</b> A translação $\tau(\mathbf{x}) = \mathbf{x}+\mathbf{t}$ ($\mathbf{t}\neq\mathbf{0}$) não é linear em
+$\mathbb{R}^2$, mas é a restrição de uma transformação linear de $\mathbb{R}^3$ ao plano $W=1$.<br>
+<i>Demonstração.</i> Toda transformação linear leva $\mathbf{0}$ em $\mathbf{0}$, mas $\tau(\mathbf{0})=\mathbf{t}\ne\mathbf{0}$; logo $\tau$ não é linear.
+Por outro lado, $T(t_x,t_y)\,(x,y,1)^T = (x+t_x,\ y+t_y,\ 1)^T$, e $\mathbf{p}\mapsto T\mathbf{p}$ é linear em $\mathbb{R}^3$. $\blacksquare$<br>
+Esse é o motivo de usar coordenadas homogêneas: translação, escala, rotação e perspectiva passam a ser tratadas da
+mesma forma, como produtos de matrizes.</div>
+
+<div class="bloco"><b>Proposição 5 (composição e inversa).</b> Aplicar $A$ e depois $B$ equivale a aplicar a matriz $BA$; e
+$T(t_x,t_y)^{-1}=T(-t_x,-t_y)$, $S(s_x,s_y)^{-1}=S(1/s_x,1/s_y)$, $R(\theta)^{-1}=R(-\theta)=R(\theta)^T$.<br>
+<i>Demonstração.</i> $B(A\mathbf{p}) = (BA)\mathbf{p}$ pela associatividade do produto de matrizes. Para a rotação,
+$R(\theta)^TR(\theta)$ tem entradas $\cos^2\theta+\sin^2\theta=1$ na diagonal do bloco $2\times2$ e
+$-\cos\theta\sin\theta+\sin\theta\cos\theta=0$ fora dela; logo $R^TR=I$. As outras duas são verificadas multiplicando. $\blacksquare$<br>
+Exemplo: girar o cartão de $\theta$ em torno do seu centro $(c_x,c_y)$ é $T(c_x,c_y)\,R(\theta)\,T(-c_x,-c_y)$.</div>
+
+<p>Todas essas matrizes têm a última linha $(0,0,1)$; são as transformações <b>afins</b>, que preservam o paralelismo.
+Uma foto em perspectiva <i>não</i> preserva paralelismo (os lados do cartão convergem), e por isso a transformação
+procurada precisa ter a última linha livre, que é o caso da homografia.</p>
+
+<h3>5.5 Homografia e correção de perspectiva</h3>
+<p><b>Definição.</b> Uma homografia é uma transformação $\mathbf{p}'\sim H\mathbf{p}$ com $H\in\mathbb{R}^{3\times3}$ invertível. Em
+coordenadas cartesianas:</p>
+$$u = \frac{h_{11}x+h_{12}y+h_{13}}{h_{31}x+h_{32}y+h_{33}},\qquad v = \frac{h_{21}x+h_{22}y+h_{23}}{h_{31}x+h_{32}y+h_{33}}.$$
+<p>A divisão pelo denominador $w = h_{31}x+h_{32}y+h_{33}$ é o que produz a perspectiva: pontos mais distantes da câmera têm
+$w$ maior e ficam “encolhidos”. Quando $h_{31}=h_{32}=0$, $w$ é constante e a homografia se reduz a uma transformação afim (§5.4).</p>
+
+<div class="bloco"><b>Proposição 6 (por que a homografia é o modelo certo).</b> A imagem de um plano fotografado por uma
+câmera pinhole é uma homografia do plano.<br>
+<i>Demonstração.</i> No modelo pinhole, um ponto do mundo $(X,Y,Z)$ é projetado em
+$\mathbf{p}\sim K\,[\,\mathbf{r}_1\ \mathbf{r}_2\ \mathbf{r}_3\ \mathbf{t}\,]\,(X,Y,Z,1)^T$, onde $K$ ($3\times3$, invertível) são os parâmetros
+internos da câmera e $[\mathbf{r}_1\,\mathbf{r}_2\,\mathbf{r}_3]$, $\mathbf{t}$ são a rotação e a posição da câmera. Escolhendo o
+sistema de coordenadas com o cartão no plano $Z=0$, a terceira coluna é multiplicada por zero:
+$\mathbf{p}\sim K\,[\,\mathbf{r}_1\ \mathbf{r}_2\ \mathbf{t}\,]\,(X,Y,1)^T = H\,(X,Y,1)^T$. Logo a relação entre os pontos do cartão e os
+da foto é dada por uma única matriz $3\times3$. $\blacksquare$<br>
+Isso vale para qualquer inclinação e distância da câmera, desde que o cartão esteja plano.</div>
+
+<p><b>Graus de liberdade.</b> Como $H$ e $\lambda H$ definem a mesma transformação, $H$ tem $9-1=8$ graus de liberdade.
+Fixamos $h_{33}=1$, o que é possível sempre que $h_{33}\neq0$ (a origem do sistema de origem não é levada ao infinito;
+é o caso aqui, porque o canto do cartão aparece na foto).</p>
+
+<p><b>Montagem do sistema linear.</b> Multiplicando as equações de $u$ e $v$ pelo denominador (com $h_{33}=1$):</p>
+$$\begin{aligned}
+h_{11}x + h_{12}y + h_{13} - u\,x\,h_{31} - u\,y\,h_{32} &= u,\\
+h_{21}x + h_{22}y + h_{23} - v\,x\,h_{31} - v\,y\,h_{32} &= v.
+\end{aligned}$$
+<p>As equações são <b>lineares nas incógnitas</b> $\mathbf{h}=(h_{11},h_{12},h_{13},h_{21},h_{22},h_{23},h_{31},h_{32})^T$. Cada
+correspondência $(x_i,y_i)\mapsto(u_i,v_i)$ dá duas equações; as quatro marcas dão o sistema $A\mathbf{h}=\mathbf{b}$, $8\times8$:</p>
+$$\begin{bmatrix}
+x_i & y_i & 1 & 0 & 0 & 0 & -u_ix_i & -u_iy_i\\
+0 & 0 & 0 & x_i & y_i & 1 & -v_ix_i & -v_iy_i
+\end{bmatrix}_{i=1..4}\mathbf{h} = \begin{bmatrix}u_i\\v_i\end{bmatrix}_{i=1..4}.$$
+
+<div class="bloco"><b>Teorema 1 (existência e unicidade).</b> Sejam $\mathbf{p}_1,\dots,\mathbf{p}_4$ e $\mathbf{q}_1,\dots,\mathbf{q}_4$ pontos do
+plano tais que, em cada quádrupla, três pontos quaisquer não são colineares. Então existe uma homografia $H$, única a menos
+de escala, com $H\mathbf{p}_i\sim\mathbf{q}_i$ para $i=1,\dots,4$.<br>
+<i>Demonstração.</i> Três pontos são colineares se e só se seus vetores homogêneos são linearmente dependentes (os três
+estariam num mesmo plano de $\mathbb{R}^3$ passando pela origem). Logo $\mathbf{p}_1,\mathbf{p}_2,\mathbf{p}_3$ formam uma base de
+$\mathbb{R}^3$ e existem $\lambda_1,\lambda_2,\lambda_3$ com $\mathbf{p}_4 = \lambda_1\mathbf{p}_1+\lambda_2\mathbf{p}_2+\lambda_3\mathbf{p}_3$. Nenhum
+$\lambda_j$ é zero: se, por exemplo, $\lambda_3=0$, então $\mathbf{p}_1,\mathbf{p}_2,\mathbf{p}_4$ seriam dependentes, isto é, colineares.<br>
+<u>Existência.</u> A matriz $P = [\lambda_1\mathbf{p}_1\ \lambda_2\mathbf{p}_2\ \lambda_3\mathbf{p}_3]$ é invertível e leva
+$\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3,(1,1,1)^T$ em $\lambda_1\mathbf{p}_1,\lambda_2\mathbf{p}_2,\lambda_3\mathbf{p}_3,\mathbf{p}_4$. Do mesmo modo se
+constrói $Q$ para os $\mathbf{q}_i$. Então $H = QP^{-1}$ leva cada $\mathbf{p}_i$ num múltiplo de $\mathbf{q}_i$.<br>
+<u>Unicidade.</u> Se $H$ e $H'$ servem, $G = P^{-1}H'^{-1}HP$ leva $\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3$ em múltiplos de si mesmos, logo
+é diagonal, $G=\operatorname{diag}(a,b,c)$; e leva $(1,1,1)^T$ em $(a,b,c)^T\sim(1,1,1)^T$, logo $a=b=c$. Assim $G=aI$ e
+$H = aH'$. $\blacksquare$<br>
+No nosso caso, as marcas formam um retângulo no cartão e um quadrilátero convexo na foto, e nenhuma das duas quádruplas tem
+três pontos colineares. Portanto o sistema $8\times8$ tem solução única.</div>
+
+<p><b>Exemplo numérico.</b> Suponha que os centroides das marcas na foto sejam (sup.-esq., sup.-dir., inf.-dir., inf.-esq.)
+$(112,95)$, $(598,140)$, $(631,812)$, $(70,760)$, e que o cartão corrigido tenha $500\times700$ pixels, com destinos
+$(0,0)$, $(500,0)$, $(500,700)$, $(0,700)$. Resolvendo $A\mathbf{h}=\mathbf{b}$:</p>
+$$H \approx \begin{bmatrix}1{,}0433 & 0{,}0659 & -123{,}11\\ -0{,}1141 & 1{,}2321 & -104{,}27\\ -2{,}164\times10^{-5} & 2{,}353\times10^{-4} & 1\end{bmatrix},\qquad \det H \approx 1{,}319.$$
+<p>Verificação no canto inferior direito: $H(631,812,1)^T \approx (588{,}71;\ 824{,}19;\ 1{,}1774)^T$, e dividindo por
+$w=1{,}1774$ obtemos $(500{,}0;\ 700{,}0)$, como esperado. Note que $w$ vale cerca de 1,02 nos cantos de cima e 1,18 nos de baixo:
+a parte de baixo do cartão estava mais perto da câmera e aparecia maior na foto, e a divisão por $w$ compensa isso.
+O mesmo $H$ foi obtido com <code>cv2.getPerspectiveTransform</code>.</p>
+
+<h3>5.6 Mapeamento inverso e interpolação bilinear</h3>
+<p><b>Por que o mapeamento inverso.</b> Se percorrermos os pixels da foto e mandarmos cada um para $H\mathbf{p}$, alguns pixels do
+cartão corrigido não recebem nenhum valor (buracos) e outros recebem vários. Em vez disso, percorremos cada pixel
+$\mathbf{q}$ do cartão corrigido e buscamos de onde ele veio:</p>
+$$\mathbf{p}\sim H^{-1}\mathbf{q}.$$
+<p>$H^{-1}$ existe porque $\det H\neq0$; pelo Teorema 1, $H = QP^{-1}$ é produto de matrizes invertíveis. Assim todo pixel de saída
+recebe exatamente um valor. No exemplo, o centro do cartão $(250,350)$ vem do ponto $(352{,}90;\ 427{,}81)$ da foto, que
+não tem coordenadas inteiras.</p>
+
+<p><b>Interpolação bilinear.</b> Seja $\mathbf{p}=(x,y)$ com $x = i+\alpha$, $y=j+\beta$, $i,j$ inteiros e $\alpha,\beta\in[0,1)$. Com
+$f_{00}=f(i,j)$, $f_{10}=f(i+1,j)$, $f_{01}=f(i,j+1)$, $f_{11}=f(i+1,j+1)$:</p>
+$$\hat f(x,y) = (1-\alpha)(1-\beta)f_{00} + \alpha(1-\beta)f_{10} + (1-\alpha)\beta f_{01} + \alpha\beta f_{11}
+= \begin{bmatrix}1-\alpha & \alpha\end{bmatrix}\begin{bmatrix}f_{00}&f_{01}\\f_{10}&f_{11}\end{bmatrix}\begin{bmatrix}1-\beta\\\beta\end{bmatrix}.$$
+
+<div class="bloco"><b>Proposição 7.</b> (a) $\hat f$ coincide com $f$ nos quatro pixels vizinhos; (b) $\hat f$ é uma combinação
+convexa dos quatro valores, de modo que $\min f_{kl}\le\hat f\le\max f_{kl}$.<br>
+<i>Demonstração.</i> (a) Com $(\alpha,\beta)=(0,0)$ só o primeiro peso é não nulo e vale 1, logo $\hat f=f_{00}$; os outros cantos
+são análogos. (b) Os pesos são produtos de números em $[0,1]$, logo não negativos, e sua soma é
+$(1-\alpha)(1-\beta)+\alpha(1-\beta)+(1-\alpha)\beta+\alpha\beta = (1-\beta)\big[(1-\alpha)+\alpha\big] + \beta\big[(1-\alpha)+\alpha\big] = 1$.
+Uma média ponderada com pesos não negativos de soma 1 fica entre o menor e o maior valor. $\blacksquare$<br>
+A propriedade (b) garante que a reamostragem não cria valores fora da faixa original (não surgem pixels “mais pretos que
+o preto”), o que é importante para a leitura das bolinhas.</div>
+
+<h2 class="pb">6. Modelo matemático: Indução e Recorrência — flood fill</h2>
+<p>Para achar as quatro marcas, a imagem binária é dividida em <b>componentes conexas</b> (regiões de pixels de tinta que se
+tocam). Cada componente é obtida pelo algoritmo flood fill, definido por recorrência.</p>
+
+<h3>6.1 Definições</h3>
+<p>Seja $\Omega = \{0,\dots,M-1\}\times\{0,\dots,N-1\}$ o conjunto de pixels e $B:\Omega\to\{0,1\}$ a imagem binária. A
+<b>4-vizinhança</b> de $p=(x,y)$ é $N_4(p) = \{(x\pm1,y),\,(x,y\pm1)\}$. Um <b>caminho</b> de $p$ a $q$ é uma sequência
+$p=r_0,r_1,\dots,r_k=q$ com $r_{i+1}\in N_4(r_i)$ e $B(r_i)=1$ para todo $i$. Escrevemos $p\leftrightarrow q$ quando existe tal caminho.</p>
+
+<div class="bloco"><b>Proposição 8.</b> Sobre $S=\{p\in\Omega: B(p)=1\}$, a relação $\leftrightarrow$ é de equivalência.<br>
+<i>Demonstração.</i> Reflexiva: o caminho de comprimento $k=0$. Simétrica: $q\in N_4(p)\iff p\in N_4(q)$, então basta
+percorrer o caminho ao contrário. Transitiva: concatenando um caminho de $p$ a $q$ com um de $q$ a $r$, obtém-se um caminho de
+$p$ a $r$. $\blacksquare$<br>
+As classes de equivalência são as componentes conexas, e elas formam uma <b>partição</b> de $S$. Denotamos por $C(p_0)$ a
+componente que contém $p_0$.</div>
+
+<h3>6.2 Formulação por recorrência</h3>
+<p>Seja $V\subseteq\Omega$ o conjunto de pixels já visitados (inicialmente vazio). O procedimento $\textsf{FILL}(p)$ é definido por:</p>
+<ul>
+  <li><b>Caso base:</b> se $p\notin\Omega$, ou $B(p)=0$, ou $p\in V$, não faz nada e retorna.</li>
+  <li><b>Passo recursivo:</b> caso contrário, faz $V\leftarrow V\cup\{p\}$ e chama $\textsf{FILL}(q)$ para cada $q\in N_4(p)$.</li>
+</ul>
+<p>Em termos do conjunto pintado, a recorrência é</p>
+$$R(p) = \begin{cases}\varnothing, & p\notin\Omega \ \lor\ B(p)=0\ \lor\ p\in V \quad\text{(caso base)}\\[4pt]
+\{p\}\ \cup \displaystyle\bigcup_{q\in N_4(p)} R(q), & \text{caso contrário (passo recursivo).}\end{cases}$$
+
+<pre>FILL(p):
+    se p fora da imagem ou B[p] = 0 ou p em V:   # caso base
+        retorna
+    V := V ∪ {p}                                  # pinta p
+    para cada q em N4(p):                         # passo recursivo
+        FILL(q)</pre>
+
+<h3>6.3 Terminação</h3>
+<div class="bloco"><b>Teorema 2.</b> Para qualquer estado inicial, $\textsf{FILL}(p)$ termina.<br>
+<i>Demonstração</i> (indução forte em $n$ = número de pixels de $S$ ainda não visitados, $n = |S\setminus V|$).<br>
+<u>Base, $n=0$:</u> todo pixel com $B=1$ já está em $V$; então qualquer $p$ cai no caso base (ou está fora de $\Omega$, ou
+$B(p)=0$, ou $p\in V$) e a chamada retorna imediatamente.<br>
+<u>Passo indutivo:</u> suponha que $\textsf{FILL}$ termina sempre que há menos de $n$ pixels não visitados, e considere um estado com
+$n\ge1$. Se $p$ cai no caso base, termina. Senão, $p\in S\setminus V$ e é inserido em $V$, de modo que restam $n-1$ não
+visitados. Cada uma das (no máximo quatro) chamadas recursivas começa com no máximo $n-1$ não visitados, porque $V$ só cresce;
+pela hipótese de indução, cada uma termina. Logo $\textsf{FILL}(p)$ termina. $\blacksquare$</div>
+
+<h3>6.4 Correção</h3>
+<div class="bloco"><b>Teorema 3.</b> Se $V=\varnothing$ e $B(p_0)=1$, ao final de $\textsf{FILL}(p_0)$ temos $V = C(p_0)$.<br>
+<i>Demonstração.</i> Provamos as duas inclusões.<br>
+<u>($V\subseteq C(p_0)$) Nada fora da componente é pintado.</u> Por indução na ordem em que os pixels entram em $V$.
+<i>Base:</i> o primeiro pixel pintado é $p_0\in C(p_0)$. <i>Passo:</i> um pixel $q\neq p_0$ só é pintado dentro de uma chamada
+$\textsf{FILL}(q)$ feita por uma chamada $\textsf{FILL}(p)$ que já tinha pintado $p$; pela hipótese de indução, $p\in C(p_0)$.
+Como $q$ passou do caso base, $B(q)=1$, e $q\in N_4(p)$; logo $p\leftrightarrow q$, e por transitividade (Proposição 8)
+$q\in C(p_0)$.<br>
+<u>($C(p_0)\subseteq V$) Toda a componente é pintada.</u> Seja $q\in C(p_0)$ e $p_0=r_0,\dots,r_k=q$ um caminho. Por indução em $k$.
+<i>Base, $k=0$:</i> $q=p_0$, que é pintado na primeira chamada. <i>Passo:</i> suponha que $r_{k-1}$ foi pintado. Quando isso
+aconteceu, a chamada $\textsf{FILL}(r_{k-1})$ chamou $\textsf{FILL}(r_k)$, pois $r_k\in N_4(r_{k-1})$. Nessa chamada, ou $r_k$ já
+estava em $V$, ou não estava e, como $r_k\in\Omega$ e $B(r_k)=1$, foi pintado. Em ambos os casos $r_k\in V$ ao final (o final
+existe pelo Teorema 2). $\blacksquare$</div>
+
+<h3>6.5 Complexidade e versão iterativa</h3>
+<p>Cada pixel entra em $V$ no máximo uma vez e cada pixel pintado gera exatamente 4 chamadas. O número total de chamadas é,
+portanto, $1+4|C(p_0)|$, e o custo é $\Theta(|C(p_0)|)$. Para rotular a imagem inteira, percorremos $\Omega$ e iniciamos
+$\textsf{FILL}$ em cada pixel de $S$ ainda não visitado; como as componentes são disjuntas (Proposição 8), o custo total é $O(MN)$.</p>
+<p>A versão recursiva tem um problema prático: a profundidade da recursão pode chegar a $|C(p_0)|$, e o Python limita a pilha a
+cerca de 1000 chamadas. Uma marca de $60\times60$ pixels já tem 3600. Por isso a implementação usa uma <b>pilha explícita</b>:</p>
+<pre>FILL_ITERATIVO(p0):
+    pilha := [p0]
+    enquanto pilha não vazia:
+        p := desempilha(pilha)
+        se p fora da imagem ou B[p] = 0 ou p em V:   # mesmo caso base
+            continua
+        V := V ∪ {p}
+        empilha todos os q em N4(p)                  # chamadas pendentes</pre>
+<p>A pilha guarda exatamente as chamadas recursivas ainda pendentes, e o caso base e o passo são os mesmos. As demonstrações dos
+Teoremas 2 e 3 valem sem alteração, trocando “chamada $\textsf{FILL}(q)$” por “$q$ é desempilhado”. Na terminação, a quantidade
+$4\cdot|S\setminus V| + |\text{pilha}|$ diminui a cada iteração: se $p$ cai no caso base, a pilha perde um elemento; senão,
+$|S\setminus V|$ cai 1 (−4) e a pilha ganha 3 (−1+4).</p>
+
+<h3>6.6 Seleção das marcas</h3>
+<p>Para cada componente $C$ calculam-se a área $|C|$, a caixa envolvente (altura $h$, largura $\ell$) e o centroide
+$\bar{\mathbf{c}} = \frac{1}{|C|}\sum_{p\in C}p$. Uma componente é candidata a marca se a área estiver na faixa esperada, se
+$h/\ell\approx1$ (quadrada) e se o preenchimento $|C|/(h\ell)$ for próximo de 1 (maciça). Das candidatas, escolhem-se as quatro
+mais próximas dos cantos da imagem. A ordem sup.-esq., sup.-dir., inf.-dir., inf.-esq. é obtida pelas somas e diferenças das
+coordenadas: o sup.-esq. minimiza $x+y$, o inf.-dir. maximiza $x+y$, e os outros dois são os extremos de $y-x$. Se não houver
+quatro candidatas, a aplicação pede que a foto seja tirada de novo.</p>
+
+<h2>7. Leitura das marcações e cálculo da nota</h2>
+<p>No cartão corrigido, a alternativa $j$ da questão $i$ ocupa uma célula conhecida $C_{ij}$. A <b>densidade de tinta</b> é</p>
+$$d_{ij} = \frac{1}{|C_{ij}|}\sum_{p\in C_{ij}} B(p)\ \in[0,1].$$
+<p>A alternativa é considerada marcada se $d_{ij}\ge\tau$ (com fotos de teste ficou $\tau = 0{,}45$; ver §20). Formamos a matriz de
+respostas $R\in\{0,1\}^{n\times5}$, com $R_{ij}=[d_{ij}\ge\tau]$, e o gabarito $G\in\{0,1\}^{n\times5}$, em que cada linha tem um único
+1 na alternativa correta. A questão $i$ é:</p>
+<ul>
+  <li><b>em branco</b> se $\|R_i\|_1 = 0$;</li>
+  <li><b>anulada</b> (marcação dupla) se $\|R_i\|_1 > 1$;</li>
+  <li><b>certa</b> se $\|R_i\|_1 = 1$ e $\langle R_i, G_i\rangle = 1$.</li>
+</ul>
+$$\text{nota} = \sum_{i=1}^{n} \langle R_i, G_i\rangle\cdot[\,\|R_i\|_1 = 1\,].$$
+<p>O fator $[\|R_i\|_1=1]$ impede que marcar todas as alternativas conte como acerto. Para atribuir pesos diferentes às
+questões, basta multiplicar cada termo por $p_i$.</p>
+
+<h2>8. Complexidade do pipeline</h2>
+<p>Para uma foto de $M\times N$ pixels, máscara $k\times k$ e cartão corrigido de $M'\times N'$ pixels:</p>
+<table>
+  <tr><th>Etapa</th><th>Custo</th></tr>
+  <tr><td>Tons de cinza</td><td>$O(MN)$</td></tr>
+  <tr><td>Convolução gaussiana (direta / separável)</td><td>$O(MNk^2)$ / $O(MNk)$</td></tr>
+  <tr><td>Otsu (histograma + busca)</td><td>$O(MN + 256)$</td></tr>
+  <tr><td>Rotulação por flood fill</td><td>$O(MN)$</td></tr>
+  <tr><td>Homografia (sistema $8\times8$, eliminação de Gauss)</td><td>$O(1)$ (tamanho fixo)</td></tr>
+  <tr><td>Mapeamento inverso + bilinear</td><td>$O(M'N')$</td></tr>
+  <tr><td>Leitura das bolinhas</td><td>$O(M'N')$ no pior caso; $O(n\cdot 5)$ células</td></tr>
+</table>
+<p>O custo total é linear no número de pixels, $O(MNk + M'N')$, o que é compatível com o processamento de uma foto de celular
+em poucos segundos.</p>
+
+<h1 class="pb parte">Parte II: Engenharia do sistema</h1>
+<p>Desde a Entrega 1 o escopo cresceu. O sistema deixou de ser só “foto entra, nota sai” e passou a ser uma ferramenta para o
+professor: as provas são <b>dinâmicas</b> (de 1 a 100 questões, de 2 a 10 alternativas, com peso por questão e versões A/B), cada
+aluno recebe um cartão com o próprio nome, as notas ficam guardadas por turma e viram relatórios, e o aluno consulta a sua
+correção por um código. Para isso entrou uma parte matemática nova, o <b>código do cartão</b> com verificação por CRC (§11.3 e §13.8),
+que deixa o cartão se descrever sozinho para o leitor.</p>
+<h2>9. Visão geral do sistema</h2>
+<p>O uso típico tem quatro momentos:</p>
+<ol>
+  <li><b>Preparar.</b> O professor cria a turma (digitando os alunos ou importando uma planilha) e a prova: quantas questões,
+  quantas alternativas, a resposta certa de cada uma, o peso, o conteúdo cobrado e quantas versões. O sistema gera um cartão por
+  aluno, já com nome, número, turma, versão e um QR Code, prontos para imprimir.</li>
+  <li><b>Aplicar.</b> Os alunos marcam as respostas no cartão de papel, como em qualquer prova objetiva.</li>
+  <li><b>Corrigir.</b> O professor abre o aplicativo no celular e aponta a câmera para os cartões, um depois do outro. O aplicativo
+  percebe sozinho quando o cartão está enquadrado e nítido, tira a foto e envia. O servidor lê o código do cartão, descobre de qual
+  prova, versão e aluno ele é, lê as marcações, corrige e guarda. Sem internet, as fotos esperam numa fila no aparelho.</li>
+  <li><b>Analisar.</b> O professor vê o painel da prova (média, distribuição das notas, acerto por questão e por conteúdo), o boletim
+  de cada aluno e exporta tudo em PDF ou Excel. Quando ele publica a prova, cada aluno vê a própria correção ao ler o QR do cartão.
+  A coordenação da escola vê o resumo de todas as turmas.</li>
+</ol>
+
+<h2 class="pb">10. Arquitetura</h2>
+<p>São três partes: o aplicativo web (React), que roda no navegador do celular ou do computador; o servidor de aplicação (Python),
+onde fica toda a visão computacional; e o banco de dados (PostgreSQL). Servidor e banco rodam em containers separados numa VPS
+Linux, atrás de um proxy com HTTPS.</p>
+
+<div class="fig">
+<svg width="620" height="360" viewBox="0 0 620 360" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman" font-size="12">
+  <defs><marker id="s" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#222"/></marker></defs>
+  <!-- celular -->
+  <rect x="6" y="40" width="170" height="250" rx="12" fill="#fafafa" stroke="#222" stroke-width="1.5"/>
+  <text x="91" y="30" text-anchor="middle" font-weight="bold" font-size="13">Celular do professor</text>
+  <text x="91" y="58" text-anchor="middle" font-size="10.5">aplicativo React (PWA)</text>
+  <rect x="18" y="66" width="146" height="44" fill="#fff" stroke="#555"/><text x="91" y="83" text-anchor="middle">Câmera ao vivo</text><text x="91" y="98" text-anchor="middle" font-size="10.5">worker acha as 4 marcas</text>
+  <rect x="18" y="118" width="146" height="40" fill="#fff" stroke="#555"/><text x="91" y="135" text-anchor="middle">Fila offline</text><text x="91" y="149" text-anchor="middle" font-size="10.5">fotos no IndexedDB</text>
+  <rect x="18" y="166" width="146" height="54" fill="#fff" stroke="#555"/><text x="91" y="183" text-anchor="middle">Telas</text><text x="91" y="197" text-anchor="middle" font-size="10.5">turmas, provas, painéis,</text><text x="91" y="210" text-anchor="middle" font-size="10.5">boletins, impressão</text>
+  <text x="91" y="240" text-anchor="middle" font-size="10.5">Vite + TypeScript</text><text x="91" y="254" text-anchor="middle" font-size="10.5">Tailwind + shadcn/ui</text><text x="91" y="268" text-anchor="middle" font-size="10.5">Recharts</text>
+  <!-- aluno -->
+  <rect x="6" y="306" width="170" height="44" rx="8" fill="#fafafa" stroke="#222" stroke-width="1.2"/>
+  <text x="91" y="324" text-anchor="middle" font-weight="bold">Aluno</text><text x="91" y="339" text-anchor="middle" font-size="10.5">lê o QR → portal /a/código</text>
+  <!-- setas -->
+  <line x1="178" y1="112" x2="246" y2="112" stroke="#222" stroke-width="1.5" marker-end="url(#s)"/>
+  <text x="212" y="92" text-anchor="middle" font-size="10.5">HTTPS</text><text x="212" y="105" text-anchor="middle" font-size="10.5">foto, dados</text>
+  <line x1="246" y1="190" x2="178" y2="190" stroke="#222" stroke-width="1.5" marker-end="url(#s)"/>
+  <text x="212" y="206" text-anchor="middle" font-size="10.5">JSON,</text><text x="212" y="219" text-anchor="middle" font-size="10.5">xlsx, svg</text>
+  <line x1="178" y1="328" x2="246" y2="300" stroke="#222" stroke-width="1.5" marker-end="url(#s)"/>
+  <!-- servidor -->
+  <rect x="248" y="40" width="366" height="314" fill="none" stroke="#222" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="431" y="30" text-anchor="middle" font-weight="bold" font-size="13">Servidor (VPS Linux, Docker Compose)</text>
+  <rect x="256" y="52" width="56" height="292" fill="#fafafa" stroke="#555"/>
+  <text x="284" y="190" text-anchor="middle">nginx</text><text x="284" y="205" text-anchor="middle" font-size="10.5">HTTPS</text><text x="284" y="218" text-anchor="middle" font-size="10.5">(proxy)</text>
+  <line x1="312" y1="190" x2="328" y2="190" stroke="#222" stroke-width="1.5" marker-end="url(#s)"/>
+  <rect x="330" y="52" width="276" height="210" fill="#fafafa" stroke="#222" stroke-width="1.2"/>
+  <text x="468" y="68" text-anchor="middle" font-weight="bold">Container “app”</text>
+  <rect x="340" y="76" width="256" height="46" fill="#fff" stroke="#555"/>
+  <text x="468" y="92" text-anchor="middle">API (FastAPI + Uvicorn)</text>
+  <text x="468" y="107" text-anchor="middle" font-size="10.5">contas, turmas, provas, leitura, relatórios;</text><text x="468" y="119" text-anchor="middle" font-size="10.5">também entrega o aplicativo React já compilado</text>
+  <rect x="340" y="128" width="124" height="40" fill="#fff" stroke="#555"/><text x="402" y="144" text-anchor="middle" font-size="11">analise</text><text x="402" y="158" text-anchor="middle" font-size="10">notas, versões, painéis</text>
+  <rect x="472" y="128" width="124" height="40" fill="#fff" stroke="#555"/><text x="534" y="144" text-anchor="middle" font-size="11">planilhas, QR</text><text x="534" y="158" text-anchor="middle" font-size="10">openpyxl, segno</text>
+  <rect x="340" y="174" width="256" height="80" fill="#fff" stroke="#555"/>
+  <text x="468" y="190" text-anchor="middle">Pacote <tspan font-family="Consolas" font-size="11">corretor</tspan> (NumPy, feito à mão)</text>
+  <g font-size="10" font-family="Consolas">
+    <rect x="348" y="198" width="76" height="20" fill="#f1f1f1" stroke="#999"/><text x="386" y="212" text-anchor="middle">filtros</text>
+    <rect x="430" y="198" width="76" height="20" fill="#f1f1f1" stroke="#999"/><text x="468" y="212" text-anchor="middle">limiar</text>
+    <rect x="512" y="198" width="76" height="20" fill="#f1f1f1" stroke="#999"/><text x="550" y="212" text-anchor="middle">componentes</text>
+    <rect x="348" y="224" width="76" height="20" fill="#f1f1f1" stroke="#999"/><text x="386" y="238" text-anchor="middle">geometria</text>
+    <rect x="430" y="224" width="76" height="20" fill="#f1f1f1" stroke="#999"/><text x="468" y="238" text-anchor="middle">cartao</text>
+    <rect x="512" y="224" width="76" height="20" fill="#f1f1f1" stroke="#999"/><text x="550" y="238" text-anchor="middle">leitura</text>
+  </g>
+  <rect x="330" y="276" width="130" height="68" fill="#fafafa" stroke="#222" stroke-width="1.2"/>
+  <text x="395" y="294" text-anchor="middle" font-weight="bold">Container “db”</text><text x="395" y="310" text-anchor="middle">PostgreSQL</text><text x="395" y="324" text-anchor="middle" font-size="10">sem porta exposta;</text><text x="395" y="336" text-anchor="middle" font-size="10">só o app fala com ele</text>
+  <rect x="476" y="276" width="130" height="68" fill="#fafafa" stroke="#555" stroke-dasharray="3 2"/>
+  <text x="541" y="294" text-anchor="middle" font-weight="bold">Volumes</text><text x="541" y="310" text-anchor="middle" font-size="10.5">dados do banco</text><text x="541" y="324" text-anchor="middle" font-size="10.5">fotos dos cartões</text>
+  <line x1="395" y1="262" x2="395" y2="274" stroke="#222" stroke-width="1.5" marker-end="url(#s)"/>
+  <line x1="541" y1="262" x2="541" y2="274" stroke="#222" stroke-width="1.5" marker-end="url(#s)"/>
+</svg>
+<div class="leg">Figura 2 — Arquitetura. Toda a matemática da leitura fica no pacote <code>corretor</code>, dentro do servidor.</div>
+</div>
+
+<h3>10.1 Componentes</h3>
+<table>
+  <tr><th style="width:21%">Componente</th><th>Responsabilidade</th><th style="width:24%">Tecnologia</th></tr>
+  <tr><td>Aplicativo (PWA)</td><td>Todas as telas do professor: turmas, alunos, provas, impressão dos cartões, correção pela câmera,
+  conserto manual de uma leitura, painéis e boletins. Instalável na tela inicial e com funcionamento parcial sem internet.</td>
+  <td>React, TypeScript, Vite, Tailwind, shadcn/ui, Recharts</td></tr>
+  <tr><td>Câmera ao vivo</td><td>Analisa os quadros do vídeo num <i>web worker</i> (fora da tela, para não travar) procurando as quatro
+  marcas; quando elas ficam paradas e a imagem está nítida, captura a foto em resolução cheia (§13.11).</td><td>getUserMedia, OffscreenCanvas, TypeScript</td></tr>
+  <tr><td>Fila offline</td><td>Guarda no aparelho as fotos tiradas sem conexão e as envia quando a internet volta.</td><td>IndexedDB, service worker</td></tr>
+  <tr><td>Portal do aluno</td><td>Página sem login: com o código impresso no QR, o aluno vê a nota, as questões e o cartão corrigido,
+  só depois que o professor publica a prova.</td><td>parte do mesmo aplicativo</td></tr>
+  <tr><td>Proxy</td><td>Terminar o HTTPS e repassar para o container. A câmera do navegador e a instalação do PWA só funcionam em
+  endereço seguro.</td><td>nginx + Let's Encrypt</td></tr>
+  <tr><td>API</td><td>Autenticação, permissões, cadastro, leitura das fotos, cálculo das notas, relatórios, planilhas e cartões em SVG.</td>
+  <td>FastAPI, Uvicorn, SQLAlchemy</td></tr>
+  <tr><td>Pacote <code>corretor</code></td><td>O pipeline de visão computacional. Não conhece HTTP nem banco: recebe uma matriz
+  $M\times N\times 3$ e devolve o código do cartão e as marcações lidas. Pode ser usado e testado sozinho.</td><td>Python + NumPy</td></tr>
+  <tr><td>Módulo <code>analise</code></td><td>Regras de correção (pesos, questão anulada, mais de uma resposta certa, versões) e as
+  estatísticas dos painéis. Funções puras, sem banco.</td><td>Python</td></tr>
+  <tr><td>Banco de dados</td><td>Escolas, usuários, turmas, alunos, provas, cartões e correções (§10.3).</td><td>PostgreSQL</td></tr>
+  <tr><td>Volume de fotos</td><td>As fotos originais ficam guardadas para o professor (e o aluno) conferirem a leitura depois.</td><td>volume Docker</td></tr>
+</table>
+
+<h3>10.2 Interface da API</h3>
+<p>Todas as rotas, exceto as de conta e a do portal, exigem sessão. A permissão é sempre verificada pela turma: o professor só enxerga
+as turmas que criou ou que foram compartilhadas com ele, e o coordenador enxerga as da sua escola.</p>
+<table>
+  <tr><th style="width:40%">Rota</th><th>Função</th></tr>
+  <tr><td><code>POST /api/conta</code>, <code>/api/entrar</code>, <code>/api/sair</code>; <code>GET /api/eu</code></td><td>criar conta, entrar e sair (sessão em cookie)</td></tr>
+  <tr><td><code>POST /api/escolas</code>; <code>POST /api/escolas/entrar</code>; <code>GET /api/escolas/{id}/painel</code></td><td>criar escola (quem cria vira coordenador), entrar com o código de convite, resumo de todas as turmas</td></tr>
+  <tr><td><code>GET|POST /api/turmas</code>; <code>GET|PATCH|DELETE /api/turmas/{id}</code>; <code>POST /api/turmas/{id}/professores</code></td><td>turmas e compartilhamento com outro professor</td></tr>
+  <tr><td><code>POST /api/turmas/{id}/alunos</code> (texto, <code>.csv</code> ou <code>.xlsx</code>); <code>PATCH|DELETE /api/alunos/{id}</code></td><td>cadastro e importação de alunos; a importação devolve uma prévia antes de gravar</td></tr>
+  <tr><td><code>POST /api/turmas/{id}/provas</code>; <code>GET|PATCH|DELETE /api/provas/{id}</code>; <code>POST /api/provas/{id}/publicar</code></td><td>prova com suas questões (corretas, peso, conteúdo, anulada), valor, número de alternativas e de versões</td></tr>
+  <tr><td><code>GET /api/provas/{id}/cartoes</code>; <code>GET /api/cartoes/{id}.svg</code></td><td>cartões para impressão: um por aluno, mais cartões em branco</td></tr>
+  <tr><td><code>POST /api/ler</code></td><td>recebe a foto; o código do cartão diz a prova, a versão e o aluno; corrige, guarda e devolve a nota, a situação de cada questão e o cartão anotado</td></tr>
+  <tr><td><code>PATCH|DELETE /api/correcoes/{id}</code></td><td>professor conserta uma marcação lida errado ou escolhe o aluno de um cartão em branco</td></tr>
+  <tr><td><code>GET /api/provas/{id}/relatorio</code>, <code>/api/turmas/{id}/relatorio</code>, <code>/api/alunos/{id}/boletim</code></td><td>dados dos painéis (§14.3)</td></tr>
+  <tr><td><code>GET /api/provas/{id}/notas.xlsx</code>, <code>/api/turmas/{id}/notas.xlsx</code></td><td>planilhas de notas</td></tr>
+  <tr><td><code>GET /api/portal/{codigo}</code></td><td>dados do portal do aluno (sem login)</td></tr>
+</table>
+<p>Quando a foto não serve, a API responde com o código 422 e uma mensagem dizendo o que fazer (§17). O PDF dos relatórios e dos
+cartões é feito pelo próprio navegador, com uma folha de estilo de impressão: o servidor não precisa gerar PDF.</p>
+
+<h3>10.3 Modelo de dados</h3>
+<div class="fig">
+<img src="img/modelo.svg" width="600">
+<div class="leg">Figura 3 — Tabelas do banco. A seta sai da tabela que tem a chave estrangeira e aponta para a tabela referenciada.</div>
+</div>
+<table>
+  <tr><th style="width:18%">Tabela</th><th>Campos principais</th></tr>
+  <tr><td>Escola</td><td>nome, código de convite</td></tr>
+  <tr><td>Usuario, Membro</td><td>nome, e-mail, senha (hash scrypt); Membro liga usuário e escola com o papel <i>coordenador</i> ou <i>professor</i></td></tr>
+  <tr><td>Turma, TurmaProfessor</td><td>escola, dono, nome; TurmaProfessor guarda os professores com quem a turma foi compartilhada</td></tr>
+  <tr><td>Aluno</td><td>turma, número na chamada, nome, matrícula (opcional), código de acesso ao portal (único)</td></tr>
+  <tr><td>Prova</td><td>turma, título, data, valor (padrão 10), número de alternativas $k$, número de versões, embaralhar alternativas (sim/não), publicada</td></tr>
+  <tr><td>Questao</td><td>prova, ordem, alternativas corretas (ex. <code>A</code>, ou <code>AC</code> se as duas valem), peso, conteúdo, anulada</td></tr>
+  <tr><td>Versao</td><td>prova, letra, ordem das questões $\sigma$ e das alternativas $\pi_i$ (§14.2)</td></tr>
+  <tr><td>Cartao</td><td>número de 21 bits (o mesmo impresso no código), prova, versão, aluno (vazio nos cartões em branco)</td></tr>
+  <tr><td>Correcao</td><td>prova, aluno, cartão, respostas na ordem do cartão e na ordem original, pontos, nota, aviso de foto tremida,
+  arquivo da foto, se foi editada à mão. Uma por aluno e prova: corrigir de novo substitui.</td></tr>
+</table>
+
+<h3>10.4 Decisões de arquitetura</h3>
+<ul>
+  <li><b>A leitura acontece no servidor.</b> A matemática da leitura fica num lugar só, em Python, na mesma linguagem das fórmulas do
+  relatório, e é a mesma qualquer que seja o celular. O aplicativo só faz a detecção leve das marcas para saber a hora de fotografar.</li>
+  <li><b>Cartão que se descreve sozinho.</b> O código impresso no cartão diz quantas questões e alternativas ele tem. O pacote
+  <code>corretor</code> consegue ler qualquer cartão sem consultar o banco, e o banco só entra depois, para saber de quem é.</li>
+  <li><b>Núcleo e regras separados da API.</b> O <code>corretor</code> e a <code>analise</code> não dependem do FastAPI nem do banco. Isso permite
+  testá-los com imagens geradas em memória e comparar cada função de imagem com a equivalente do OpenCV (§16).</li>
+  <li><b>Banco relacional.</b> Os dados são naturalmente tabelas ligadas por chaves (escola → turma → aluno; prova → questão), e os
+  relatórios são agregações sobre elas. PostgreSQL num container próprio, com os dados num volume.</li>
+  <li><b>React como PWA, e não aplicativo de loja.</b> Funciona em Android, iPhone e computador com o mesmo código, sem instalação
+  pela loja, e a demonstração é abrir um link. A câmera ao vivo e a fila offline são recursos do navegador.</li>
+  <li><b>Portal por código, sem conta de aluno.</b> O aluno não precisa de cadastro nem de e-mail: o QR do cartão leva ao portal com
+  um código de 8 caracteres sorteado de um alfabeto de 32 símbolos, $32^8\approx1{,}1\times10^{12}$ possibilidades, com limite de
+  tentativas por endereço.</li>
+  <li><b>Containers.</b> Um serviço por container (aplicação e banco), com as versões das bibliotecas fixadas; só a aplicação recebe
+  conexões, e o banco fica acessível apenas pela rede interna do Compose.</li>
+</ul>
+
+<h2 class="pb">11. O cartão-resposta</h2>
+<p>O cartão é uma folha A4 gerada pelo próprio sistema (módulo <code>cartao</code>), com as medidas em milímetros e origem no canto
+superior esquerdo. As mesmas funções que desenham o cartão dizem ao leitor onde cada elemento está, de modo que desenho e leitura
+não saem de sincronia. O cartão tem uma <b>parte fixa</b>, igual em todos, e uma <b>grade de bolinhas</b> que depende da prova.</p>
+
+<div class="fig">
+  <div class="tres">
+    <div><img src="img/cartao-20x5.svg"><br>(a) 20 questões, 5 alternativas, com aluno e QR</div>
+    <div><img src="img/cartao-40x4.svg"><br>(b) 40 questões, 4 alternativas, em branco</div>
+    <div><img src="img/cartao-30x8.svg"><br>(c) 30 questões, 8 alternativas</div>
+  </div>
+  <div class="leg">Figura 4 — Três cartões gerados pelo sistema. A parte fixa (marcas, barra e código) é a mesma; a grade se ajusta à prova.</div>
+</div>
+
+<h3>11.1 Parte fixa</h3>
+<table>
+  <tr><th style="width:24%">Elemento</th><th>Especificação</th><th style="width:32%">Função</th></tr>
+  <tr><td>4 marcas de canto</td><td>quadrados pretos de 8 mm; centros em (15, 15), (195, 15), (195, 282) e (15, 282) mm</td>
+  <td>os quatro pontos da homografia</td></tr>
+  <tr><td>Barra de orientação</td><td>retângulo preto de 30 × 5 mm centrado em (105, 15) mm</td>
+  <td>dizer qual lado é o de cima (a foto pode ser tirada em qualquer rotação)</td></tr>
+  <tr><td>Código do cartão</td><td>40 células de 3 × 4 mm em linha, a partir de $x=45$ mm, centradas em $y=24$ mm; célula preta = 1</td>
+  <td>número de questões, de alternativas e o número do cartão, com CRC (§11.3)</td></tr>
+  <tr><td>QR Code</td><td>20 × 20 mm em (168, 29) mm, nível de correção M</td><td>endereço do portal do aluno (§11.4)</td></tr>
+  <tr><td>Cabeçalho</td><td>título da prova; nome e número do aluno (ou uma linha para escrever o nome); turma, data e versão</td>
+  <td>identificação para as pessoas; não é lido pelo sistema</td></tr>
+</table>
+<p><b>Coordenadas do cartão retificado.</b> A correção de perspectiva produz uma imagem de $768\times1116$ pixels, com 4 pixels por
+milímetro e 6 mm de folga em volta dos centros das marcas. Um ponto $(x, y)$ do cartão, em milímetros, vai para o pixel</p>
+$$u = 4\,(x - 15 + 6) = 4\,(x-9),\qquad v = 4\,(y-9),$$
+<p>uma translação seguida de uma escala (§5.4). Os centros das marcas ficam em $(24,24)$, $(744,24)$, $(744,1092)$ e $(24,1092)$, e o
+centro da célula $i$ do código ($i = 0,\dots,39$) fica em $x = 45 + 3\,(i + \tfrac12)$, $y=24$ mm.</p>
+
+<h3>11.2 A grade de bolinhas</h3>
+<p>Uma prova tem $n$ questões ($1\le n\le100$) com $k$ alternativas ($2\le k\le10$, letras A a J). As bolinhas têm raio $r = 2{,}8$ mm e
+passo horizontal de $7{,}5$ mm; à esquerda de cada questão há 8 mm para o número. A área disponível vai de $x=20$ a $x=190$ mm e as
+linhas de bolinhas de $y=71$ a $y=270$ mm. As questões são distribuídas em colunas, de cima para baixo e depois da esquerda para a direita.</p>
+<p>Uma coluna de questões com $k$ alternativas tem largura $w_k = 8 + 7{,}5\,(k-1) + 2r$. Com passo vertical mínimo de $8{,}5$ mm e
+distância mínima de 7 mm entre colunas, cabem no máximo</p>
+$$L_{max} = \left\lfloor \frac{270-71}{8{,}5}\right\rfloor + 1 = 24 \text{ linhas},\qquad
+C_{max}(k) = \left\lfloor \frac{170 + 7}{w_k + 7}\right\rfloor \text{ colunas},$$
+<p>e a capacidade da folha é $\min(100,\ C_{max}(k)\,L_{max})$:</p>
+<table>
+  <tr><th>alternativas $k$</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th><th class="c">6</th><th class="c">7 a 10</th></tr>
+  <tr><td>largura da coluna $w_k$ (mm)</td><td class="c">21,1</td><td class="c">28,6</td><td class="c">36,1</td><td class="c">43,6</td><td class="c">51,1</td><td class="c">58,6 a 81,1</td></tr>
+  <tr><td>colunas $C_{max}$</td><td class="c">6</td><td class="c">4</td><td class="c">4</td><td class="c">3</td><td class="c">3</td><td class="c">2</td></tr>
+  <tr><td>questões por folha</td><td class="c">100</td><td class="c">96</td><td class="c">96</td><td class="c">72</td><td class="c">72</td><td class="c">48</td></tr>
+</table>
+<p>Para uma prova concreta, o número de colunas $c$, de linhas $l$, o passo vertical $p$ e a distância entre colunas $s$ são</p>
+$$c = \max\!\left(\left\lceil \tfrac{n}{24}\right\rceil,\ \min\!\left(C_{max},\left\lceil \tfrac{n}{15}\right\rceil\right)\right),\quad
+l = \left\lceil \tfrac{n}{c}\right\rceil,\quad p = \min\!\left(12,\ \tfrac{199}{l-1}\right),\quad
+s = \min\!\left(20,\ \tfrac{170 - c\,w_k}{c-1}\right).$$
+<p>O primeiro termo de $c$ é o mínimo para caber; o segundo divide provas a partir de 16 questões em mais colunas, para a folha não
+ficar com uma fila só e comprida. O bloco é centralizado: a coluna $m$ começa em $x_m = 20 + \tfrac{170 - c\,w_k - (c-1)\,s}{2} + m\,(w_k+s)$.
+A alternativa $j$ da questão $q$ (os dois contados a partir de zero) tem centro em</p>
+$$x = x_{\lfloor q/l\rfloor} + 8 + r + 7{,}5\,j,\qquad y = 71 + p\,(q \bmod l).$$
+<p>Por exemplo, a prova da Figura 4a ($n=20$, $k=5$) fica com $c=2$ colunas de $l=10$ questões, $p=12$ mm, $s=20$ mm e colunas em
+$x_0=51{,}4$ e $x_1=115{,}0$ mm. Um teste automatizado gera o cartão para todos os $k$ de 2 a 10, com a capacidade máxima, e confere
+que nenhuma bolinha sai da área nem encosta em outra.</p>
+
+<h3>11.3 O código do cartão</h3>
+<p>A faixa de 40 células logo abaixo da barra guarda, em binário (bit mais significativo primeiro):</p>
+<table>
+  <tr><th>bits</th><th>conteúdo</th><th>faixa</th></tr>
+  <tr><td>1 a 7</td><td>número de questões $n$</td><td>1 a 100 (7 bits vão até 127)</td></tr>
+  <tr><td>8 a 11</td><td>número de alternativas $k$</td><td>2 a 10</td></tr>
+  <tr><td>12 a 32</td><td>número do cartão no banco</td><td>0 a $2^{21}-1 = 2\,097\,151$</td></tr>
+  <tr><td>33 a 40</td><td>CRC-8 dos 32 bits anteriores</td><td>verificação</td></tr>
+</table>
+<p>Com $n$ e $k$ o leitor reconstrói a grade da §11.2 sem saber nada da prova. O número do cartão leva à prova, à versão e ao aluno no
+banco. O cartão da Figura 4a, por exemplo, tem $n=20$, $k=5$ e número 1234:</p>
+<p class="bits" style="text-align:center">0010100 &nbsp;0101 &nbsp;000000000010011010010 &nbsp;01010010</p>
+
+<p><b>CRC (verificação de redundância cíclica).</b> Uma foto ruim pode inverter alguma célula, e um código errado faria o sistema
+corrigir a prova de outro aluno. Para detectar isso, os bits são vistos como coeficientes de um polinômio sobre $\mathbb{Z}_2$
+(soma = ou exclusivo, sem “vai um”). Os 32 bits de dados formam $m(x)$, de grau menor que 32, e o gerador é</p>
+$$g(x) = x^8 + x^2 + x + 1.$$
+<p>Os 8 bits de verificação são o resto $r(x) = x^8\,m(x) \bmod g(x)$, e a palavra gravada é $c(x) = x^8 m(x) + r(x)$. Como em
+$\mathbb{Z}_2$ somar e subtrair são a mesma operação, $c(x) = x^8 m(x) - r(x)$ é múltiplo de $g(x)$: <b>o resto da divisão da palavra
+inteira por $g$ é zero</b>, e é isso que o leitor confere.</p>
+<p><i>Exemplo calculado à mão</i> (mensagem curta de 4 bits, <code>1011</code>, para caber aqui): $m(x)=x^3+x+1$ e $x^8m(x) = x^{11}+x^9+x^8$.
+Módulo $g$, vale $x^8 \equiv x^2+x+1$, e multiplicando por $x$ sucessivamente:</p>
+$$x^8 \equiv x^2+x+1,\quad x^9 \equiv x^3+x^2+x,\quad x^{11} \equiv x^5+x^4+x^3.$$
+$$x^{11}+x^9+x^8 \equiv (x^5+x^4+x^3)+(x^3+x^2+x)+(x^2+x+1) = x^5+x^4+1,$$
+<p>pois os termos repetidos se cancelam. O resto é <code>00110001</code> (49 em decimal), o mesmo valor que a função <code>crc8</code>
+do código devolve (há um teste para isso).</p>
+<p><b>O que o CRC garante.</b> Um erro é uma troca de bits $e(x)$, e a palavra lida é $c(x)+e(x)$. Ele passa despercebido só se
+$g(x)$ dividir $e(x)$. Então:</p>
+<ul>
+  <li><b>Qualquer número ímpar de bits trocados é detectado.</b> $g(1) = 1+1+1+1 = 0$ em $\mathbb{Z}_2$, logo $(x+1)$ divide $g$. Se
+  $g \mid e$, então $e(1)=0$, ou seja, $e$ tem um número par de termos.</li>
+  <li><b>Qualquer sequência de até 8 células erradas seguidas é detectada.</b> Nesse caso $e(x) = x^i\,b(x)$ com $b(0)=1$ e grau de $b$
+  menor que 8. Como $g(0)=1$, $g$ não tem fator $x$; e $g$, de grau 8, não divide $b$, de grau menor. Logo $g\nmid e$.</li>
+  <li><b>Dois bits trocados em quaisquer posições</b> são detectados nos 40 bits do cartão: isso foi verificado por exaustão no
+  teste automatizado (as 40 trocas simples e as 780 duplas).</li>
+</ul>
+<p>Uma faixa toda branca dá $n=0$, e o leitor recusa valores fora das faixas da tabela. Uma faixa aleatória passaria pelo CRC com
+probabilidade $2^{-8}\approx0{,}4\%$, e ainda teria que cair numa faixa válida.</p>
+<p><b>Leitura.</b> No cartão retificado, mede-se a fração de tinta na metade central de cada célula; acima de 0,5 é bit 1. Usar só o
+centro da célula deixa a leitura tolerante a um pequeno erro de posição.</p>
+
+<h3>11.4 O QR Code</h3>
+<p>O QR leva ao endereço do portal do aluno (<code>/a/</code> seguido do código de acesso). Ele é lido pela câmera comum do celular do
+aluno, e não pelo nosso pipeline. Os dois códigos têm papéis diferentes: o QR é um padrão pronto, com correção de erros de
+Reed-Solomon, gerado pela biblioteca <code>segno</code>; o código de células é o que o nosso leitor decodifica, e foi feito simples de
+propósito para que toda a matemática da leitura esteja documentada aqui. Os cartões em branco (para fotocopiar) não têm aluno nem QR;
+neles o aluno escreve o nome, e o professor escolhe o aluno no aplicativo depois da leitura.</p>
+
+<h2 class="pb">12. Pipeline de captura e tratamento da imagem</h2>
+<h3>12.1 Captura</h3>
+<p>O professor aponta a câmera do celular para o cartão sobre a mesa. Não é preciso alinhar: a folha pode estar inclinada, girada e
+fotografada de lado; as exigências são que as quatro marcas apareçam e que a folha esteja plana. Enquanto o vídeo roda, o aplicativo
+procura as marcas em quadros reduzidos (§13.11). Quando elas ficam paradas e a imagem está nítida, a foto é capturada, reduzida para
+no máximo 2000 px no maior lado e enviada; a moldura fica verde e o aparelho vibra. O aplicativo então espera o cartão sair do
+quadro antes de aceitar o próximo, para não ler o mesmo duas vezes. Também é possível tirar a foto manualmente ou escolher um arquivo.
+O servidor decodifica o JPEG numa matriz $M\times N\times3$ de inteiros de 0 a 255.</p>
+
+<h3>12.2 Etapas</h3>
+<div class="fig">
+<svg width="580" height="230" viewBox="0 0 580 230" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman" font-size="12">
+  <defs><marker id="t" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#222"/></marker></defs>
+  <g fill="#fafafa" stroke="#222">
+    <rect x="5" y="8" width="124" height="46"/><rect x="153" y="8" width="124" height="46"/><rect x="301" y="8" width="124" height="46"/><rect x="449" y="8" width="124" height="46"/>
+    <rect x="5" y="92" width="124" height="46"/><rect x="153" y="92" width="124" height="46"/><rect x="301" y="92" width="124" height="46"/><rect x="449" y="92" width="124" height="46"/>
+    <rect x="5" y="176" width="124" height="46"/><rect x="153" y="176" width="124" height="46"/><rect x="301" y="176" width="124" height="46"/><rect x="449" y="176" width="124" height="46" fill="#e6e6e6"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="67" y="27">1. Redução</text><text x="67" y="43" font-size="10.5">média de blocos</text>
+    <text x="215" y="27">2. Tons de cinza</text><text x="215" y="43" font-size="10.5">produto escalar</text>
+    <text x="363" y="27">3. Suavização</text><text x="363" y="43" font-size="10.5">gaussiana 5×5 separável</text>
+    <text x="511" y="27">4. Binarização</text><text x="511" y="43" font-size="10.5">limiar adaptativo</text>
+    <text x="67" y="111">5. Rotulação</text><text x="67" y="127" font-size="10.5">flood fill</text>
+    <text x="215" y="111">6. Marcas</text><text x="215" y="127" font-size="10.5">filtro de forma + cantos</text>
+    <text x="363" y="111">7. Homografia</text><text x="363" y="127" font-size="10.5">sistema 8×8 + orientação</text>
+    <text x="511" y="111">8. Retificação</text><text x="511" y="127" font-size="10.5">H⁻¹ + bilinear</text>
+    <text x="67" y="195">9. Binarização</text><text x="67" y="211" font-size="10.5">do cartão reto</text>
+    <text x="215" y="195">10. Código</text><text x="215" y="211" font-size="10.5">CRC-8 → n, k, cartão</text>
+    <text x="363" y="195">11. Marcações</text><text x="363" y="211" font-size="10.5">densidade por bolinha</text>
+    <text x="511" y="195">12. Correção</text><text x="511" y="211" font-size="10.5">versão, pesos, nota</text>
+  </g>
+  <g stroke="#222" stroke-width="1.4" fill="none">
+    <line x1="129" y1="31" x2="151" y2="31" marker-end="url(#t)"/><line x1="277" y1="31" x2="299" y2="31" marker-end="url(#t)"/><line x1="425" y1="31" x2="447" y2="31" marker-end="url(#t)"/>
+    <polyline points="511,54 511,73 67,73 67,90" marker-end="url(#t)"/>
+    <line x1="129" y1="115" x2="151" y2="115" marker-end="url(#t)"/><line x1="277" y1="115" x2="299" y2="115" marker-end="url(#t)"/><line x1="425" y1="115" x2="447" y2="115" marker-end="url(#t)"/>
+    <polyline points="511,138 511,157 67,157 67,174" marker-end="url(#t)"/>
+    <line x1="129" y1="199" x2="151" y2="199" marker-end="url(#t)"/><line x1="277" y1="199" x2="299" y2="199" marker-end="url(#t)"/><line x1="425" y1="199" x2="447" y2="199" marker-end="url(#t)"/>
+  </g>
+</svg>
+<div class="leg">Figura 5 — Pipeline de tratamento. As etapas 1 a 11 são do pacote <code>corretor</code>; a 12 usa o banco e o módulo
+<code>analise</code>. Em paralelo à etapa 3, o filtro de Sobel mede a nitidez da foto.</div>
+</div>
+
+<table>
+  <tr><th>#</th><th style="width:14%">Etapa</th><th>Entrada → saída</th><th>Parâmetros</th><th style="width:11%">Modelo</th></tr>
+  <tr><td>1</td><td>Redução</td><td>foto RGB → RGB com maior lado ≤ 1200 px. Cada pixel novo é a média de um bloco $f\times f$ da foto.</td>
+  <td>$f = \lceil \max(M,N)/1200\rceil$</td><td>§5.2 (máscara de média)</td></tr>
+  <tr><td>2</td><td>Tons de cinza</td><td>RGB → matriz $f$ de intensidades em $[0,255]$</td><td>$\mathbf{w}=(0{,}299;\,0{,}587;\,0{,}114)$</td><td>§5.1</td></tr>
+  <tr><td>3</td><td>Suavização</td><td>$f$ → $g$, sem o ruído do sensor</td><td>$\mathbf{v}=\frac{1}{16}(1,4,6,4,1)$ nas linhas e depois nas colunas</td><td>§5.2, Prop. 3</td></tr>
+  <tr><td>—</td><td>Nitidez</td><td>$f$ → um número: média de $\|\nabla f\|^2$ com Sobel</td><td>aviso se ficar abaixo do mínimo</td><td>§5.2</td></tr>
+  <tr><td>4</td><td>Binarização</td><td>$g$ → $B\in\{0,1\}^{M\times N}$ (1 = tinta)</td><td>janela $\max(M,N)/8$; $C=12$</td><td>§5.3</td></tr>
+  <tr><td>5</td><td>Rotulação</td><td>$B$ → lista de componentes conexas (área, caixa, centroide)</td><td>4-vizinhança; descarta área &lt; $(0{,}008\,L)^2$</td><td>§6</td></tr>
+  <tr><td>6</td><td>Marcas</td><td>componentes → 4 centroides ordenados</td><td>área, proporção e preenchimento (§13.4)</td><td>§6.6</td></tr>
+  <tr><td>7</td><td>Homografia</td><td>4 pares de pontos → $H$ ($3\times3$)</td><td>destinos fixos da §11.1; 4 rotações testadas</td><td>§5.5, Teor. 1</td></tr>
+  <tr><td>8</td><td>Retificação</td><td>$g$, $H$ → cartão reto de $768\times1116$ px</td><td>4 px/mm</td><td>§5.6</td></tr>
+  <tr><td>9</td><td>Binarização</td><td>cartão reto → $B'$</td><td>janela de 8 raios (91 px); $C=12$</td><td>§5.3</td></tr>
+  <tr><td>10</td><td>Código</td><td>$B'$ → 40 bits → $(n, k, \text{cartão})$, ou recusa</td><td>limiar 0,5 por célula; CRC-8</td><td>§11.3</td></tr>
+  <tr><td>11</td><td>Marcações</td><td>$B'$, grade de $(n,k)$ → densidades $d\in[0,1]^{n\times k}$ → letras marcadas</td><td>disco de raio $0{,}7\,r$; $\tau=0{,}45$</td><td>§7</td></tr>
+  <tr><td>12</td><td>Correção</td><td>cartão → prova, versão, aluno; marcações → ordem original → nota</td><td>pesos, valor, anuladas</td><td>§14</td></tr>
+</table>
+<p>$L=\max(M,N)$ é o maior lado da imagem já reduzida. Todos os limites são proporcionais a $L$ ou ao raio da bolinha e por isso não
+dependem da resolução da câmera.</p>
+
+<h3>12.3 Justificativa das escolhas</h3>
+<ul>
+  <li><b>Redução antes de tudo.</b> A leitura não precisa de 12 megapixels: com o maior lado em 1200 px uma bolinha ainda tem cerca de
+  20 px de diâmetro. Reduzir primeiro diminui o custo de todas as etapas seguintes em até 11 vezes e já atenua o ruído, porque a
+  média de $f^2$ pixels é uma convolução com máscara normalizada (Prop. 2).</li>
+  <li><b>Limiar adaptativo em vez de Otsu.</b> O limiar global de Otsu (§5.3) está implementado, mas a foto de celular quase sempre
+  tem sombra: um lado do papel fica mais escuro que a tinta do outro lado, e nenhum limiar único separa os dois. Comparar cada pixel
+  com a média da vizinhança resolve. A janela é grande ($L/8$, bem maior que uma marca) para que o interior de uma região preta não
+  seja comparado apenas com outros pixels pretos.</li>
+  <li><b>Média local por imagem integral.</b> Com janela de 150 px, a convolução direta faria 22 500 somas por pixel e a separável,
+  300. A imagem integral (§13.2) faz 4, qualquer que seja a janela.</li>
+  <li><b>Suavizar a foto, e não o cartão reto.</b> A retificação lê da imagem suavizada $g$; a interpolação bilinear não amplifica
+  ruído e não é preciso filtrar de novo.</li>
+  <li><b>Binarizar de novo depois de retificar.</b> No cartão reto todas as bolinhas têm o mesmo tamanho, e a janela pode ser fixada em
+  função do raio. A densidade é medida num disco menor que a bolinha (70% do raio) para que o contorno impresso não conte como tinta.</li>
+  <li><b>Barra de orientação.</b> As quatro marcas são iguais e sozinhas não dizem qual é o lado de cima. Em vez de exigir a foto
+  “em pé”, o sistema calcula a homografia para as quatro rotações e fica com aquela em que a barra aparece no lugar previsto (§13.6).</li>
+  <li><b>Código lido antes das bolinhas.</b> A grade só é conhecida depois do código. Se o código não passar no CRC a foto é recusada
+  antes de qualquer leitura de resposta: é melhor pedir outra foto do que atribuir a nota ao aluno errado.</li>
+</ul>
+
+<h3>12.4 O pipeline em funcionamento</h3>
+<p>As imagens abaixo são saídas reais do código para uma foto de teste de $1200\times1600$ px do cartão da Figura 4a. A foto foi gerada
+por um simulador (§16.2) que aplica perspectiva, fundo escuro, sombra em degradê e ruído a um cartão preenchido, com a questão 7 em
+branco e a 14 com duas marcações.</p>
+<div class="fig">
+  <div class="quatro">
+    <div><img src="img/1-foto.jpg"><br>(a) foto recebida</div>
+    <div><img src="img/2-binaria.jpg"><br>(b) binarização adaptativa (etapa 4)</div>
+    <div><img src="img/3-marcas.jpg"><br>(c) componentes candidatas (azul) e as 4 marcas escolhidas, já ordenadas (etapas 5–7)</div>
+    <div><img src="img/4-leitura.jpg"><br>(d) cartão retificado e leitura (etapas 8–12)</div>
+  </div>
+  <div class="leg">Figura 6 — Saídas das etapas. Em (d): verde = certa, vermelho = errada (o anel fino mostra a correta),
+  laranja = marcação dupla.</div>
+</div>
+<div class="fig">
+  <img src="img/5-codigo.png" width="560" class="borda">
+  <div class="leg">Figura 7 — Faixa do código no cartão retificado e binarizado (etapa 9, ampliada). Lida da esquerda para a direita, dá
+  os 40 bits da §11.3, com resto zero na divisão por $g(x)$.</div>
+</div>
+<p>Em (b), a sombra some: a mesa escura vira “papel”, porque é uniforme, e só o que é mais escuro que a vizinhança vira tinta.
+Em (c), várias componentes passam no filtro de forma (os anéis das bolinhas também são aproximadamente quadrados e fechados), e a
+escolha final é feita pela posição: as marcas são as candidatas mais extremas nas diagonais. A homografia encontrada foi</p>
+$$H \approx \begin{bmatrix}1{,}8271 & 0{,}1876 & -251{,}83\\ -0{,}0707 & 1{,}7584 & -96{,}01\\ 1{,}166\times10^{-4} & -2{,}67\times10^{-5} & 1\end{bmatrix},$$
+<p>com a última linha diferente de $(0,0,1)$, isto é, uma transformação projetiva de fato, não afim. O código foi lido como $n=20$,
+$k=5$, cartão 1234, com todas as células pretas medindo 1,00 de tinta e as brancas 0,00. Com o gabarito da prova o resultado foi 14
+acertos em 20 (nota 7,0), com a questão 7 em branco e a 14 com marcação dupla, que vale zero. As densidades das bolinhas ficaram em
+1,00 nas marcadas e entre 0,00 e 0,08 nas vazias. Em fotos reais a separação é menor; a calibração com elas está na §20.</p>
+
+<h2 class="pb">13. Pseudocódigo dos algoritmos centrais</h2>
+<p>Convenção: nas rotinas de geometria, $(x, y)$ = (coluna, linha), com origem no canto superior esquerdo. <code>img[i][j]</code> é o
+pixel da linha $i$ e coluna $j$.</p>
+
+<h3>13.1 Convolução separável (suavização e Sobel)</h3>
+<pre>FILTRAR_LINHAS(f, v):                       # v tem 2r+1 coeficientes
+    p := f com r colunas espelhadas de cada lado
+    para cada linha i e coluna j de f:
+        h[i][j] := soma, para t de 0 a 2r, de v[t] * p[i][j + t]
+    retorna h
+
+CONV_SEPARAVEL(f, u, v):                    # máscara w = u vᵀ (posto 1)
+    h := FILTRAR_LINHAS(f, v)
+    retorna transposta(FILTRAR_LINHAS(transposta(h), u))
+
+GAUSS(f):     v := [1, 4, 6, 4, 1] / 16;  retorna CONV_SEPARAVEL(f, v, v)
+SOBEL(f):     gx := CONV_SEPARAVEL(f, [1,2,1], [-1,0,1])
+              gy := CONV_SEPARAVEL(f, [-1,0,1], [1,2,1])
+NITIDEZ(f):   retorna média de (gx² + gy²)</pre>
+<p>Custo $O(MNk)$ em vez de $O(MNk^2)$ (Prop. 3). Na implementação, o laço interno em $(i,j)$ é feito pelo NumPy: para cada um dos
+$k$ coeficientes soma-se a matriz inteira deslocada, o que dá $k$ operações vetoriais em vez de $MNk$ operações em Python. Os coeficientes
+$(1,4,6,4,1)$ são a quarta linha do triângulo de Pascal, a aproximação binomial da gaussiana.</p>
+
+<h3>13.2 Limiarização adaptativa com imagem integral</h3>
+<pre>MEDIA_LOCAL(g, k):                          # k ímpar, r = (k-1)/2
+    p := g com r pixels repetidos em cada borda
+    I[0][*] := 0;  I[*][0] := 0
+    para i de 1 a M+2r, para j de 1 a N+2r:          # recorrência
+        I[i][j] := p[i-1][j-1] + I[i-1][j] + I[i][j-1] - I[i-1][j-1]
+    para cada pixel (i, j) de g:
+        soma := I[i+k][j+k] - I[i][j+k] - I[i+k][j] + I[i][j]
+        m[i][j] := soma / k²
+    retorna m
+
+BINARIZAR(g, k, C):
+    m := MEDIA_LOCAL(g, k)
+    B[i][j] := 1 se g[i][j] < m[i][j] - C, senão 0</pre>
+<p>$I(i,j)$ é a soma de todos os pixels acima e à esquerda de $(i,j)$. A recorrência tem caso base $I=0$ nas bordas e segue do princípio
+da inclusão-exclusão; por indução em $i+j$, vale $I(i,j)=\sum_{a\lt i}\sum_{b\lt j}p(a,b)$. A soma em qualquer retângulo sai com quatro
+consultas, e o custo total é $O(MN)$, independente de $k$. O resultado é idêntico ao da convolução com a máscara de média (§5.3).</p>
+
+<h3>13.3 Rotulação de componentes por flood fill</h3>
+<pre>FLOOD_FILL(livre, p0):                      # livre[p] = 1: tinta ainda não visitada
+    pilha := [p0];  pintados := []
+    enquanto pilha não vazia:
+        p := desempilha(pilha)
+        se livre[p] = 0:                    # caso base: papel ou já visitado
+            continua
+        livre[p] := 0                       # visita p
+        acrescenta p a pintados
+        para cada q em N4(p) que esteja dentro da imagem:
+            empilha q                       # chamadas pendentes
+    retorna pintados
+
+ROTULAR(B):
+    livre := cópia de B;  k := 0;  componentes := []
+    para cada pixel p0 em ordem de varredura:
+        se livre[p0] = 1:
+            k := k + 1
+            C := FLOOD_FILL(livre, p0)
+            rótulo[p] := k para todo p em C
+            guarda em componentes: área |C|, caixa envolvente, centroide = média de C
+    retorna rótulo, componentes</pre>
+<p>É a versão iterativa do §6.5, com a pilha explícita no lugar da recursão; as provas de terminação e de correção (E1, Teoremas 2 e 3)
+valem para ela. Duas diferenças de implementação, sem efeito no resultado: o teste “fora da imagem” do caso base é feito antes de empilhar, e
+os conjuntos $B$ e $V$ são guardados num vetor só (<code>livre</code> $= B \wedge \neg V$). Como cada pixel é visitado uma vez, a rotulação
+custa $O(MN)$.</p>
+
+<h3>13.4 Seleção e ordenação das marcas</h3>
+<pre>CANDIDATAS(componentes, L):                 # L = maior lado da imagem
+    mantém a componente c se:
+        (0,008 L)² ≤ área(c) ≤ (0,08 L)²           # tamanho plausível
+        0,5 ≤ altura(c) / largura(c) ≤ 2           # caixa quase quadrada
+        área(c) / (altura(c) * largura(c)) ≥ 0,45  # maciça
+
+ESCOLHER_MARCAS(cands):
+    se há menos de 4: falha
+    p1 := candidata que minimiza cx + cy    # superior esquerda
+    p3 := candidata que maximiza cx + cy    # inferior direita
+    p2 := candidata que maximiza cx - cy    # superior direita
+    p4 := candidata que minimiza cx - cy    # inferior esquerda
+    se há repetição, ou maior área > 4 * menor área: falha
+    retorna [p1, p2, p3, p4]</pre>
+<p>As somas e diferenças são os produtos escalares do centroide com os vetores $(1,1)$ e $(1,-1)$, as duas diagonais. Os limites de
+preenchimento e de proporção são frouxos de propósito: uma marca vista em perspectiva e girada 45° ocupa só metade da sua caixa
+envolvente.</p>
+
+<h3>13.5 Homografia a partir de 4 pontos</h3>
+<pre>HOMOGRAFIA(origem[1..4], destino[1..4]):
+    para i de 1 a 4, com (x, y) = origem[i] e (u, v) = destino[i]:
+        A[2i-1] := [x, y, 1, 0, 0, 0, -u*x, -u*y];   b[2i-1] := u
+        A[2i]   := [0, 0, 0, x, y, 1, -v*x, -v*y];   b[2i]   := v
+    h := RESOLVER(A, b)
+    retorna matriz 3×3 [[h1, h2, h3], [h4, h5, h6], [h7, h8, 1]]
+
+RESOLVER(A, b):                             # eliminação de Gauss, n = 8
+    para j de 1 a n:
+        piv := linha i ≥ j com maior |A[i][j]|      # pivoteamento parcial
+        se |A[piv][j]| ≈ 0: falha (sistema singular)
+        troca as linhas j e piv de A e de b
+        para i de j+1 a n:
+            f := A[i][j] / A[j][j]
+            A[i] := A[i] - f * A[j];   b[i] := b[i] - f * b[j]
+    para i de n até 1:                              # substituição regressiva
+        x[i] := (b[i] - soma de A[i][c] * x[c], c > i) / A[i][i]
+    retorna x</pre>
+<p>É o sistema $A\mathbf{h}=\mathbf{b}$ do §5.5. O pivoteamento é necessário, e não só por estabilidade numérica: a primeira equação tem
+zeros nas colunas 4 a 6, e sem a troca de linhas apareceriam pivôs nulos. Se três das marcas estiverem alinhadas, o sistema é singular (E1,
+Teorema 1) e a foto é recusada.</p>
+
+<h3>13.6 Orientação</h3>
+<pre>ORIENTAR(B, pts[1..4]):                     # pts já em ordem horária
+    para giro de 0 a 3:
+        origem := pts deslocado ciclicamente de giro posições
+        H := HOMOGRAFIA(origem, marcas do cartão)
+        d := fração de tinta em B nos pontos H⁻¹(q), q na região da barra
+        guarda (d, H) se d for o maior até agora
+    se o maior d < 0,6: falha (não é o cartão)
+    retorna o H guardado</pre>
+<p>Um giro de 90° do cartão é uma permutação cíclica dos quatro cantos. A barra só aparece no lugar previsto na rotação correta: nas outras
+três, a região correspondente do cartão é papel em branco. O mesmo teste serve de verificação: se quatro manchas quaisquer forem confundidas
+com marcas, a barra não é encontrada e a foto é recusada.</p>
+
+<h3>13.7 Retificação: mapeamento inverso e interpolação bilinear</h3>
+<pre>INVERSA_3x3(H):
+    d := det(H) pela regra de Laplace na primeira linha
+    se d ≈ 0: falha
+    adj[i][j] := (-1)^(i+j) * menor de H sem a linha j e a coluna i
+    retorna adj / d
+
+RETIFICAR(g, H, largura, altura):
+    Hi := INVERSA_3x3(H)
+    para cada pixel (u, v) da saída:
+        w := Hi[3][1]*u + Hi[3][2]*v + Hi[3][3]
+        x := (Hi[1][1]*u + Hi[1][2]*v + Hi[1][3]) / w      # de onde o pixel veio
+        y := (Hi[2][1]*u + Hi[2][2]*v + Hi[2][3]) / w
+        saida[v][u] := BILINEAR(g, x, y)
+
+BILINEAR(g, x, y):
+    j := piso(x);  i := piso(y);  a := x - j;  b := y - i
+    retorna (1-a)(1-b) g[i][j]   + a(1-b) g[i][j+1]
+          + (1-a) b    g[i+1][j] + a b    g[i+1][j+1]</pre>
+<p>A inversa é calculada pela matriz adjunta, $H^{-1}=\operatorname{adj}(H)/\det H$. O mapeamento inverso garante que todo pixel de saída
+recebe exatamente um valor (§5.6), e a bilinear, por ser combinação convexa, não cria intensidades fora da faixa (Prop. 7). Na
+implementação o laço sobre os 857 mil pixels da saída é vetorizado: as coordenadas $(u,v)$ de todos os pixels formam duas matrizes e as
+fórmulas são aplicadas a elas de uma vez.</p>
+
+<h3>13.8 Código do cartão e CRC-8</h3>
+<pre>CRC8(bits):                                 # g(x) = x⁸ + x² + x + 1 → 0x07
+    r := 0                                  # registrador de 8 bits
+    para cada b em bits (mais significativo primeiro):
+        topo := bit 7 de r
+        r := (r deslocado 1 à esquerda) mod 256
+        se topo ≠ b: r := r XOR 0x07          # subtrai g(x)
+    retorna r
+
+CODIFICAR(n, k, cartao):
+    dados := binário(n, 7) ++ binário(k, 4) ++ binário(cartao, 21)
+    retorna dados ++ binário(CRC8(dados), 8)
+
+LER_CODIGO(B'):
+    para i de 0 a 39:
+        R := metade central da célula i (1,5 × 2 mm)
+        bit[i] := 1 se fração de tinta de B' em R ≥ 0,5, senão 0
+    se CRC8(bit) ≠ 0: falha (código ilegível)
+    n, k, cartao := valores dos bits 1–7, 8–11, 12–32
+    se n ∉ [1, 100] ou k ∉ [2, 10]: falha
+    retorna n, k, cartao</pre>
+<p><code>CRC8</code> é a divisão longa de polinômios sobre $\mathbb{Z}_2$ feita um bit por vez: o registrador guarda o resto parcial; quando
+o termo de grau 8 aparece (o bit que sai pela esquerda, combinado com o bit que entra), subtrai-se $g(x)$, que em $\mathbb{Z}_2$ é um
+XOR com os coeficientes de grau menor que 8 ($x^2+x+1$ = <code>0x07</code>). Ao final, $r$ é o resto de $x^8m(x)$ por $g(x)$. Aplicada à
+palavra inteira de 40 bits, a mesma rotina devolve o resto de $x^8c(x)$, que é zero se e somente se $g \mid c$ (pois $g$ e $x^8$ não têm
+fator comum): por isso a verificação é simplesmente <code>CRC8(bits) = 0</code>.</p>
+
+<h3>13.9 Layout da grade</h3>
+<pre>LAYOUT(n, k):
+    wk := 8 + 7,5 (k-1) + 2 r
+    Cmax := piso((170 + 7) / (wk + 7));  Lmax := 24
+    se n > min(100, Cmax · Lmax): falha (não cabe)
+    c := max(teto(n / Lmax), min(Cmax, teto(n / 15)))
+    l := teto(n / c)
+    p := 12 se l = 1, senão min(12, 199 / (l - 1))
+    s := 0 se c = 1, senão min(20, (170 - c·wk) / (c - 1))
+    x0 := 20 + (170 - c·wk - (c-1)·s) / 2
+    retorna c, l, p, [x0 + m (wk + s) para m de 0 a c-1]
+
+CENTRO(q, j):                               # questão q, alternativa j
+    m, linha := q div l, q mod l
+    retorna (x[m] + 8 + r + 7,5 j,  71 + p · linha)    # em mm; depois u = 4(x-9), v = 4(y-9)</pre>
+
+<h3>13.10 Marcações</h3>
+<pre>MARCACOES(B', n, k, τ = 0,45):
+    para q de 0 a n-1, para j de 0 a k-1:
+        (cx, cy) := CENTRO(q, j) em pixels
+        D := pixels a distância ≤ 0,7 · raio de (cx, cy)
+        d[q][j] := (número de pixels de D com B' = 1) / |D|
+    para cada q:
+        M[q] := letras j com d[q][j] ≥ τ             # "" = branco, "BD" = dupla
+    retorna M</pre>
+<p>O pacote <code>corretor</code> termina aqui: devolve $(n, k, \text{cartão})$ e a lista $M$. Ele não sabe qual é a resposta certa; a
+correção é a etapa 12, descrita na §14.</p>
+
+<h3>13.11 Detecção ao vivo na câmera</h3>
+<pre>A_CADA_QUADRO(video):                       # roda no web worker, ~10 vezes por segundo
+    f := CINZA(REDUZIR(quadro, maior lado 400))
+    B := BINARIZAR(f, k = 400/8, C = 10)
+    marcas := ESCOLHER_MARCAS(CANDIDATAS(ROTULAR(B), 400))
+    se falhou: estado := "procurando";  historico := [];  retorna
+    acrescenta marcas a historico (guarda os 5 últimos)
+    mov := maior deslocamento de uma marca entre quadros do historico
+    se |historico| = 5 e mov ≤ 2% da diagonal e NITIDEZ(f) ≥ 100:
+        se ainda não capturou este cartão:
+            foto := quadro em resolução cheia;  ENVIAR(foto);  capturou := sim
+    se as marcas sumiram por 1 segundo: capturou := não     # pronto para o próximo
+
+ENVIAR(foto):
+    se há internet: POST /api/ler
+    senão: guarda na fila do IndexedDB; envia quando o navegador avisar que voltou a conexão</pre>
+<p>As funções CINZA, BINARIZAR (com imagem integral), ROTULAR e ESCOLHER_MARCAS são as mesmas das §13.2 a §13.4, reescritas em
+TypeScript. Num quadro de $400\times300$ elas levam poucos milissegundos, o que permite acompanhar o vídeo. A exigência de 5 quadros
+seguidos quase parados evita fotos tremidas, e o estado “capturou” evita enviar o mesmo cartão várias vezes enquanto ele continua
+na frente da câmera.</p>
+
+<h3>13.12 Rotina principal no servidor</h3>
+<pre>LER_FOTO(foto, professor):                  # rota POST /api/ler
+    f := CINZA(REDUZIR(foto, 1200));  nit := NITIDEZ(f);  g := GAUSS(f)
+    B := BINARIZAR(g, L/8, 12)
+    marcas := ESCOLHER_MARCAS(CANDIDATAS(ROTULAR(B), L))
+    se falhou: erro "não achei as 4 marcas"
+    H := ORIENTAR(B, marcas);  se falhou: erro "não parece ser o cartão"
+    reto := RETIFICAR(g, H, 768, 1116);  B' := BINARIZAR(reto, 91, 12)
+    n, k, id := LER_CODIGO(B');  se falhou: erro "não consegui ler o código"
+    cartao := busca id no banco;  prova, versão, aluno := do cartão
+    se o professor não tem acesso à turma da prova: erro 403
+    se (n, k) ≠ (questões da prova, alternativas da prova): erro "cartão desatualizado"
+    M := MARCACOES(B', n, k)
+    nota := CORRIGIR(M, prova, versão)                       # §14.1
+    guarda foto e correção (substitui a anterior do mesmo aluno)
+    retorna nota, situação de cada questão, cartão anotado, aviso se nit < mínimo</pre>
+
+<h2 class="pb">14. Correção, versões e relatórios</h2>
+<h3>14.1 Nota</h3>
+<p>Uma prova tem valor $V$ (padrão 10) e questões $i = 1,\dots,n$, cada uma com um peso $p_i>0$ e um conjunto $C_i$ de alternativas aceitas
+(normalmente uma; duas ou mais quando o professor decide aceitar outra depois de aplicar a prova). A questão pode ser anulada. Sendo $M_i$ o
+conjunto de alternativas marcadas pelo aluno, o acerto é</p>
+$$a_i = \begin{cases} 1 & \text{se a questão foi anulada},\\ 1 & \text{se } |M_i| = 1 \text{ e } M_i \subseteq C_i,\\ 0 & \text{caso contrário (branco, dupla ou errada)},\end{cases}
+\qquad \text{nota} = V\cdot\frac{\sum_i p_i\,a_i}{\sum_i p_i}.$$
+<p>A questão anulada conta como acerto para todos, que é a prática usual. Com todos os pesos iguais a 1 e $V=10$, a nota é a fração de acertos
+vezes 10, como no §7. Uma marcação dupla vale zero mesmo que uma das letras esteja certa, regra que fica escrita no cartão. Como as
+respostas lidas ficam guardadas, mudar o gabarito, um peso ou anular uma questão depois recalcula as notas de todos, sem fotografar de novo.</p>
+
+<h3>14.2 Versões A/B como permutações</h3>
+<p>Para dificultar a cola, a prova pode ter versões com as questões (e, se o professor quiser, as alternativas) em outra ordem. A versão A
+é a prova como foi escrita. Cada outra versão é descrita por</p>
+<ul>
+  <li>uma permutação $\sigma$ de $\{1,\dots,n\}$: a posição $i$ do cartão da versão traz a questão original $\sigma(i)$;</li>
+  <li>para cada posição $i$, uma permutação $\pi_i$ de $\{1,\dots,k\}$: a alternativa impressa na coluna $j$ é a alternativa original $\pi_i(j)$
+  (a identidade se as alternativas não são embaralhadas).</li>
+</ul>
+<p>O cartão é lido na ordem impressa, e a correção leva cada marcação de volta à prova original:</p>
+$$M^{orig}_{\sigma(i)} = \pi_i\!\left(M^{imp}_i\right),\qquad i = 1,\dots,n.$$
+<p>Como $\sigma$ é bijetora, cada questão original recebe exatamente uma resposta, e a nota é calculada pela fórmula da §14.1 sobre
+$M^{orig}$, com os mesmos pesos e o mesmo gabarito para todas as versões. O caminho inverso dá o gabarito impresso de cada versão, que o
+professor precisa para montar o caderno de questões: a posição $i$ aceita as alternativas $\pi_i^{-1}(C_{\sigma(i)})$. As permutações são
+sorteadas uma vez, quando a prova é criada, e guardadas na tabela Versao. Como os relatórios são feitos sobre a ordem original, eles juntam
+todas as versões.</p>
+<pre>CORRIGIR(M_impressa, prova, versao):
+    para i de 1 a n:
+        M_orig[σ(i)] := { π_i(j) : j em M_impressa[i] }
+    pontos := 0
+    para i de 1 a n:
+        se questão i anulada ou (|M_orig[i]| = 1 e M_orig[i] ⊆ C_i): pontos := pontos + p_i
+    retorna V · pontos / soma dos p_i</pre>
+
+<h3>14.3 Indicadores dos painéis</h3>
+<p>Com as notas $x_1,\dots,x_N$ dos $N$ alunos corrigidos numa prova, o painel mostra:</p>
+<table>
+  <tr><th style="width:30%">Indicador</th><th>Cálculo</th></tr>
+  <tr><td>Média, mediana, maior e menor nota</td><td>$\bar x = \frac1N\sum x_j$; mediana = valor central das notas ordenadas</td></tr>
+  <tr><td>Desvio padrão</td><td>$s = \sqrt{\frac1N\sum (x_j-\bar x)^2}$, que mostra se a turma está homogênea</td></tr>
+  <tr><td>Aprovação</td><td>fração dos alunos com $x_j \ge 0{,}6\,V$</td></tr>
+  <tr><td>Distribuição das notas</td><td>histograma em 5 faixas de largura $V/5$ (a última fechada à direita)</td></tr>
+  <tr><td>Acerto por questão</td><td>fração dos alunos que acertaram a questão $i$; as mais erradas aparecem primeiro</td></tr>
+  <tr><td>Marcações por alternativa</td><td>quantos marcaram cada letra, em branco e dupla. Se a maioria marcou a mesma letra errada, o
+  gabarito pode estar errado ou a questão confusa</td></tr>
+  <tr><td>Aproveitamento por conteúdo</td><td>para cada conteúdo $T$: $\sum_{j}\sum_{i\in T} p_i\,a_{ij} \big/ \sum_j\sum_{i\in T}p_i$</td></tr>
+  <tr><td>Boletim do aluno</td><td>notas do aluno em cada prova, na escala de 0 a 10 ($10\,x/V$, porque as provas podem ter valores diferentes),
+  comparadas com a média da turma, e o aproveitamento por conteúdo acumulado</td></tr>
+  <tr><td>Painel da turma e da escola</td><td>média de cada prova ao longo do tempo; para a coordenação, a média e a aprovação de cada turma</td></tr>
+</table>
+<p>Os gráficos são de barras (distribuição, acerto por questão, conteúdo) e de linha (evolução ao longo das provas), sempre com o número
+escrito junto, e cada painel pode ser impresso em PDF ou exportado em planilha.</p>
+
+<h2 class="pb">15. Bibliotecas adotadas</h2>
+<h3>15.1 Servidor</h3>
+<table>
+  <tr><th style="width:21%">Biblioteca</th><th style="width:10%">Versão</th><th>Uso no projeto</th><th style="width:30%">O que <u>não</u> é delegado a ela</th></tr>
+  <tr><td>Python</td><td>3.14</td><td>linguagem do servidor e do núcleo</td><td>—</td></tr>
+  <tr><td>NumPy</td><td>2.5.4</td><td>a imagem como matriz; operações sobre matrizes inteiras de uma vez (vetorização)</td>
+  <td>nenhuma função pronta de álgebra linear ou de filtragem: não se chama <code>linalg.solve</code>, <code>linalg.inv</code> nem <code>convolve</code></td></tr>
+  <tr><td>OpenCV<br>(headless)</td><td>5.0.0</td><td>(1) decodificar o JPEG recebido e codificar a imagem de resposta; (2) referência nos testes; (3) simulador de fotos</td>
+  <td>nenhuma etapa do pipeline (§15.3)</td></tr>
+  <tr><td>FastAPI, Uvicorn</td><td>0.162.4, 0.54.0</td><td>rotas HTTP, validação da entrada, JSON; servidor que executa a API</td><td>—</td></tr>
+  <tr><td>python-multipart</td><td>0.0.33</td><td>leitura do formulário com a foto ou a planilha</td><td>—</td></tr>
+  <tr><td>SQLAlchemy</td><td>2.1.8</td><td>mapeamento das tabelas da §10.3 e consultas</td><td>regras de correção e estatísticas (módulo <code>analise</code>)</td></tr>
+  <tr><td>psycopg</td><td>3.3.8</td><td>conexão com o PostgreSQL</td><td>—</td></tr>
+  <tr><td>segno</td><td>1.6.6</td><td>gerar a matriz do QR Code, que o módulo <code>cartao</code> desenha</td><td>o código de células e o CRC (§11.3)</td></tr>
+  <tr><td>openpyxl</td><td>3.1.5</td><td>ler a planilha de alunos e gerar a planilha de notas</td><td>—</td></tr>
+  <tr><td>pytest, httpx</td><td>9.2.0, 0.28.1</td><td>testes automatizados do núcleo e da API</td><td>—</td></tr>
+  <tr><td>PostgreSQL</td><td>18</td><td>banco de dados, em container próprio</td><td>—</td></tr>
+</table>
+
+<h3>15.2 Aplicativo</h3>
+<table>
+  <tr><th style="width:24%">Biblioteca</th><th style="width:10%">Versão</th><th>Uso no projeto</th></tr>
+  <tr><td>React</td><td>19.3</td><td>interface em componentes</td></tr>
+  <tr><td>TypeScript</td><td>7.0</td><td>tipagem do código do aplicativo e do worker da câmera</td></tr>
+  <tr><td>Vite</td><td>8.3</td><td>servidor de desenvolvimento e compilação do aplicativo</td></tr>
+  <tr><td>Tailwind CSS</td><td>4.3</td><td>estilos</td></tr>
+  <tr><td>shadcn/ui</td><td>—</td><td>componentes de interface (botões, formulários, diálogos, tabelas), copiados para o projeto e baseados em Radix UI</td></tr>
+  <tr><td>Recharts</td><td>3.10</td><td>gráficos dos painéis</td></tr>
+  <tr><td>TanStack Query</td><td>5.107</td><td>busca e cache dos dados da API</td></tr>
+  <tr><td>React Router</td><td>8.5</td><td>navegação entre as telas</td></tr>
+  <tr><td>vite-plugin-pwa</td><td>2.0</td><td>service worker e manifesto para instalar o aplicativo e abrir sem internet</td></tr>
+  <tr><td>idb</td><td>8.0</td><td>acesso ao IndexedDB para a fila de fotos offline</td></tr>
+</table>
+<p>A câmera ao vivo usa só recursos do navegador (<code>getUserMedia</code>, <code>OffscreenCanvas</code> e <i>web workers</i>); a detecção das
+marcas nos quadros é escrita à mão, como no servidor. Na infraestrutura: Docker com Docker Compose, e nginx com certificado Let's Encrypt
+para o HTTPS.</p>
+
+<h3>15.3 O que é feito à mão</h3>
+<p>O enunciado autoriza bibliotecas de visão computacional desde que os cálculos por trás das funções sejam documentados. A opção aqui foi
+além: as etapas matemáticas foram escritas à mão a partir das fórmulas da Parte I, e o OpenCV serve para provar que elas estão certas.</p>
+<table>
+  <tr><th>Função do núcleo</th><th>Equivalente no OpenCV</th><th>Cálculo documentado em</th></tr>
+  <tr><td><code>filtros.gauss</code></td><td><code>cv2.GaussianBlur</code> / <code>cv2.sepFilter2D</code></td><td>§5.2; aqui §13.1</td></tr>
+  <tr><td><code>filtros.sobel</code></td><td><code>cv2.Sobel</code></td><td>§5.2; aqui §13.1</td></tr>
+  <tr><td><code>limiar.otsu</code></td><td><code>cv2.threshold(…, THRESH_OTSU)</code></td><td>§5.3</td></tr>
+  <tr><td><code>limiar.media_local</code> + <code>binarizar_adaptativo</code></td><td><code>cv2.blur</code> / <code>cv2.adaptiveThreshold</code></td><td>§5.3; aqui §13.2</td></tr>
+  <tr><td><code>componentes.rotular</code></td><td><code>cv2.connectedComponentsWithStats</code></td><td>§6; aqui §13.3</td></tr>
+  <tr><td><code>geometria.homografia</code></td><td><code>cv2.getPerspectiveTransform</code></td><td>§5.5; aqui §13.5</td></tr>
+  <tr><td><code>geometria.retificar</code></td><td><code>cv2.warpPerspective</code></td><td>§5.6; aqui §13.7</td></tr>
+  <tr><td><code>cartao.crc8</code>, <code>leitura.ler_codigo</code></td><td>— (não há equivalente; o OpenCV lê QR, não este código)</td><td>aqui §11.3 e §13.8</td></tr>
+</table>
+
+<h2 class="pb">16. Validação do núcleo</h2>
+<h3>16.1 Comparação com o OpenCV</h3>
+<p>Cada função de imagem tem um teste automatizado que roda a nossa versão e a do OpenCV sobre a mesma entrada e compara as saídas.</p>
+<table>
+  <tr><th>Teste</th><th>Entrada</th><th>Resultado</th></tr>
+  <tr><td>Gaussiana separável × direta</td><td>imagem aleatória 60×80</td><td>iguais (Prop. 3 do E1 conferida numericamente)</td></tr>
+  <tr><td>Gaussiana e Sobel × OpenCV</td><td>idem</td><td>iguais, a menos do arredondamento de ponto flutuante</td></tr>
+  <tr><td>Exemplo numérico do §5.2</td><td>recorte 5×5 com ruído</td><td>mesma matriz do relatório ($g(2,2)=67{,}5$)</td></tr>
+  <tr><td>Otsu × OpenCV</td><td>histograma bimodal</td><td>mesmo limiar</td></tr>
+  <tr><td>Média local × <code>cv2.blur</code></td><td>janela 7×7</td><td>iguais</td></tr>
+  <tr><td>Rotulação × OpenCV</td><td>imagem binária aleatória 50×70 (55% de tinta)</td><td>mesma partição: mesmo número de componentes, mesmas áreas e
+  correspondência um a um entre os rótulos</td></tr>
+  <tr><td>Flood fill em região grande</td><td>componente de 90 000 pixels</td><td>termina (a versão recursiva estouraria a pilha, §6.5)</td></tr>
+  <tr><td>Homografia × OpenCV</td><td>os 4 pontos do exemplo do §5.5</td><td>mesma matriz (diferença &lt; $10^{-6}$); $H^{-1}H=I$</td></tr>
+  <tr><td>Retificação × <code>warpPerspective</code></td><td>imagem 300×400</td><td>diferença máxima menor que 1 nível de cinza em 255</td></tr>
+  <tr><td>Bilinear</td><td>500 pontos aleatórios</td><td>sempre entre o mínimo e o máximo da imagem (Prop. 7 do E1)</td></tr>
+</table>
+
+<h3>16.2 Código, layout e pipeline completo</h3>
+<p>Para testar de ponta a ponta sem depender de papel, um simulador desenha o cartão preenchido e produz uma “foto” dele: perspectiva e
+rotação sorteadas, fundo escuro com textura, papel levemente amarelado, sombra em degradê de até 35% e ruído gaussiano. O simulador usa o
+OpenCV e não faz parte do núcleo. Os testes conferem:</p>
+<ul>
+  <li><b>CRC:</b> codificar e decodificar devolvem os mesmos valores; todas as 40 trocas de 1 bit e as 780 de 2 bits são detectadas; o
+  exemplo da §11.3 dá 49; faixa toda branca ou toda preta é recusada;</li>
+  <li><b>layout:</b> para cada $k$ de 2 a 10, o cartão com a capacidade máxima cabe na área e nenhuma bolinha encosta em outra; uma questão a mais
+  que a capacidade, ou $k=11$, é recusada;</li>
+  <li><b>leitura:</b> 24 fotos (6 perspectivas × 4 rotações da folha), lendo o número do cartão e as 20 respostas; cartões de 1×2, 7×3, 40×4,
+  60×5, 100×2, 30×8 e 40×10 (questões × alternativas); cartão com nome e QR; questão em branco e marcação dupla; foto de 12 megapixels;</li>
+  <li><b>recusas:</b> imagem sem cartão, foto com uma marca cortada e cartão com uma célula do código rasurada.</li>
+</ul>
+<p>Na Entrega 2 eram 61 testes do núcleo. O limite dessa validação era que as fotos eram sintéticas. Elas exercitam a geometria e a
+iluminação desigual, mas não substituem fotos reais, com papel amassado, caneta fraca, reflexo e foco ruim. O teste com cartões impressos
+veio depois, e o que ele mudou está na §20.</p>
+
+<h3>16.3 Tempo de processamento</h3>
+<p>Mediana de 5 execuções num notebook comum, em milissegundos (a coluna “leitura” inclui o código e as bolinhas):</p>
+<table>
+  <tr><th>Foto</th><th class="n">Redução e cinza</th><th class="n">Gauss e Sobel</th><th class="n">Limiar</th><th class="n">Rotulação</th><th class="n">Homografia</th><th class="n">Retificação</th><th class="n">Leitura</th><th class="n">Total</th></tr>
+  <tr><td>1200 × 1600</td><td class="n">49</td><td class="n">23</td><td class="n">10</td><td class="n">41</td><td class="n">1</td><td class="n">55</td><td class="n">17</td><td class="n">195</td></tr>
+  <tr><td>3000 × 4000</td><td class="n">200</td><td class="n">36</td><td class="n">16</td><td class="n">56</td><td class="n">1</td><td class="n">56</td><td class="n">16</td><td class="n">381</td></tr>
+</table>
+<p>O total fica abaixo de meio segundo mesmo para 12 megapixels. Os números confirmam a análise de complexidade do §8: só a primeira etapa
+cresce com o tamanho da foto original; depois da redução, todas trabalham sobre no máximo $1200\times1600$ pixels, e a retificação e a leitura
+dependem só do tamanho do cartão reto. A rotulação é a única etapa com laço em Python puro (a pilha do flood fill) e, ainda assim, custa
+poucas dezenas de milissegundos, porque só os pixels de tinta são visitados. Com a câmera ao vivo, o professor consegue passar um cartão a
+cada dois ou três segundos.</p>
+
+<h2>17. Tratamento de falhas</h2>
+<table>
+  <tr><th style="width:27%">Situação</th><th>Como é detectada</th><th style="width:33%">Resposta</th></tr>
+  <tr><td>Marca fora da foto ou coberta</td><td>menos de 4 candidatas, extremos repetidos ou áreas muito diferentes (§13.4)</td>
+  <td>“enquadre o cartão inteiro e tire outra foto”</td></tr>
+  <tr><td>Não é o cartão</td><td>barra de orientação ausente nas 4 rotações (§13.6)</td><td>“não parece ser o cartão”</td></tr>
+  <tr><td>Marcas alinhadas (sistema singular)</td><td>pivô nulo na eliminação de Gauss ou $\det H\approx0$</td><td>a rotação é descartada; se nenhuma serve, erro</td></tr>
+  <tr><td>Código ilegível (dobra, rasura, sombra forte)</td><td>CRC diferente de zero ou valores fora da faixa (§13.8)</td><td>“não consegui ler o código do cartão”, nenhuma nota é dada</td></tr>
+  <tr><td>Cartão de uma turma de outro professor</td><td>permissão verificada pela turma do cartão</td><td>erro 403</td></tr>
+  <tr><td>Prova alterada depois da impressão</td><td>$(n,k)$ do código diferente do cadastrado</td><td>“cartão desatualizado, reimprima”</td></tr>
+  <tr><td>Cartão em branco (sem aluno)</td><td>cartão sem aluno no banco</td><td>a correção é feita e o aplicativo pede para escolher o aluno</td></tr>
+  <tr><td>Aluno já corrigido nessa prova</td><td>já existe correção para o par (prova, aluno)</td><td>a nova substitui a anterior, com aviso</td></tr>
+  <tr><td>Foto tremida ou fora de foco</td><td>nitidez abaixo do mínimo</td><td>a correção é feita, com aviso para conferir</td></tr>
+  <tr><td>Questão sem marcação / com duas</td><td>$|M_i|=0$ ou $|M_i|>1$ (§7)</td><td>“em branco” ou “dupla”; vale zero</td></tr>
+  <tr><td>Sem internet</td><td>o envio falha ou o navegador está offline</td><td>a foto vai para a fila e é enviada depois</td></tr>
+  <tr><td>Arquivo que não é imagem, ou grande demais</td><td>validação na API antes do pipeline</td><td>erro com a causa</td></tr>
+  <tr><td>Leitura duvidosa</td><td>—</td><td>o cartão anotado e a foto ficam guardados; o professor conserta a marcação no aplicativo e a nota é recalculada</td></tr>
+</table>
+
+<h2 class="pb">18. Organização do repositório</h2>
+<pre>a3-visao-computacional/
+├── corretor/               núcleo, só NumPy
+│   ├── filtros.py          tons de cinza, redução, convolução separável, gauss, sobel, nitidez
+│   ├── limiar.py           otsu, média local por imagem integral, limiar adaptativo
+│   ├── componentes.py      flood fill, rotulação, seleção e ordenação das marcas
+│   ├── geometria.py        eliminação de gauss, homografia, inversa 3×3, bilinear, retificação
+│   ├── cartao.py           layout dinâmico, código com CRC-8, desenho do cartão (SVG)
+│   ├── leitura.py          leitura do código e das marcações
+│   ├── pipeline.py         processar(foto): junta as etapas 1 a 11
+│   └── simulador.py        fotos sintéticas para os testes (usa OpenCV)
+├── app/                    servidor
+│   ├── main.py             rotas da API
+│   ├── banco.py            tabelas (SQLAlchemy)
+│   ├── analise.py          nota, versões, indicadores dos painéis
+│   ├── seguranca.py        senhas, sessão, limite de tentativas
+│   ├── planilhas.py        importação de alunos e exportação de notas
+│   └── desenho.py          cartão anotado com o resultado
+├── web/                    aplicativo React (src/, worker da câmera, páginas de impressão)
+├── tests/                  testes automatizados do núcleo e da API
+├── ferramentas/            scripts de apoio (figuras e medições deste relatório)
+├── entregas/               relatórios em PDF e suas fontes
+├── docs/                   enunciado e cartão de exemplo
+├── Dockerfile, compose.yaml, requirements.txt, .env.example
+└── README.md</pre>
+
+<h1 class="pb parte">Parte III: Protótipo, validação e conclusão</h1>
+<p>As Partes I e II descreveram o modelo e o projeto. Esta parte mostra o que foi construído até o fim do semestre, o que aconteceu
+quando o sistema saiu das fotos simuladas e passou a ser usado com cartões impressos e um celular de verdade, e os resultados
+medidos.</p>
+
+<h2>19. O protótipo final</h2>
+<p>Tudo o que a Entrega 2 deixava para a Entrega 3 foi feito: banco PostgreSQL com o modelo da §10.3, aplicativo React,
+câmera ao vivo, fila sem internet, portal do aluno, containers e publicação com HTTPS. O sistema está no ar em
+<code>a3-corretor.mario.80-190-78-112.sslip.io</code> e o código está no repositório público <code>oliveiraski/corretor-de-gabarito</code>,
+com README de instalação.</p>
+
+<h3>19.1 Fluxo de uso</h3>
+<ol>
+  <li><b>Turma:</b> o professor cria a turma e cola a lista de alunos ou importa uma planilha (com prévia dos erros antes de gravar).</li>
+  <li><b>Prova:</b> gabarito, peso de cada questão, conteúdo de cada questão e número de versões (A, B, ...). Questão anulada ou com mais
+  de uma resposta certa pode ser ajustada depois, e as notas são recalculadas.</li>
+  <li><b>Cartões:</b> um cartão por aluno, com o nome impresso, e cartões em branco para quem não está na lista. A página de impressão
+  monta tudo em A4.</li>
+  <li><b>Correção:</b> o botão <i>Corrigir cartões</i> abre a câmera sem pedir turma nem prova, porque o código de cada cartão (§11.3) já
+  diz a qual prova ele pertence. Com <i>Corrigir em sequência</i> a câmera lê um cartão, mostra o nome e a nota e espera o próximo;
+  dá para misturar provas e turmas na mesma pilha. No fim, <i>Terminei</i> mostra o resumo por prova.</li>
+  <li><b>Conferência:</b> cada correção mostra o cartão anotado (verde certa, vermelho errada, amarelo aviso) e os avisos de marcação
+  dupla, em branco e fraca ou incompleta. <i>Conferir em sequência</i> passa por todas, e qualquer questão pode ser corrigida à mão.</li>
+  <li><b>Resultados:</b> painel da prova (média, mediana, distribuição, acerto por questão e por conteúdo), relatório da turma,
+  boletim do aluno e planilhas .xlsx.</li>
+  <li><b>Portal do aluno:</b> o QR do cartão abre as provas publicadas da turma com a nota ou com "Ainda não corrigida", sem login.</li>
+</ol>
+
+<div class="fig">
+  <img src="img/final-painel.png" width="640" class="borda">
+  <div class="leg">Figura 8: painel de uma prova de 20 questões da turma de demonstração.</div>
+</div>
+<div class="fig">
+  <img src="img/final-correcao.png" width="640" class="borda">
+  <div class="leg">Figura 9: tela de uma correção, com o cartão anotado, dois avisos de marcação fraca e a nota.</div>
+</div>
+
+<h3>19.2 O cartão na prática</h3>
+<p>A Figura 10 resume o papel de cada elemento do cartão (§11). Os itens 1 e 2 existem por causa da homografia: as 4 marcas dão os 4
+pares de pontos que fecham o sistema $8\times8$ da §5.5, e a barra resolve a ambiguidade de rotação, já que as 4 marcas são iguais
+(§13.6). O código (3) traz o número do cartão protegido por CRC-8 (§13.8); o texto (4 e 5) é só para pessoas, o programa não lê
+nada escrito.</p>
+<div class="fig">
+  <img src="img/final-cartao.png" width="330" class="borda">
+  <div class="leg">Figura 10: cartão do quiz da apresentação. 1 marcas dos cantos, 2 barra de orientação, 3 código, 4 número do cartão,
+  5 dados da prova e do aluno, 6 QR do portal, 7 grade de bolinhas.</div>
+</div>
+
+<h3>19.3 Robustez fora da visão computacional</h3>
+<p>Dois problemas apareceram no uso pelo celular e não tinham relação com a matemática. Depois de uma atualização do servidor, quem
+estava com o aplicativo aberto recebia "Failed to fetch dynamically imported module", porque os arquivos da versão anterior tinham
+sumido. O servidor passou a guardar os arquivos das versões anteriores e a responder 404 de verdade para o que não existe, e o
+aplicativo limpa o próprio cache e recarrega uma vez. O outro foi o mesmo cartão lido duas vezes sem aviso: agora a leitura nova
+substitui a anterior e o aviso mostra a hora e a nota de antes.</p>
+
+<h2 class="pb">20. Testes com fotos reais e calibração</h2>
+<p>Com as fotos simuladas da §16 tudo funcionava. Com cartões impressos fotografados por um celular (Samsung S26) apareceram casos que
+a simulação não tinha. Cada um foi investigado com a tela de diagnóstico, que mostra a imagem de cada etapa do pipeline, corrigido no
+núcleo e guardado em <code>tests/fotos_reais/</code> como teste automático, para que o mesmo erro não volte.</p>
+
+<table>
+  <tr><th style="width:24%">O que aconteceu</th><th style="width:34%">Causa</th><th>O que mudou</th></tr>
+  <tr><td>Foto levemente desfocada dava aviso de "marcação fraca" em bolinhas vazias</td>
+      <td>Com o desfoque, bolinhas vazias chegaram a 0,32 de densidade, perto do limite fixo de dúvida</td>
+      <td>Faixa de dúvida $[0{,}35;\ 0{,}85]$, mais um limite <b>relativo</b>: só é dúvida o que passa da mediana das bolinhas vazias do
+      próprio cartão + 0,15</td></tr>
+  <tr><td>Um X ou meia bolinha pintada contava como marcada sem nenhum aviso</td>
+      <td>O teto da faixa de dúvida era baixo, então 0,6 de tinta já era "certeza"</td>
+      <td>Teto subiu para 0,85 e o aviso passou a se chamar "marcação fraca ou incompleta"</td></tr>
+  <tr><td>Cartão com um canto manchado de caneta era recusado</td>
+      <td>A conferência das marcas exigia os 4 quadrados perfeitos</td>
+      <td>Aceita um canto imperfeito se o miolo for $\ge 0{,}95$ de tinta, o tamanho for $\ge 75\%$ do esperado e os outros 3 baterem</td></tr>
+  <tr><td>O mesmo cartão, fotografado de longe, era recusado</td>
+      <td>Havia muitas candidatas parecidas e poucas quadras eram testadas</td>
+      <td>O número de quadras retificadas antes de desistir subiu para 15</td></tr>
+  <tr><td>Cartão ao lado de um teclado não era encontrado</td>
+      <td>As teclas ocupavam as 20 vagas de candidatas, que eram ordenadas só pela área</td>
+      <td>Candidatas maciças (preenchimento $\ge 0{,}8$) e quadradas (proporção entre 0,75 e 1,33) são testadas primeiro</td></tr>
+  <tr><td>A câmera não disparava sozinha no cartão de 5 questões</td>
+      <td>O mínimo de nitidez (300) foi calibrado com cartões cheios; o cartão quase todo branco tem muito menos borda</td>
+      <td>Mínimo recalibrado para 100 com fotos do próprio celular (tabela abaixo), tolerância de movimento de 2% da diagonal e 5 quadros estáveis</td></tr>
+</table>
+
+<div class="fig">
+  <img src="img/final-fotos-reais.jpg" width="600" class="borda">
+  <div class="leg">Figura 11: fotos reais que viraram testes: (a) foto desfocada, (b) canto inferior manchado, (c) teclado ao lado da folha.</div>
+</div>
+
+<h3>20.1 Calibração da nitidez</h3>
+<p>A nitidez é a variância do laplaciano dentro do cartão, no quadro reduzido que a câmera analisa (lado maior de 400 pixels). Ela
+depende de quanta coisa impressa o cartão tem: o mesmo valor que indica foto tremida num cartão de 40 questões é normal num cartão
+de 5. Para escolher o mínimo, a foto real do cartão de 5 questões foi desfocada com filtro gaussiano de desvio padrão crescente e
+medida de novo:</p>
+<table style="width:70%; margin-left:auto; margin-right:auto">
+  <tr><th>Imagem</th><th class="n">Nitidez</th><th>Resultado</th></tr>
+  <tr><td>Foto real, nítida</td><td class="n">151</td><td>dispara</td></tr>
+  <tr><td>Desfoque $\sigma = 1$</td><td class="n">120</td><td>dispara</td></tr>
+  <tr><td>Desfoque $\sigma = 2$</td><td class="n">69</td><td>espera</td></tr>
+  <tr><td>Desfoque $\sigma = 3$</td><td class="n">39</td><td>espera</td></tr>
+  <tr><td>Desfoque $\sigma = 5$</td><td class="n">14</td><td>espera</td></tr>
+  <tr><td>Cartão simulado de 20 questões, nítido</td><td class="n">4556</td><td>dispara</td></tr>
+</table>
+<p>Com o mínimo em 100 o cartão nítido passa e o visivelmente borrado ($\sigma = 2$) não. A foto tremida por movimento continua barrada
+pela exigência de 5 quadros quase parados, que é independente do conteúdo do cartão. No servidor a nitidez da foto inteira só gera
+aviso, nunca recusa a correção.</p>
+
+<h2 class="pb">21. Resultados</h2>
+
+<h3>21.1 Testes automáticos</h3>
+<p>São 156 testes, todos passando: 135 em Python (núcleo e API) e 21 de tela com Playwright, que abrem o aplicativo num navegador de
+verdade e simulam o uso, inclusive a câmera ao vivo e o modo sem internet com um vídeo falso.</p>
+<table>
+  <tr><th>Grupo</th><th>O que verifica</th></tr>
+  <tr><td>Núcleo contra o OpenCV</td><td>Gaussiano, limiar, componentes, homografia e retificação feitos à mão dão o mesmo resultado das funções do OpenCV (§16.1)</td></tr>
+  <tr><td>Código e pipeline</td><td>CRC-8 detecta erro de um bit, layout da grade, leitura completa de fotos simuladas com inclinação, sombra e marcação fraca</td></tr>
+  <tr><td>Fotos reais</td><td>As 4 fotos da §20 continuam sendo lidas</td></tr>
+  <tr><td>API</td><td>Contas, permissões por papel, turmas, provas, versões, leitura, substituição, conferência, relatórios, portal</td></tr>
+  <tr><td>Tela</td><td>Fluxos completos no navegador: criar prova, imprimir, corrigir pela câmera, fila sem internet, atualização de versão</td></tr>
+</table>
+
+<h3>21.2 Desempenho</h3>
+<p>O núcleo lê uma foto de $1080\times1920$ (resolução do vídeo do celular) de um cartão de 40 questões em cerca de <b>0,24 s</b>
+(mediana de 5 execuções no computador de desenvolvimento), dentro do previsto pela análise de complexidade da §8: todas as etapas são
+lineares no número de pixels, e a imagem integral deixa o limiar adaptativo independente do tamanho da janela.</p>
+<p>No uso real o que limita é a pessoa trocando o cartão na frente da câmera. Num teste cronometrado pelo horário gravado em cada
+correção, <b>5 provas de 20 questões (100 respostas) foram corrigidas em 53 segundos</b>, do primeiro ao último cartão, cerca de
+10,6 s por prova. Para comparar com a correção manual foi usada uma estimativa de 3 segundos por questão (olhar a bolinha, comparar
+com o gabarito e marcar):</p>
+<table>
+  <tr><th>Situação</th><th class="n">Respostas</th><th class="n">À mão (3 s por questão)</th><th class="n">Com o aplicativo</th></tr>
+  <tr><td>Teste: 5 provas de 20 questões</td><td class="n">100</td><td class="n">5 min</td><td class="n">53 s (medido)</td></tr>
+  <tr><td>Semestre: 10 turmas de 40 alunos, 3 provas de 20 questões</td><td class="n">24.000</td><td class="n">≈ 20 h</td><td class="n">≈ 3,5 h</td></tr>
+</table>
+<p>A linha do semestre multiplica o ritmo medido (10,6 s por prova) pelas 1.200 provas. O tempo à mão é estimativa e não foi medido
+com professores.</p>
+
+<h2>22. Limitações e trabalhos futuros</h2>
+<ul>
+  <li><b>Folha dobrada ou curvada:</b> a homografia supõe que o cartão é um plano (Proposição 6). Uma dobra forte pode deslocar as
+  bolinhas o suficiente para errar a leitura ou tornar o código ilegível, e nesse caso a foto é recusada.</li>
+  <li><b>Lápis e caneta fraca:</b> o sistema não decide sozinho; a faixa de dúvida gera aviso e o professor confere.</li>
+  <li><b>Calibração com poucas fotos:</b> os limiares foram ajustados com um celular e algumas dezenas de fotos. Mais aparelhos e
+  condições de luz dariam números mais seguros.</li>
+  <li><b>Leitura no servidor:</b> sem internet a foto fica na fila e a nota só aparece quando a rede volta. Levar o núcleo para o
+  aparelho (WebAssembly ou a própria versão em TypeScript da detecção ao vivo) daria a nota na hora.</li>
+  <li><b>Tempo manual estimado:</b> a comparação da §21.2 usa 3 s por questão; uma medição com professores daria um número melhor.</li>
+</ul>
+
+<h2>23. Conclusão</h2>
+<p>O objetivo do projeto era corrigir um cartão-resposta a partir de uma foto de celular, com a matemática feita à mão e
+fundamentada. Isso foi alcançado: o pipeline usa álgebra linear (convolução, limiarização, coordenadas homogêneas, homografia por
+eliminação de Gauss e interpolação bilinear), indução e recorrência (flood fill com terminação e correção demonstradas) e aritmética
+de polinômios módulo 2 (CRC-8), tudo implementado em NumPy e conferido contra o OpenCV.</p>
+<p>A parte mais instrutiva foi a passagem das fotos simuladas para as reais. O modelo matemático não mudou, mas os limiares que
+estavam certos para imagens perfeitas precisaram ser revistos com dados de verdade, e algumas hipóteses (4 cantos perfeitos, poucas
+candidatas, nitidez igual para qualquer cartão) não valiam fora do laboratório. Medir, entender a causa com a tela de diagnóstico e
+transformar cada caso em teste foi o que deixou o sistema confiável.</p>
+<p>Em volta do núcleo ficou uma ferramenta completa para o professor, que corrige uma pilha de provas misturadas em sequência e só
+precisa conferir os casos que o próprio sistema aponta como duvidosos.</p>
+<h2 class="pb">24. Referências</h2>
+<ol>
+  <li>GONZALEZ, R. C.; WOODS, R. E. <i>Processamento Digital de Imagens</i>. 3. ed. São Paulo: Pearson, 2010.</li>
+  <li>HARTLEY, R.; ZISSERMAN, A. <i>Multiple View Geometry in Computer Vision</i>. 2. ed. Cambridge University Press, 2004.</li>
+  <li>MENEZES, P. B. <i>Matemática Discreta para Computação e Informática</i>. 4. ed. Porto Alegre: Bookman, 2013.</li>
+  <li>STEIN, C.; DRYSDALE, R. L.; BOGART, K. <i>Matemática Discreta para Ciência da Computação</i>. São Paulo: Pearson, 2013.</li>
+  <li>FRIGERI, S. R. et al. <i>Computação Gráfica</i>. Porto Alegre: SAGAH, 2018.</li>
+  <li>OTSU, N. A Threshold Selection Method from Gray-Level Histograms. <i>IEEE Transactions on Systems, Man, and Cybernetics</i>,
+  v. 9, n. 1, p. 62–66, 1979.</li>
+  <li>PETERSON, W. W.; BROWN, D. T. Cyclic Codes for Error Detection. <i>Proceedings of the IRE</i>, v. 49, n. 1, p. 228–235, 1961. (CRC)</li>
+  <li>VIOLA, P.; JONES, M. Rapid Object Detection Using a Boosted Cascade of Simple Features. <i>Proceedings of CVPR</i>, 2001. (imagem integral)</li>
+  <li>ISO/IEC 18004:2015. <i>QR Code bar code symbology specification</i>.</li>
+  <li>Documentação do NumPy, OpenCV, FastAPI, SQLAlchemy, PostgreSQL, React e MDN Web Docs (getUserMedia, IndexedDB, Web Workers).</li>
+</ol>
+</body>
+</html>

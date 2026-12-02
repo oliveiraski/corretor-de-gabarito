@@ -97,6 +97,9 @@ def _dentro(pasta, resto):
 
 def pagina(resto: str):
     alvo = _dentro(config.PASTA_WEB, resto) if resto else None
+    if alvo is None and resto and not resto.startswith("assets/"):
+        # pasta com index.html propria (slides, quiz) abre ela e nao a tela do app
+        alvo = _dentro(config.PASTA_WEB, resto.rstrip("/") + "/index.html")
     if alvo is None and resto.startswith("assets/"):
         alvo = _dentro(ASSETS_VELHOS, resto[len("assets/"):])
         if alvo is None:

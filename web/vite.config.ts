@@ -16,7 +16,8 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,woff2,woff,png,svg,ico,webmanifest,json}'],
         navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/api\//],
+        globIgnores: ['slide/**', 'quiz/**'],
+        navigateFallbackDenylist: [/^\/api\//, /^\/slide/, /^\/quiz/],
         skipWaiting: true,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
